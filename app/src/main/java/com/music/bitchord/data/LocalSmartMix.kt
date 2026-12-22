@@ -179,7 +179,7 @@ object LocalSmartMix {
         seededArtist -> "From an artist you selected"
         candidate.liked -> "Because you liked it"
         request.intent == Intent.DISCOVER && candidate.playCount <= 0 -> "New to your listening history"
-        candidate.lastPlayedAtMs == null -> "A track you have not played yet"
+        candidate.playCount <= 0 && candidate.lastPlayedAtMs == null -> "A track you have not played yet"
         candidate.lastPlayedAtMs?.let { request.nowEpochMs - it >= REDISCOVERY_DAYS.toLong() * MILLIS_PER_DAY } == true ->
             "A track worth rediscovering"
         candidate.playCount > 0 -> "A track you have played before"
