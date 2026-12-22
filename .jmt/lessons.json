@@ -1,4 +1,33 @@
 {
   "version": 1,
-  "lessons": []
+  "lessons": [
+    {
+      "lesson_id": "LESSON-CI-CONTRACT-ORDER-001",
+      "title": "Update CI callers only after their command implementation exists",
+      "components": [
+        "GitHub Actions",
+        "Python CLI",
+        "CI workflow"
+      ],
+      "tags": [
+        "ci",
+        "workflow-order",
+        "cli-contract",
+        "integration"
+      ],
+      "symptoms": [
+        "CI reports an unrecognized command-line argument",
+        "workflow fails although unit tests pass"
+      ],
+      "root_cause": "A workflow change was committed before the checker implementation that added the invoked CLI option, creating an intermediate incompatible PR merge candidate.",
+      "lesson": "For coordinated code and workflow changes, commit and test the implementation and CLI first; update the workflow invocation last. Do not expose a new CI command until the checked-in program accepts it.",
+      "confidence": "high",
+      "source_incident": "INC-2026-12-22-EIRS-001",
+      "evidence_refs": [
+        "https://github.com/hk1911369-eng/BitChord/actions/runs/51121732286",
+        "https://github.com/hk1911369-eng/BitChord/actions/runs/51122131812"
+      ],
+      "verified_at": "2026-12-22T17:23:46Z"
+    }
+  ]
 }
