@@ -11,7 +11,7 @@ SPEC.loader.exec_module(jmt_eirs)
 
 
 class EirsValidationTests(unittest.TestCase):
-    def test_repository_capsule_and_empty_ledger_are_valid(self):
+    def test_repository_capsule_empty_ledger_and_empty_lessons_are_valid(self):
         self.assertEqual(jmt_eirs.validate(), [])
 
     def test_duplicate_evidence_ids_are_rejected(self):
@@ -20,12 +20,12 @@ class EirsValidationTests(unittest.TestCase):
             path = Path(directory) / "ledger.json"
             record = {
                 "evidence_id": "EVD-1", "claim_id": "BUILD-1", "claim_type": "build",
-                "repository": "hk1911369-eng/BitChord",
-                "commit_sha": "a" * 40, "branch": "test", "environment": "ci",
-                "environment_id": "github-actions:ubuntu-latest", "evidence_class": "ci-tested",
-                "observed_at": "2026-12-20T10:00:00Z", "result": "passed",
-                "scope": "unit tests", "limitations": ["does not prove device behavior"],
-                "verifier": "GitHub Actions", "record_status": "active"
+                "repository": "hk1911369-eng/BitChord", "commit_sha": "a" * 40,
+                "branch": "test", "environment": "ci", "environment_id": "github-actions:ubuntu-latest",
+                "evidence_class": "ci-tested", "observed_at": "2026-12-20T10:00:00Z",
+                "result": "passed", "scope": "unit tests", "limitations": ["does not prove device behavior"],
+                "verifier": "GitHub Actions",
+                "evidence_ref": {"kind": "github_actions_run", "run_id": "123", "url": "https://github.com/x/y/actions/runs/123"}
             }
             path.write_text(json.dumps({"version": 1, "records": [record, record]}), encoding="utf-8")
             jmt_eirs.LEDGER = path
@@ -41,11 +41,11 @@ class EirsValidationTests(unittest.TestCase):
             path = Path(directory) / "ledger.json"
             record = {
                 "evidence_id": "EVD-FUTURE", "claim_id": "BUILD-1", "claim_type": "build",
-                "repository": "hk1911369-eng/BitChord",
-                "commit_sha": "b" * 40, "branch": "test", "environment": "ci",
-                "environment_id": "github-actions:ubuntu-latest", "evidence_class": "ci-tested",
-                "observed_at": "2999-01-01T00:00:00Z", "result": "passed",
-                "scope": "unit tests", "limitations": [], "verifier": "test"
+                "repository": "hk1911369-eng/BitChord", "commit_sha": "b" * 40,
+                "branch": "test", "environment": "ci", "environment_id": "github-actions:ubuntu-latest",
+                "evidence_class": "ci-tested", "observed_at": "2999-01-01T00:00:00Z",
+                "result": "passed", "scope": "unit tests", "limitations": [], "verifier": "test",
+                "evidence_ref": {"kind": "github_actions_run", "run_id": "123", "url": "https://github.com/x/y/actions/runs/123"}
             }
             path.write_text(json.dumps({"version": 1, "records": [record]}), encoding="utf-8")
             jmt_eirs.LEDGER = path
@@ -54,6 +54,29 @@ class EirsValidationTests(unittest.TestCase):
                 self.assertTrue(any("in the future" in error for error in errors))
             finally:
                 jmt_eirs.LEDGER = original
+
+    def test_lessons_search_ranks_component_and_symptom_matches(self):
+        original = jmt_eirs.LESSONS
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "lessons.json"
+            path.write_text(json.dumps({"version": 1, "lessons": [
+                {"lesson_id": "L-1", "title": "Audio focus recovery", "components": ["playback"],
+                 "tags": ["audio-focus"], "symptoms": ["playback pauses"], "root_cause": "focus loss",
+                 "lesson": "Re-request focus after interruption.", "confidence": "high",
+                 "source_incident": "INC-1", "evidence_refs": ["PR#3"],
+                 "verified_at": "2026-12-20T10:00:00Z"},
+                {"lesson_id": "L-2", "title": "Artwork cache", "components": ["image"],
+                 "tags": ["cache"], "symptoms": ["stale artwork"], "root_cause": "cache key",
+                 "lesson": "Use source-qualified keys.", "confidence": "medium",
+                 "source_incident": "INC-2", "evidence_refs": ["PR#4"],
+                 "verified_at": "2026-12-20T10:00:00Z"}
+            ]}), encoding="utf-8")
+            jmt_eirs.LESSONS = path
+            try:
+                results = jmt_eirs.search_lessons("playback audio-focus")
+                self.assertEqual([item["lesson_id"] for item in results], ["L-1"])
+            finally:
+                jmt_eirs.LESSONS = original
 
 
 if __name__ == "__main__":
