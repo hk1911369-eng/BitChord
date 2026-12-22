@@ -73,3 +73,20 @@ Append incidents; do not rewrite history. Never include secrets, tokens, private
 - Verification (exact commands, SHA, results): Failing run 51130152939 on 62723f8c7061564550b8f78f495b40c60fcf5057; compile failure confirmed. Corrected SHA 1cd830527c498348e238b66fea5d0f2985b7e62a: EIRS run 51131348279 passed; Go build/vet/test passed in Check run 51131348261; Android Tests step and TV dev APK build were still in progress at last poll.
 - Reusable lesson (scope + confidence): When a nullable public API property from another module must be checked and then used, snapshot it into a local val before the null/blank checks to provide a stable smart-cast target. Scope: Kotlin multiplatform/module-boundary code. Confidence: high for this compiler pattern; promote to the lesson index only after the corrected build verifies.
 - Remaining limitations: The separate Discover explanation regression test has not yet been executed because the original candidate failed compilation. No phone UI, playback integration, device listening or physical audio validation has been performed.
+
+### INC-2026-12-23-SMART-MIX-002 — Discover explanation mislabels a previously played track
+- Date (UTC): 2026-12-23
+- Related task / branch / commit / PR: JMT-MUSIC-LOCAL-SMART-MIX-001; feat/local-smart-mix-composer; PR #3; correction commit 8183c8c84e646be028f7af86aa323de40aa1bd3a.
+- Severity and user impact: Low; Smart Mix could show a misleading explanation for a locally available track. No playback, account or user-data behavior is affected.
+- Environment (device/API/build variant/provider): Kotlin source and Android unit-test suite; DevDebug CI.
+- Reproduction steps: Compose a DISCOVER mix containing a candidate with playCount = 0 and a non-null lastPlayedAtMs within the rediscovery window; inspect its Selection.reason.
+- Expected: The reason identifies prior listening, not a never-heard track.
+- Actual: Source inspection showed the first Discover explanation branch checked playCount <= 0 but ignored lastPlayedAtMs, so it returned "New to your listening history" for a candidate with a prior-play timestamp.
+- Evidence links (redacted): https://github.com/hk1911369-eng/BitChord/pull/3 and source/test readback on commit 8183c8c84e646be028f7af86aa323de40aa1bd3a.
+- Hypotheses and falsifying experiments: The test-only regression was already present. Earlier CI candidates were cancelled before its assertion result was observed; no failed assertion output is available. The defect is established by direct control-flow inspection, not by a claimed red-test run.
+- Root cause: confirmed in source logic. The Discover explanation predicate was weaker than the engine's neverPlayed predicate, which requires both zero plays and a null last-played timestamp.
+- Failed attempts and why they failed: No algorithm rewrite was needed. The earlier test run did not complete; do not represent it as a reproduced failing test.
+- Fix and regression test: Require lastPlayedAtMs == null before returning "New to your listening history"; treat a non-null lastPlayedAtMs as evidence of prior listening unless the rediscovery reason takes precedence. Existing regression test zeroPlayCountWithLastPlayedTimestampIsNotDescribedAsUnheard remains intact. Fix committed as 8183c8c84e646be028f7af86aa323de40aa1bd3a.
+- Verification (exact commands, SHA, results): Source readback passed on SHA 8183c8c84e646be028f7af86aa323de40aa1bd3a. EIRS run 51132708973 passed; Go build/vet/test passed in Check run 51132708846. Android Tests and TV dev APK build were still in progress at last poll; no Android unit-test or TV build success is claimed.
+- Reusable lesson (scope + confidence): Keep explanation predicates aligned with the domain predicates used by ranking/eligibility; when multiple signals define a state, do not classify from one signal alone. Confidence: provisional until the regression test executes successfully. Do not promote to .jmt/lessons.json yet.
+- Remaining limitations: Android regression result and APK builds pending; no UI/queue integration, device test, listening journey or physical audio validation.
