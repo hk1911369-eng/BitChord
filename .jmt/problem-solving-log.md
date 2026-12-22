@@ -53,6 +53,6 @@ Append incidents; do not rewrite history. Never include secrets, tokens, private
 - Root cause: confirmed. The verifier used unauthenticated requests; GitHub's unauthenticated REST quota was exhausted for the runner's shared egress IP.
 - Failed attempts and why they failed: Retrying anonymous requests cannot reliably restore quota and would leave CI nondeterministic.
 - Fix and regression test: Use the workflow-provided GITHUB_TOKEN as GH_TOKEN, add only actions: read permission, and test both authenticated-header and no-token local behavior.
-- Verification (exact commands, SHA, results): Pending rerun on the updated workflow commit; do not mark the fix verified until the EIRS workflow completes.
+- Verification (exact commands, SHA, results): EIRS workflow run 51122827581 passed on SHA 2d6a4766975cc4c85b96d1aeea4bd9ccb7fec383; structural validation, unit tests and authenticated live verification of both ledger records completed successfully: https://github.com/hk1911369-eng/BitChord/actions/runs/51122827581.
 - Reusable lesson (scope + confidence): CI automation that calls GitHub REST endpoints should use the workflow's least-privilege GITHUB_TOKEN and only the required read permission; do not rely on anonymous rate limits. Scope: GitHub Actions integrations. Confidence: high.
 - Remaining limitations: Local execution without a token remains subject to anonymous public API rate limits.
