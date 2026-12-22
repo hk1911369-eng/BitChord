@@ -179,11 +179,12 @@ object LocalSmartMix {
     private fun reasonFor(candidate: Candidate, seededArtist: Boolean, request: Request): String = when {
         seededArtist -> "From an artist you selected"
         candidate.liked -> "Because you liked it"
-        request.intent == Intent.DISCOVER && candidate.playCount <= 0 -> "New to your listening history"
+        request.intent == Intent.DISCOVER && candidate.playCount <= 0 && candidate.lastPlayedAtMs == null ->
+            "New to your listening history"
         candidate.playCount <= 0 && candidate.lastPlayedAtMs == null -> "A track you have not played yet"
         candidate.lastPlayedAtMs?.let { request.nowEpochMs - it >= REDISCOVERY_DAYS.toLong() * MILLIS_PER_DAY } == true ->
             "A track worth rediscovering"
-        candidate.playCount > 0 -> "A track you have played before"
+        candidate.playCount > 0 || candidate.lastPlayedAtMs != null -> "A track you have played before"
         else -> "From your offline library"
     }
 
