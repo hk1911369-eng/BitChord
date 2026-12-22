@@ -15,22 +15,18 @@ Add a focused regression test, observe it fail, implement the smallest reversibl
 Run the narrow suite, relevant Gradle tests, ./gradlew testDevDebugUnitTest and ./gradlew assembleDevDebug as appropriate. Discover actual task names before invoking shared/desktop, TV or Wear OS tasks. Hardware-dependent behavior requires device evidence; unit tests cannot prove real playback, latency, bit-perfect output, Bluetooth/DAC behavior or OEM rendering.
 
 ## 5. Capture incidents and promote only verified lessons
-Append real incidents to docs/JMT_MUSIC_PROBLEM_SOLVING_LOG.md. Never rewrite failed attempts or invent a root cause. Once supported by a reproducible fix and evidence, add a record to .jmt/lessons.json containing:
-- unique lesson_id, title and affected components;
-- searchable tags and user-visible symptoms;
-- confirmed root_cause and actionable lesson;
-- confidence (low/medium/high), source_incident, evidence_refs and timezone-aware verified_at.
+Append real incidents to .jmt/problem-solving-log.md. Never rewrite failed attempts or invent a root cause. Once supported by a reproducible fix and evidence, add a record to .jmt/lessons.json with unique lesson_id, title, components, searchable tags and symptoms, confirmed root cause, actionable lesson, confidence, source incident, evidence references and timezone-aware verified_at.
 
 Retrieve prior lessons before debugging:
 - python3 scripts/jmt_eirs.py --search-lessons "playback audio focus"
 - python3 scripts/jmt_eirs.py --search-lessons "lyrics provider timeout"
 
-Search ranks title/component/tag/symptom matches before root-cause and lesson text. An empty result means no indexed lesson matches; it does not prove no similar incident exists. Keep contradictory lessons visible until reconciled.
+Search ranks title/component/tag/symptom matches before root-cause and lesson text. Empty results mean no indexed match, not proof no similar incident exists. Keep contradictory lessons visible until reconciled.
 
 ## 6. Evidence must be independently checked
-Every ledger record binds a claim to a 40-character commit SHA, branch, environment, observation time, scope, limitations, verifier and evidence reference. GitHub Actions evidence requires evidence_ref.kind=github_actions_run, numeric run_id and run URL. Validate structure with python3 scripts/jmt_eirs.py --check; verify run identity, repository, exact SHA and conclusion with python3 scripts/jmt_eirs.py --verify-live.
+Each ledger record binds a claim to commit SHA, branch, environment, observation time, scope, limitations, verifier and evidence reference. GitHub Actions evidence requires evidence_ref.kind=github_actions_run, numeric run_id and run URL. Validate with python3 scripts/jmt_eirs.py --check; verify run identity, repository, exact SHA and conclusion with python3 scripts/jmt_eirs.py --verify-live.
 
-Live verification checks GitHub's public run metadata only. It does not prove test quality, device behavior or physical audio output. Local evidence uses a url or local_artifact reference and is not authenticated by the CI verifier. Never store credentials, tokens, keystores or private listening data.
+The GitHub Actions workflow passes its short-lived GITHUB_TOKEN as GH_TOKEN and grants only actions: read plus contents: read. Local runs without a token use anonymous public API access and may hit rate limits. Never paste tokens into the ledger or logs. Live verification checks GitHub run metadata only; it does not prove test quality, device behavior or physical audio output.
 
 ## 7. Handoff and task boundaries
 Every non-trivial task gets a capsule with exact starting SHA, allowlist, denylist, acceptance criteria, risk, verification commands and recovery plan. Work on an isolated branch and focused PR. Keep docs/CURRENT_WORK_STATE.md current after milestones and blockers.
