@@ -65,7 +65,7 @@ object LocalSmartMix {
         val maxPerArtist = request.maxPerArtist.coerceAtLeast(1)
         if (target == 0L || maxTracks == 0) return Mix(emptyList(), 0L)
 
-        val seedArtists = request.seedArtists.mapTo(HashSet(), ::artistKey)
+        val seedArtists = request.seedArtists.map(::artistKey).filter(String::isNotBlank).toSet()
         val eligible = candidates
             .asSequence()
             .filter { candidate ->
@@ -73,6 +73,7 @@ object LocalSmartMix {
                 song.localUri != null &&
                     song.localUri.isNotBlank() &&
                     !song.isVideo &&
+                    !song.isVideoOrigin &&
                     !song.isPodcast &&
                     !candidate.excluded &&
                     candidate.durationMs > 0L &&
@@ -82,7 +83,8 @@ object LocalSmartMix {
             .map { candidate ->
                 Scored(
                     candidate = candidate,
-                    artist = artistKey(candidate.song.artists.firstOrNull()?.name ?: candidate.song.artist),
+                    artist = artistKey(candidate.song.artists.firstOrNull()?.name ?: candidate.song.artist)
+                        .ifBlank { "unknown:${candidate.song.localUri ?: candidate.song.videoId}" },
                     score = score(candidate, request, seedArtists),
                 )
             }
@@ -191,7 +193,7 @@ object LocalSmartMix {
             .substringBefore(" ft.")
             .substringBefore(" & ")
             .substringBefore(",")
-            .ifBlank { UNKNOWN_ARTIST }
+            .trim()
 
     private const val MILLIS_PER_DAY = 86_400_000L
     private const val RECENT_DAYS = 7.0
@@ -211,5 +213,4 @@ object LocalSmartMix {
     private const val SEED_ARTIST_BONUS = 1.25
     private const val SKIP_PENALTY = 1.1
     private const val ARTIST_REPEAT_PENALTY = 0.7
-    private const val UNKNOWN_ARTIST = "(unknown)"
 }
