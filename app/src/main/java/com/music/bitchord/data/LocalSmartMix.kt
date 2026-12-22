@@ -2,6 +2,7 @@ package com.music.bitchord.data
 
 import com.music.bitchord.data.model.Song
 import kotlin.math.ln
+import java.util.Locale
 
 /**
  * Creates deterministic, local-only listening mixes from tracks already on the
@@ -89,7 +90,6 @@ object LocalSmartMix {
 
         val selected = ArrayList<Selection>(maxTracks)
         val artistCounts = HashMap<String, Int>()
-        val usedIds = HashSet<String>()
         var totalDuration = 0L
 
         while (eligible.isNotEmpty() && selected.size < maxTracks) {
@@ -100,7 +100,6 @@ object LocalSmartMix {
                 .asSequence()
                 .filter { it.candidate.durationMs <= remaining }
                 .filter { (artistCounts[it.artist] ?: 0) < maxPerArtist }
-                .filter { usedIds.add(it.candidate.song.localUri ?: it.candidate.song.videoId) }
                 .maxWithOrNull(
                     compareBy<Scored> { it.score - (artistCounts[it.artist] ?: 0) * ARTIST_REPEAT_PENALTY }
                         .thenByDescending { it.candidate.song.videoId },
@@ -179,7 +178,7 @@ object LocalSmartMix {
         candidate.liked -> "Because you liked it"
         request.intent == Intent.DISCOVER && candidate.playCount <= 0 -> "New to your listening history"
         candidate.lastPlayedAtMs == null -> "A track you have not played yet"
-        request.nowEpochMs - candidate.lastPlayedAtMs >= REDISCOVERY_DAYS * MILLIS_PER_DAY ->
+        request.nowEpochMs - candidate.lastPlayedAtMs >= REDISCOVERY_DAYS.toLong() * MILLIS_PER_DAY ->
             "A track worth rediscovering"
         candidate.playCount > 0 -> "A track you have played before"
         else -> "From your offline library"
@@ -187,7 +186,7 @@ object LocalSmartMix {
 
     private fun artistKey(name: String): String =
         name.trim()
-            .lowercase()
+            .lowercase(Locale.ROOT)
             .substringBefore(" feat.")
             .substringBefore(" ft.")
             .substringBefore(" & ")
