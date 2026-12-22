@@ -1,44 +1,77 @@
 {
   "version": 1,
-  "task_id": "JMT-MUSIC-ANALOG-HERITAGE-001",
+  "task_id": "JMT-MUSIC-ANALOG-NOW-PLAYING-001",
   "created_at": "2026-12-23T03:00:00+06:00",
-  "objective": "Establish an owner-directed Analog Heritage × Modern Hi-Fi brand and experience specification for JMT Music, preserving the supplied waveform concept and equal representation of Jayed, Mohammad and Talha.",
+  "objective": "Implement a focused Analog Heritage × Modern Hi-Fi Now Playing prototype within the existing shared Compose player, preserving all playback behavior and inherited controls. Keep logo vectorization blocked until the original owner-supplied image bytes are available.",
   "repository": {
     "full_name": "hk1911369-eng/BitChord",
-    "branch": "feat/jmt-music-analog-heritage-brand-system",
-    "starting_commit": "ba15b2a0dddf0388d52ec65bf37c0d0034dfe057"
+    "branch": "feat/jmt-music-analog-now-playing",
+    "starting_commit": "5e6b9c25ef538bb8f13312b2f709906ad78ae49c",
+    "stacked_on": "feat/jmt-music-analog-heritage-brand-system",
+    "stacked_pr": 8
   },
   "scope": {
     "allowed_paths": [
-      "docs/JMT_MUSIC_ANALOG_HERITAGE_DESIGN_SYSTEM.md",
+      "sharedUi/src/jvmSharedMain/kotlin/com/music/bitchord/ui/player/NowPlayingScreen.kt",
+      "sharedUi/src/jvmSharedMain/kotlin/com/music/bitchord/ui/player/PlayerControls.kt",
+      "sharedUi/src/jvmSharedMain/kotlin/com/music/bitchord/ui/player/PlayerChrome.kt",
+      "sharedUi/src/jvmSharedMain/kotlin/com/music/bitchord/ui/player/AnalogHeritagePlayerStyle.kt",
+      "sharedUi/src/jvmTest/kotlin/com/music/bitchord/ui/player/AnalogHeritagePlayerStyleTest.kt",
+      "docs/JMT_MUSIC_ANALOG_NOW_PLAYING_IMPLEMENTATION.md",
       "docs/CURRENT_WORK_STATE.md",
       ".jmt/task-capsule.json",
-      ".jmt/task-capsules/JMT-MUSIC-ANALOG-HERITAGE-001.json"
+      ".jmt/task-capsules/JMT-MUSIC-ANALOG-NOW-PLAYING-001.json",
+      ".jmt/evidence-ledger.json"
     ],
     "prohibited_paths": [
       "app/**",
-      "shared/**",
-      "sharedUi/**",
-      "tv/**",
-      "wearos/**",
       "backend/**",
       "gradle/**",
+      "build.gradle.kts",
+      "settings.gradle.kts",
       "app/build.gradle.kts",
       "local.properties",
       "keystore.properties",
       "*.jks",
-      "*.keystore"
+      "*.keystore",
+      ".github/workflows/**",
+      "feature/Liquid Glass runtime implementation",
+      "launcher/adaptive-icon/notification assets until source logo is approved",
+      "provider authentication, network/source integrations, playback engine and audio DSP"
     ]
   },
-  "risk_level": "low",
+  "risk_level": "medium",
   "dependencies": [],
   "acceptance_criteria": [
-    "Design system documents the approved brand direction, logo meaning, founder equality, design vocabulary and platform rules."
+    "The prototype is integrated into the existing NowPlayingScreen without replacing the screen architecture or transport/session implementation.",
+    "The visual language uses Analog Heritage × Modern Hi-Fi: restrained sage, warm ivory, ink/charcoal and sparing aged-brass accents.",
+    "Album art and track metadata remain dominant; playback controls remain conventional, discoverable and accessible.",
+    "Queue, lyrics, output picker, party controls, seek, shuffle, repeat, autoplay, like, video/canvas, gestures and existing host callbacks retain their behavior.",
+    "Motion respects the existing reduced-animation setting and does not delay controls or navigation.",
+    "No false VU meter, lossless, hi-res or bit-perfect claim is introduced.",
+    "No new dependency, package ID, signing, provider, backend or Liquid Glass change is introduced.",
+    "A regression test covers any new pure style/token logic; sharedUi JVM tests and Android unit/build checks pass on the exact candidate SHA.",
+    "The owner-supplied logo is not redrawn from description or replaced with generic artwork; logo work remains explicitly blocked pending original image bytes."
   ],
   "verification": [
-    "Read back changed files.",
-    "Run EIRS structural validation and unit tests in repository runtime or confirm matching PR CI on exact SHA.",
-    "Review diff against capsule allowlist."
+    "Search the verified EIRS lesson index for the relevant Compose/player symptom before debugging; no existing lesson should be applied outside its evidence scope.",
+    "Inspect and preserve the existing NowPlayingScreen, PlayerControls, PlayerHost and platform-specific player contracts.",
+    "./gradlew :sharedUi:jvmTest",
+    "./gradlew testDevDebugUnitTest",
+    "./gradlew assembleDevDebug",
+    "python3 scripts/jmt_eirs.py --check",
+    "python3 -m unittest discover -s tests -p 'test_jmt_eirs.py' -v",
+    "Inspect the complete diff and exact changed paths; fetch every changed file back from GitHub.",
+    "Record CI workflow run/job IDs and exact SHA; no device rendering or listening claim without device evidence."
   ],
-  "recovery_plan": "Revert this isolated design-spec branch if the owner rejects the direction; do not change main or the separate Liquid Glass PR."
+  "recovery_plan": "Keep the task isolated on feat/jmt-music-analog-now-playing stacked on PR #8. Revert only this branch if the prototype regresses existing player behavior. Do not alter main, PR #1 Liquid Glass work, package identity, signing or provider integrations.",
+  "resume_instruction": "Read the EIRS resume and current-state documents, recover live PR and exact branch SHA, inspect this capsule, review current NowPlayingScreen and related player contracts, then implement the smallest reversible visual prototype. Do not touch the logo until the original image bytes are supplied or recovered from an authorized current attachment.",
+  "owner_decisions": [
+    "JMT Music adopts Analog Heritage × Modern Hi-Fi; brand line: Analog Soul. Digital Freedom.",
+    "Jayed, Mohammad and Talha must have equal visual dignity in the logo.",
+    "Preserve the supplied black hand-drawn waveform on muted sage; do not invent a replacement.",
+    "Preserve com.music.bitchord, GPL-3.0, upstream attribution, signing/update continuity and inherited playback behavior.",
+    "Keep Liquid Glass/rebrand implementation isolated.",
+    "No merge, signing, publishing, deployment or distribution without separate explicit authorization."
+  ]
 }
