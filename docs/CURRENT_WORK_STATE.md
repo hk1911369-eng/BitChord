@@ -201,3 +201,37 @@ This addendum supersedes the previous next-action references above.
 - GO/NO-GO remains HOLD. Do not merge, sign, release, deploy or distribute.
 
 Next action: continue polling the exact-head Android and TV jobs and recover the Go job once its parent workflow is terminal. If the current runs remain stuck, treat the missing workflow timeouts as a separate, capsule-scoped CI reliability task rather than changing this Smart Mix task's allowlist. Only after Android tests, Android dev APK, Go checks and TV dev APK are independently complete on an exact candidate SHA may the evidence ledger be updated and a separate Compose UI/queue integration task be opened.
+
+
+## Smart Mix engine close-out — 23 December 2026
+
+The task capsule and evidence ledger now record the engine task as CI-verified at its defined scope. This supersedes the earlier pending-CI statements above.
+
+- Verified candidate SHA: `db8c0cf020fbc54c9e40f8dea549dbb8a940a482`.
+- EIRS run `51135986818`: passed metadata/capsule validation, EIRS unit tests, lesson retrieval and live evidence verification.
+- Check run `51135986775`: passed Android `testDevDebugUnitTest`, Android `assembleDevDebug`, Go `go build ./...`, `go vet ./...` and `go test ./...`.
+- Android dev APK artifact `17581641098`, SHA-256 `e4b31309c2bb06bb1779586ab1372a316245294c816ce683ddfe7bf7eb77de34`.
+- TV run `51135986918`: passed Android TV dev APK build and artifact upload.
+- TV dev APK artifact `17578774247`, SHA-256 `345fbbfbb047b5daea75faaa50ac6fd1997b82f32f9cb5ce657129017cee89df`.
+- Evidence ledger now includes `EVD-SMART-MIX-ENGINE-EIRS-001`, `EVD-SMART-MIX-ENGINE-ANDROID-001` and `EVD-SMART-MIX-ENGINE-TV-001`. The EIRS run on the candidate itself passed before these three records were added; a fresh EIRS run after the ledger update is required to validate the final metadata commit.
+- Capsule status: `ci-verified`; completion is limited to the local-only selection engine and its tests.
+- The Discover timestamp regression test was included in the Android unit-test suite that passed. The prior Kotlin cross-module smart-cast correction is also included in the tested source.
+- No device installation, user-facing UI, queue integration, process recreation journey, real listening journey, rendered UI/accessibility inspection or physical audio validation has been performed. Smart Mix is not a complete user-facing feature.
+- PR #3 remains open, draft and unmerged, with no review submissions or inline threads at last inspection. No merge or release action was taken.
+
+## Live PR recovery — 23 December 2026
+
+- PR #5 exact head `d0909611dfdd2ae43153788df1088cab708fe8fb`: EIRS run `51138105033`, Check run `51138105060` and TV run `51138104893` all completed successfully. Android unit tests/dev APK build/upload, Go build/vet/test and Android TV APK build/upload passed. Android artifact `17582208243` SHA-256 `848bcc36741180079274732eac9b1ca6ce7dda327d0b4143ca6f12a731e206f4`; TV artifact `17581229564` SHA-256 `063215e51d6f587ac76ccd399273c81af2d56cc7af15973629e27b5c1d31070e`. The 45-minute timeout is configured but was not exercised because the jobs completed before timing out.
+- PR #6 exact head `5b7f782045f7d74b5212c0aae813cf6e753b8217`: EIRS run `51140918466` passed. Check run `51140918479`: Go build/vet/test passed; Android unit tests were still in progress at last poll. PR #6 remains open/draft/unmerged with no review submissions or inline review threads.
+- PRs #1–#6 are still open, draft and unmerged at this recovery. PR #1 Liquid Glass/rebrand work remains untouched.
+- The consolidated product expectations, GO-ON prompt and updated resume protocol are present on PR #6's branch, not on main because PR #2 (its base) is also unmerged. Future continuation must read those docs from the appropriate branch until the documentation PR is integrated.
+
+## Next task — listener-facing Smart Mix UI and queue integration
+
+Engine task `JMT-MUSIC-LOCAL-SMART-MIX-001` is complete at engine scope. The next task is separate and must start from the latest verified PR #3 branch head, with a new task capsule and focused draft PR stacked on PR #3.
+
+Before implementation, inspect the current Compose architecture and preserve the existing playback service/queue invariants. The intended scope is a simple local-library Smart Mix entry point, Comfort/Discover/Balanced selection, duration/count/diversity/explicit-content controls, preview with honest reasons, regenerate/edit, and listener-controlled queue actions. Preserve the existing queue by default; any queue replacement needs a safe, explicit undo/recovery path. Persist composer settings using the existing settings persistence conventions. Build candidate signals from the device-local listening data and offline liked state; do not send history or local file metadata to a provider. If historical recency is unavailable in the existing summary model, extend it with tests rather than inventing timestamps.
+ 
+Required states: loading/scanning, permission/empty library, no eligible tracks, generated preview, failure/retry, and successful queue action. Verify process recreation for persisted settings and add tests for signal mapping, settings persistence, queue semantics and all important states. CI is not device sign-off; real phone verification remains required for final feature completion.
+
+Do not modify PR #1. Do not merge, sign, publish, deploy or distribute without explicit owner authorization.
