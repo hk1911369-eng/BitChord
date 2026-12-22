@@ -32,8 +32,9 @@ Port JMT Academy's repository-backed continuity and problem-solving discipline t
 ## Verification status
 
 - Live repository and branch state inspected.
-- EIRS checker and its tests: pending until files are committed and executed in a trusted checkout/CI.
-- Android unit tests/build: not run for this documentation/tooling-only task.
+- EIRS checker and its tests: **passed** in GitHub Actions run `51120651132` on exact code/test SHA `65086af5d209b2ed6428f3d73863509debfdc8ae`. Both validation and unit-test steps completed successfully. The later `1dab7ac...` commit only updated this handoff document; it did not change checker/test code.
+- Existing Android/Go Check workflow run `51120751216` was pending on handoff SHA `1dab7ac...` at last inspection; do not claim it passed.
+- Android unit tests/build and Go checks have not yet been confirmed for the final handoff SHA.
 - Device, playback, audio-output, visual, provider and production verification: not run.
 - No deployment, release signing, merge, app code, dependencies, secrets or backend changes authorized or performed.
 
@@ -42,10 +43,10 @@ Port JMT Academy's repository-backed continuity and problem-solving discipline t
 - Ten files added: three operating prompts, task capsule, empty evidence ledger, append-only problem-solving log, current handoff, Python checker, Python unit tests and GitHub Actions workflow.
 - All ten files were fetched back from GitHub after creation; stored contents and blob SHAs were confirmed.
 - Draft PR #2: https://github.com/hk1911369-eng/BitChord/pull/2 — open, draft, unmerged; base `main` at `7fea3d11b6e76d142ff78ce36fd24034c820cac0`.
-- Current task commit at handoff: `65086af5d209b2ed6428f3d73863509debfdc8ae`.
-- EIRS workflow run `51120651132` and existing Check workflow run `51120650841` were observed queued/in progress on the exact task commit. No result is claimed yet.
-- No evidence records were added because no test result has completed and been independently inspected.
+- EIRS workflow run `51120651132` completed successfully. GitHub's job readback confirms both `Validate task capsule and evidence ledger` and `Test EIRS validation rules` passed on SHA `65086af5...`.
+- A later handoff-only commit advanced the PR head to `1dab7ac12467bb7265897fc8fc76441e3a0293bf`; its general Check workflow run `51120751216` was pending at last inspection.
+- No evidence-ledger record was added: the current ledger remains empty until a fresh evidence record can be bound to the final candidate SHA and fully recorded.
 
 ## Next single action
 
-Refresh the two workflow runs and exact-SHA check-runs. If EIRS validation/tests fail, inspect the logs and fix only this task's allowed files; if they pass, record the run IDs and read back the final handoff.
+Refresh Check run `51120751216` on the current PR head. If it fails, inspect the job logs and repair only this task's allowed files; if it passes, read back the final handoff and keep the evidence ledger tied to exact observed SHAs.
