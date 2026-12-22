@@ -248,3 +248,20 @@ Do not modify PR #1. Do not merge, sign, publish, deploy or distribute without e
 - Verification status: **not yet CI-verified**. No Gradle build/test, physical device install, accessibility review, process-recreation test on device, or listening journey has been claimed. Open a draft PR stacked on PR #3 and use its EIRS/Check/TV workflows as the next verification gate.
 - Release status: HOLD. No merge, signing, publishing, deployment or distribution.
 
+## Smart Mix UI compile failure and correction — 23 December 2026
+
+This addendum supersedes the previous PR #7 verification status and next action.
+
+- Live PR #7 remains open, draft, mergeable and unmerged. Branch `feat/local-smart-mix-ui-queue`, base `feat/local-smart-mix-composer`; the PR head at initial failure was `70369311a9bc2c07dab16fd9e16f3e0eba5c3f07`.
+- Exact-head EIRS run `51147164001` passed task capsule/evidence/lesson metadata validation, EIRS tests and live evidence-reference verification.
+- Exact-head Check run `51147163827`: Go build/vet/test passed; Android job `157957798096` failed in `testDevDebugUnitTest` before tests executed because `:app:compileDevDebugKotlin` failed. The dev APK build/upload steps were skipped.
+- Exact-head TV run `51147164127`: Android TV job `157957798007` failed at `:tv:compileDevDebugKotlin`; TV APK upload was skipped. No app or TV APK artifacts were produced.
+- Both compiler logs identify the same source errors in `app/src/main/java/com/music/bitchord/ui/screens/LocalSmartMixSheet.kt`: Material3 experimental API opt-in missing at lines 111, 132 and 134; unresolved `Modifier.size` at line 285. The same file is compiled by app and TV variants.
+- Incident `INC-2026-12-23-SMART-MIX-UI-001` was appended to `.jmt/problem-solving-log.md`. Existing lesson index was inspected; neither current indexed lesson applies. No reusable lesson is promoted before corrected CI passes.
+- Minimal correction committed: `a4aa1bd2a3475cbe237296e2307ad34e58937ca1`. Added the `ExperimentalMaterial3Api` import and function-level `@OptIn(ExperimentalMaterial3Api::class)`, plus the missing `androidx.compose.foundation.layout.size` import.
+- Root and task-specific capsule checkpoints were updated after the correction. Subsequent metadata commits changed the branch head; therefore the correction commit itself is not the final candidate SHA and must not be used as CI evidence.
+- No workflow retry was run on the failing SHA. CI must be evaluated on the latest exact head after this handoff update. Android unit tests, Android APK build/upload and TV APK build/upload remain unverified. No physical-device, process-recreation, accessibility or listening-journey validation exists.
+- PR #3 engine task remains separately CI-verified at its recorded exact SHA. PRs #5 and #6 remain open/draft/unmerged; their previous CI results are recorded above in this handoff. PR #1 Liquid Glass/rebrand remains untouched.
+- GO/NO-GO remains HOLD. No merge, signing, release, publishing, deployment or distribution.
+
+Next action: fetch the live PR #7 head and its EIRS, Check and TV runs; require EIRS validation, Android unit tests plus dev APK artifact, Go checks and TV dev APK artifact to pass on the same final head. If a new compile or test failure appears, inspect the exact job log and fix only the demonstrated issue. Then update and read back the evidence ledger and handoff. Device verification remains mandatory before calling this user-facing feature complete.
