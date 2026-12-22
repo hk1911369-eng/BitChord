@@ -52,9 +52,10 @@
       "confidence": "high",
       "source_incident": "INC-2026-12-22-EIRS-002",
       "evidence_refs": [
-        "https://github.com/hk1911369-eng/BitChord/actions/runs/51122555907"
+        "https://github.com/hk1911369-eng/BitChord/actions/runs/51122555907",
+        "https://github.com/hk1911369-eng/BitChord/actions/runs/51122827581"
       ],
-      "verified_at": "2026-12-22T17:25:48Z"
+      "verified_at": "2026-12-22T17:26:56Z"
     }
   ]
 }
