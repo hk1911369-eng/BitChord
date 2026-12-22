@@ -70,8 +70,9 @@ object LocalSmartMix {
             .asSequence()
             .filter { candidate ->
                 val song = candidate.song
-                song.localUri != null &&
-                    song.localUri.isNotBlank() &&
+                val localUri = song.localUri
+                localUri != null &&
+                    localUri.isNotBlank() &&
                     !song.isVideo &&
                     !song.isVideoOrigin &&
                     !song.isPodcast &&
