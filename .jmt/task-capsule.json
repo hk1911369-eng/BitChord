@@ -1,23 +1,20 @@
 {
   "version": 1,
-  "task_id": "JMT-MUSIC-EIRS-FOUNDATION-001",
-  "created_at": "2026-12-22T00:00:00Z",
-  "objective": "Introduce repository-backed continuity, task handoff, evidence discipline, problem-solving and GO/NO-GO release gates for JMT Music without changing runtime playback behavior.",
+  "task_id": "JMT-MUSIC-CI-GRADLE-TIMEOUTS-001",
+  "created_at": "2026-12-23T00:00:00Z",
+  "objective": "Bound Android and Android TV Gradle CI jobs with explicit job-level timeouts so stalled builds cannot occupy runners indefinitely, while preserving existing test/build and artifact behavior.",
   "repository": {
     "full_name": "hk1911369-eng/BitChord",
-    "branch": "feat/jmt-music-eirs-continuity",
-    "starting_commit": "7fea3d11b6e76d142ff78ce36fd24034c820cac0"
+    "branch": "chore/gradle-ci-job-timeouts",
+    "starting_commit": "ba15b2a0dddf0388d52ec65bf37c0d0034dfe057"
   },
   "scope": {
     "allowed_paths": [
-      "docs/JMT_MUSIC_EIRS_RESUME_PROMPT.md",
-      "docs/JMT_MUSIC_PROBLEM_SOLVING_PROTOCOL.md",
-      "docs/JMT_MUSIC_GO_NO_GO_PROMPT.md",
+      ".jmt/task-capsule.json",
+      ".jmt/problem-solving-log.md",
       "docs/CURRENT_WORK_STATE.md",
-      ".jmt/**",
-      "scripts/jmt_eirs.py",
-      "tests/test_jmt_eirs.py",
-      ".github/workflows/jmt-eirs.yml"
+      ".github/workflows/check.yml",
+      ".github/workflows/tv.yml"
     ],
     "prohibited_paths": [
       "app/**",
@@ -33,33 +30,30 @@
       "local.properties",
       "keystore.properties",
       "*.jks",
-      "*.keystore"
+      "*.keystore",
+      "PR #1 Liquid Glass/rebrand work"
     ]
   },
   "risk_level": "low",
   "dependencies": [],
   "acceptance_criteria": [
-    "A resume prompt requires live repository recovery, capsule inspection, evidence review and a durable handoff.",
-    "A problem-solving protocol captures reproduction, hypotheses, regression tests, root cause, failed attempts and reusable lessons.",
-    "A GO/NO-GO gate is tailored to music playback, audio evidence, privacy, platform support, licensing and release continuity.",
-    "A machine-checkable task capsule, evidence ledger and structured lesson index exist.",
-    "A standard-library checker validates capsule, evidence and lesson records, retrieves lessons by symptom/component/tag and rejects malformed records.",
-    "Live evidence verification checks GitHub Actions run ID, repository, exact commit SHA and conclusion against GitHub's API.",
-    "Unit tests cover valid state and representative invalid states, including lesson retrieval.",
-    "A pull-request workflow runs EIRS validation, tests and live evidence verification without secrets.",
-    "No runtime app code, dependencies, secrets, signing, deployment or production behavior changes."
+    "The Android job in .github/workflows/check.yml has a finite, explicit job timeout.",
+    "The Android TV job in .github/workflows/tv.yml has a finite, explicit job timeout.",
+    "Existing test/build commands, artifact names, paths, permissions, secrets handling and concurrency behavior remain unchanged.",
+    "The task records the observed stalled jobs without asserting an unproven Gradle root cause.",
+    "The exact changed paths are limited to this capsule allowlist and committed files are read back."
   ],
   "verification": [
-    "python3 scripts/jmt_eirs.py --check",
-    "python3 scripts/jmt_eirs.py --verify-live",
-    "python3 -m unittest discover -s tests -p 'test_jmt_eirs.py' -v",
-    "git diff --check",
-    "Review exact changed paths and read back committed files."
+    "Inspect both workflow YAML files and verify timeout-minutes is set at the job level to 45.",
+    "Review the complete diff to confirm no existing CI steps, permissions, secrets or artifact configuration changed.",
+    "Run EIRS structural validation and unit tests in GitHub Actions.",
+    "Observe fresh Android and TV workflows on the exact candidate SHA; verify timeout enforcement only if a job exceeds its configured limit.",
+    "git diff --check"
   ],
-  "recovery_plan": "Keep changes isolated on feat/jmt-music-eirs-continuity. If checker or workflow fails, preserve failure output and repair only this task's allowed files. Do not modify the existing Liquid Glass PR or runtime application modules.",
-  "resume_instruction": "Read docs/JMT_MUSIC_EIRS_RESUME_PROMPT.md and docs/CURRENT_WORK_STATE.md, verify live GitHub state and capsule SHA, run EIRS structural and live checks, then continue from the recorded next action.",
+  "recovery_plan": "Keep the change isolated on chore/gradle-ci-job-timeouts. If workflow parsing or CI behavior regresses, revert only the two timeout lines. Do not edit Smart Mix source, app modules, signing, release or deployment configuration.",
+  "resume_instruction": "Read the resume prompt and current work state, inspect this capsule and verified lessons, recover exact workflow runs and changed paths, then continue the CI timeout hardening task.",
   "owner_decisions": [
-    "JMT Music remains additive: preserve inherited features and platform behavior.",
-    "No runtime playback or UI changes are part of the EIRS foundation task."
+    "Do not merge, sign, publish, deploy or distribute without explicit owner authorization.",
+    "Keep CI reliability work separate from the active Smart Mix engine task and Liquid Glass/rebrand PR."
   ]
 }
