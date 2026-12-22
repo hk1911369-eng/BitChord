@@ -14,7 +14,8 @@
       ".jmt/evidence-ledger.json",
       "app/src/main/java/com/music/bitchord/data/LocalSmartMix.kt",
       "app/src/test/java/com/music/bitchord/LocalSmartMixTest.kt",
-      "docs/CURRENT_WORK_STATE.md"
+      "docs/CURRENT_WORK_STATE.md",
+      ".jmt/problem-solving-log.md"
     ],
     "prohibited_paths": [
       "app/build.gradle.kts",
