@@ -1,65 +1,60 @@
 {
   "version": 1,
-  "task_id": "JMT-MUSIC-EIRS-FOUNDATION-001",
-  "created_at": "2026-12-22T00:00:00Z",
-  "objective": "Introduce repository-backed continuity, task handoff, evidence discipline, problem-solving and GO/NO-GO release gates for JMT Music without changing runtime playback behavior.",
+  "task_id": "JMT-MUSIC-LOCAL-SMART-MIX-001",
+  "created_at": "2026-12-22T18:00:00Z",
+  "objective": "Build the first testable foundation of a local-first Smart Mix composer that creates varied offline listening queues from tracks already available on the device, without network access or paid services.",
   "repository": {
     "full_name": "hk1911369-eng/BitChord",
-    "branch": "feat/jmt-music-eirs-continuity",
-    "starting_commit": "7fea3d11b6e76d142ff78ce36fd24034c820cac0"
+    "branch": "feat/local-smart-mix-composer",
+    "starting_commit": "ba15b2a0dddf0388d52ec65bf37c0d0034dfe057"
   },
   "scope": {
     "allowed_paths": [
-      "docs/JMT_MUSIC_EIRS_RESUME_PROMPT.md",
-      "docs/JMT_MUSIC_PROBLEM_SOLVING_PROTOCOL.md",
-      "docs/JMT_MUSIC_GO_NO_GO_PROMPT.md",
-      "docs/CURRENT_WORK_STATE.md",
-      ".jmt/**",
-      "scripts/jmt_eirs.py",
-      "tests/test_jmt_eirs.py",
-      ".github/workflows/jmt-eirs.yml"
+      ".jmt/task-capsule.json",
+      "app/src/main/java/com/music/bitchord/data/LocalSmartMix.kt",
+      "app/src/test/java/com/music/bitchord/LocalSmartMixTest.kt",
+      "docs/CURRENT_WORK_STATE.md"
     ],
     "prohibited_paths": [
-      "app/**",
+      "app/build.gradle.kts",
+      "settings.gradle.kts",
+      "gradle/**",
+      "app/src/main/java/com/music/bitchord/playback/**",
+      "app/src/main/java/com/music/bitchord/download/**",
       "shared/**",
       "sharedUi/**",
       "tv/**",
       "wearos/**",
       "backend/**",
-      "gradle/**",
-      "build.gradle.kts",
-      "settings.gradle.kts",
-      "app/build.gradle.kts",
       "local.properties",
       "keystore.properties",
       "*.jks",
       "*.keystore"
     ]
   },
-  "risk_level": "low",
+  "risk_level": "medium",
   "dependencies": [],
   "acceptance_criteria": [
-    "A resume prompt requires live repository recovery, capsule inspection, evidence review and a durable handoff.",
-    "A problem-solving protocol captures reproduction, hypotheses, regression tests, root cause, failed attempts and reusable lessons.",
-    "A GO/NO-GO gate is tailored to music playback, audio evidence, privacy, platform support, licensing and release continuity.",
-    "A machine-checkable task capsule, evidence ledger and structured lesson index exist.",
-    "A standard-library checker validates capsule, evidence and lesson records, retrieves lessons by symptom/component/tag and rejects malformed records.",
-    "Live evidence verification checks GitHub Actions run ID, repository, exact commit SHA and conclusion against GitHub's API.",
-    "Unit tests cover valid state and representative invalid states, including lesson retrieval.",
-    "A pull-request workflow runs EIRS validation, tests and live evidence verification without secrets.",
-    "No runtime app code, dependencies, secrets, signing, deployment or production behavior changes."
+    "Composer only selects playable tracks with localUri and never attempts network access.",
+    "Videos, podcasts, excluded tracks, invalid-duration tracks and duplicate recordings are filtered out.",
+    "Comfort, Discover and Balanced intents rank tracks using explicit local signals only.",
+    "Selection respects target duration, maximum track count and per-artist diversity limits.",
+    "Selection is deterministic for identical input and request state.",
+    "The engine returns a truthful short reason for each selected track.",
+    "Unit tests cover eligibility, duplicate filtering, intent ranking, artist diversity, duration bounds, determinism and empty results.",
+    "No existing playback, download, library, provider, account, signing or dependency behavior is changed."
   ],
   "verification": [
-    "python3 scripts/jmt_eirs.py --check",
-    "python3 scripts/jmt_eirs.py --verify-live",
-    "python3 -m unittest discover -s tests -p 'test_jmt_eirs.py' -v",
+    "./gradlew :app:testDevDebugUnitTest",
+    "./gradlew :app:compileDevDebugKotlin",
     "git diff --check",
     "Review exact changed paths and read back committed files."
   ],
-  "recovery_plan": "Keep changes isolated on feat/jmt-music-eirs-continuity. If checker or workflow fails, preserve failure output and repair only this task's allowed files. Do not modify the existing Liquid Glass PR or runtime application modules.",
-  "resume_instruction": "Read docs/JMT_MUSIC_EIRS_RESUME_PROMPT.md and docs/CURRENT_WORK_STATE.md, verify live GitHub state and capsule SHA, run EIRS structural and live checks, then continue from the recorded next action.",
+  "recovery_plan": "Keep changes isolated on feat/local-smart-mix-composer. If a test fails, inspect the failure and existing lesson index before changing the algorithm. Revert only this task's new files if the approach proves unsound; do not modify existing playback or download pipelines.",
+  "resume_instruction": "Read docs/JMT_MUSIC_EIRS_RESUME_PROMPT.md and docs/CURRENT_WORK_STATE.md, inspect this capsule, search relevant lessons, then continue from the latest exact branch SHA and workflow evidence.",
   "owner_decisions": [
-    "JMT Music remains additive: preserve inherited features and platform behavior.",
-    "No runtime playback or UI changes are part of the EIRS foundation task."
+    "JMT Music is additive and must preserve inherited functionality.",
+    "The first Smart Mix foundation must work fully offline and must not require paid APIs.",
+    "Do not claim a user-facing feature is complete until the composer is integrated into the UI and verified on device."
   ]
 }
