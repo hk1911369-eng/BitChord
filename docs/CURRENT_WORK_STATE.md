@@ -51,16 +51,16 @@ EIRS is repository-backed continuity and evidence retrieval; it does not retrain
 Task capsule: .jmt/task-capsule.json  
 Branch: feat/local-smart-mix-composer  
 Starting SHA: ba15b2a0dddf0388d52ec65bf37c0d0034dfe057  
-Latest code SHA before this handoff update: b9dbf5ea93fb7069800bd689c03a5a8cd8101ae9
+Latest code SHA before this handoff update: 5266fe7cbd8e259cde3f8016ed187fa46dd13b6a
 
 Implemented so far:
 - Added app/src/main/java/com/music/bitchord/data/LocalSmartMix.kt.
 - Added app/src/test/java/com/music/bitchord/LocalSmartMixTest.kt.
 - Composer is a pure local-only engine: it accepts caller-provided local tracks/signals and has no network, account, provider, playback or download dependency.
 - It filters remote-only rows, videos, podcasts, excluded/invalid tracks and duplicate local URIs.
-- It supports Comfort, Discover and Balanced ranking intents; liked/familiar/recency/skip/seed-artist signals; duration and track-count limits; artist diversity; deterministic selection; and short explanation strings.
+- It supports Comfort, Discover and Balanced ranking intents; liked/familiar/recency/skip/seed-artist signals; duration and track-count limits; artist diversity (including untagged files); deterministic selection; and short explanation strings.
 - No existing runtime flow has been rewired yet. This is an engine foundation, not a user-facing feature complete state.
-- No Gradle tests or Android build have been run for this new task yet. The new test suite must run on the exact PR candidate SHA before claims of correctness.
+- Ten focused unit tests have been added. No Gradle tests or Android build have yet been confirmed for the latest PR candidate SHA; the suite must run before claims of correctness.
 
 ## Scope and safety
 
