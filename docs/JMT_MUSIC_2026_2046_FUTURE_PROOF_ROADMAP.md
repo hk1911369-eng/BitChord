@@ -313,3 +313,23 @@ Every substantial feature needs:
 - MusicBrainz API: https://musicbrainz.org/doc/MusicBrainz_API
 - C2PA music guidance: https://spec.c2pa.org/specifications/specifications/2.4/music/guidance_applying_content_credential_music_assets.html
 - EU AI Act Article 50: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689
+
+
+## 8. Community signal check (anecdotal, not representative)
+
+Recent Android music-player discussions on Reddit repeatedly surface a small set of practical expectations:
+- **Simple, responsive navigation** matters as much as feature count. Some users prefer the fluidity and low-friction gestures of a focused player over a highly configurable interface.
+- **Offline reliability and library organization** remain core reasons people choose local players. Users mention playlists, large libraries, shuffle quality, tag handling and local file compatibility.
+- **Lyrics are a meaningful differentiator**, but users report trade-offs between strong automatic synced-lyrics retrieval and otherwise polished local-player UX.
+- **Storage/cache transparency matters.** Anecdotal reports describe unexpectedly large app storage and cached tracks that are not reliably playable offline. This reinforces the need for visible cache accounting, integrity checks and a clear distinction between a downloaded file and a temporary cache.
+- **Customization has two sides:** enthusiasts value advanced EQ, folder views, server integrations and extensive configuration; ordinary listeners can find crowded controls and complex navigation overwhelming.
+
+These threads are small, self-selected samples. They are useful for identifying recurring friction, not for estimating market share or claiming consensus. JMT should validate these themes with structured user testing rather than treating Reddit votes as product requirements.
+
+Discussion samples:
+- https://www.reddit.com/r/androidapps/comments/1os98cl/best_offline_music_player/
+- https://www.reddit.com/r/androidapps/comments/1s8axhm/whats_the_best_free_music_player/
+- https://www.reddit.com/r/androidapps/comments/1mylbah/what_app_do_you_recommend_to_listen_to_music_with/
+- https://www.reddit.com/r/Symfonium/comments/1w6di4i/poweramp_vs_symfonium/
+- https://www.reddit.com/r/androidapps/comments/1wr8ffd/local_mp3_players_always_have_downsides/
+
