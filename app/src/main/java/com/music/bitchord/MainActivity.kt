@@ -1197,6 +1197,9 @@ private fun BitChordApp(
     var queueUndoNotice by remember { mutableStateOf<QueueActionNotice?>(null) }
     var localSmartMixOpen by rememberSaveable { mutableStateOf(false) }
     var smartMixUndoEntries by remember { mutableStateOf<List<QueueEntryIdentity>>(emptyList()) }
+    LaunchedEffect(topDetail?.browseId) {
+        if (topDetail?.browseId != "local:all") localSmartMixOpen = false
+    }
     LaunchedEffect(queueUndo) {
         queueUndoNotice = queueUndo?.let { notice ->
             queueNoticeId += 1
@@ -6318,7 +6321,7 @@ private fun BitChordApp(
                 onUndo = {
                     val c = controller
                     val entries = smartMixUndoEntries
-                    if (c == null || entries.isEmpty()) {
+                    if (c == null || entries.isEmpty() || refusedByHost() || ListenTogether.state.value.inParty) {
                         false
                     } else {
                         val current = c.currentMediaItem?.toSong()
