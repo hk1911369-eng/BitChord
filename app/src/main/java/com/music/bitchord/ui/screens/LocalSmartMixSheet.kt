@@ -281,7 +281,7 @@ fun LocalSmartMixSheet(
                                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                                         )
                                         Text(
-                                            selection.reason,
+                                            localSmartMixReason(selection.reason),
                                             style = MaterialTheme.typography.labelSmall,
                                             color = MaterialTheme.colorScheme.secondary,
                                         )
@@ -386,3 +386,16 @@ internal fun buildLocalSmartMixCandidates(
 /** The exact new queue occurrences, not a media-id-only guess, for safe undo. */
 internal fun smartMixQueueEntryIdentities(songs: List<Song>): List<QueueEntryIdentity> =
     songs.map { song -> QueueEntryIdentity(song.videoId, song.queueEntryId, 0) }
+
+@Composable
+private fun localSmartMixReason(reason: String): String = stringResource(
+    when (reason) {
+        "From an artist you selected" -> R.string.smart_mix_reason_artist
+        "Because you liked it" -> R.string.smart_mix_reason_liked
+        "New to your listening history" -> R.string.smart_mix_reason_new
+        "A track you have not played yet" -> R.string.smart_mix_reason_unplayed
+        "A track worth rediscovering" -> R.string.smart_mix_reason_rediscover
+        "A track you have played before" -> R.string.smart_mix_reason_played
+        else -> R.string.smart_mix_reason_library
+    },
+)
