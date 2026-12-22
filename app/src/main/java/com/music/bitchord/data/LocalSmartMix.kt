@@ -178,7 +178,7 @@ object LocalSmartMix {
         candidate.liked -> "Because you liked it"
         request.intent == Intent.DISCOVER && candidate.playCount <= 0 -> "New to your listening history"
         candidate.lastPlayedAtMs == null -> "A track you have not played yet"
-        request.nowEpochMs - candidate.lastPlayedAtMs >= REDISCOVERY_DAYS.toLong() * MILLIS_PER_DAY ->
+        candidate.lastPlayedAtMs?.let { request.nowEpochMs - it >= REDISCOVERY_DAYS.toLong() * MILLIS_PER_DAY } == true ->
             "A track worth rediscovering"
         candidate.playCount > 0 -> "A track you have played before"
         else -> "From your offline library"
