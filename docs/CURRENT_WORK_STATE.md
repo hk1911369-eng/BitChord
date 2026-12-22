@@ -17,7 +17,7 @@ Open pull requests recovered from GitHub:
 - PR #6 — product expectations / GO-ON continuity: open, draft, stacked on PR #2; head `5b7f782045f7d74b5212c0aae813cf6e753b8217`.
 - PR #7 — Smart Mix UI/queue: open, draft, stacked on PR #3; head `819070e751ab88c0306e48eeef6472c41ea20bb2`.
 - PR #8 — [Analog Heritage design system](https://github.com/hk1911369-eng/BitChord/pull/8): open, draft, unmerged; branch `feat/jmt-music-analog-heritage-brand-system`; exact head `5e6b9c25ef538bb8f13312b2f709906ad78ae49c`; base PR #2 branch at `ba15b2a0dddf0388d52ec65bf37c0d0034dfe057`. Four documentation/EIRS files only. No reviews or inline threads. It must not be merged independently of PR #2.
-- Implementation branch `feat/jmt-music-analog-now-playing`: created from PR #8 head `5e6b9c25ef538bb8f13312b2f709906ad78ae49c`. Latest branch SHA before this handoff update: `e4325b4d7ce8f910c6301a7587f6523eb5f87eae`. It is stacked on PR #8 and transitively PR #2. A draft PR is to be opened against `feat/jmt-music-analog-heritage-brand-system` after this handoff update.
+- PR #9 — [Analog Heritage Now Playing prototype](https://github.com/hk1911369-eng/BitChord/pull/9): open, draft, unmerged; branch `feat/jmt-music-analog-now-playing`; exact head at PR creation `8c0b5e27d116bd194852912d484ca9ce8eb7c8a7`; base PR #8 branch at `5e6b9c25ef538bb8f13312b2f709906ad78ae49c`. Ten changed paths, all within the task capsule. It is stacked on PR #8 and transitively PR #2. GitHub reported mergeable true; no reviews or inline threads.
 
 ## Current implementation task
 
@@ -69,10 +69,10 @@ Candidate SHA: `5e6b9c25ef538bb8f13312b2f709906ad78ae49c`.
 
 ## Current verification status for this implementation
 
-- Candidate before this handoff update: `e4325b4d7ce8f910c6301a7587f6523eb5f87eae`.
+- PR #9 candidate at creation: `8c0b5e27d116bd194852912d484ca9ce8eb7c8a7`.
 - GitHub compare from task starting SHA confirms exactly these 10 changed paths: `.github/workflows/check.yml`, two task-capsule records, this handoff, implementation note, style helper, NowPlayingScreen, PlayerChrome, PlayerControls and the JVM style test.
 - No local checkout or Gradle runtime was available; no tests or build are claimed as run locally.
-- PR CI has not yet been triggered for this implementation branch. Open the focused draft PR and inspect exact-SHA EIRS, sharedUi JVM tests, Android unit tests and APK build before considering the implementation verified.
+- PR #9 was opened as a draft against PR #8. No workflow runs were returned for its head in the first immediate query; re-fetch Actions because workflow creation may be asynchronous. Inspect exact-SHA EIRS, sharedUi JVM tests, Android unit tests and APK build before considering the implementation verified.
 - No device rendering, TalkBack, large-font, playback journey or audio output checks have been performed.
 
 ## Product and safety constraints
@@ -90,4 +90,4 @@ The owner's black hand-drawn waveform on muted sage remains the required source.
 
 ## Next action
 
-Open a draft implementation PR against PR #8's branch. Inspect exact-SHA EIRS, `:sharedUi:jvmTest`, Android unit tests and `assembleDevDebug`; fix only verified failures. Then review the visual prototype on a real Android device and obtain the original waveform image before beginning logo vectorization.
+Re-fetch PR #9's exact head and Actions runs. Inspect EIRS, `:sharedUi:jvmTest`, Android unit tests and `assembleDevDebug`; fix only verified failures. Then review the visual prototype on a real Android device and obtain the original waveform image before beginning logo vectorization.
