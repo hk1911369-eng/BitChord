@@ -8,7 +8,7 @@ Current task: JMT-MUSIC-LOCAL-SMART-MIX-001
 Stacked base: feat/jmt-music-eirs-continuity at ba15b2a0dddf0388d52ec65bf37c0d0034dfe057  
 PR #1: https://github.com/hk1911369-eng/BitChord/pull/1 — open, draft, unmerged; rebrand, optical-glass implementation and product research.  
 PR #2: https://github.com/hk1911369-eng/BitChord/pull/2 — open, draft, unmerged; EIRS foundation.  
-PR #3: not yet opened; local Smart Mix work is on the active branch.
+PR #3: https://github.com/hk1911369-eng/BitChord/pull/3 — open, draft, stacked on PR #2; unmerged.
 
 ## Product north star
 
@@ -51,7 +51,7 @@ EIRS is repository-backed continuity and evidence retrieval; it does not retrain
 Task capsule: .jmt/task-capsule.json  
 Branch: feat/local-smart-mix-composer  
 Starting SHA: ba15b2a0dddf0388d52ec65bf37c0d0034dfe057  
-Latest code SHA before this handoff update: 5266fe7cbd8e259cde3f8016ed187fa46dd13b6a
+Latest implementation/test SHA before this handoff update: 5266fe7cbd8e259cde3f8016ed187fa46dd13b6a
 
 Implemented so far:
 - Added app/src/main/java/com/music/bitchord/data/LocalSmartMix.kt.
@@ -60,7 +60,7 @@ Implemented so far:
 - It filters remote-only rows, videos, podcasts, excluded/invalid tracks and duplicate local URIs.
 - It supports Comfort, Discover and Balanced ranking intents; liked/familiar/recency/skip/seed-artist signals; duration and track-count limits; artist diversity (including untagged files); deterministic selection; and short explanation strings.
 - No existing runtime flow has been rewired yet. This is an engine foundation, not a user-facing feature complete state.
-- Ten focused unit tests have been added. No Gradle tests or Android build have yet been confirmed for the latest PR candidate SHA; the suite must run before claims of correctness.
+- Ten focused unit tests have been added. The EIRS workflow passed on 93989e550330d6fec23fb0658416b2b5093f4fe7 (run 51126722316). The general Check run on that SHA was still in progress at last inspection; Android unit tests were running, Go build had passed and Go vet was in progress. These results do not apply to later commits; the latest head needs fresh CI.
 
 ## Scope and safety
 
