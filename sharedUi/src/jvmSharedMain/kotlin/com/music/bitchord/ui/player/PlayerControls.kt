@@ -248,7 +248,6 @@ internal fun PlayerScrubber(
     // One clock for the bar and the "Mixing" label, so they breathe on the same beat.
     val mixPulse = rememberMixPulse({ mixBlend.value }, enabled = !reduceAnimation)
     Column(Modifier.fillMaxWidth()) {
-        val ink = sliderInk()
         ThinSlider(
             value = shown,
             onValueChange = onScrub,
@@ -257,10 +256,10 @@ internal fun PlayerScrubber(
             mixing = mixing,
             mixPulse = mixPulse,
             transitionWindow = transitionWindow,
-            vibrant = ink != null,
-            activeColor = ink?.active ?: Color.White.copy(alpha = 0.92f),
-            inactiveColor = ink?.inactive ?: Color.White.copy(alpha = 0.26f),
-            markerColor = ink?.marker ?: Color.White.copy(alpha = 0.5f),
+            vibrant = false,
+            activeColor = AnalogHeritagePlayerStyle.Brass,
+            inactiveColor = AnalogHeritagePlayerStyle.Ivory.copy(alpha = 0.26f),
+            markerColor = AnalogHeritagePlayerStyle.Ivory.copy(alpha = 0.5f),
         )
         Box(
             modifier = Modifier
@@ -758,7 +757,6 @@ internal fun VolumeRow(
             modifier = Modifier.size(20.dp).brightRowChrome(chrome),
         )
         Spacer(Modifier.width(10.dp))
-        val ink = sliderInk()
         ThinSlider(
             value = value(),
             onValueChange = onValueChange,
@@ -766,9 +764,9 @@ internal fun VolumeRow(
             idleHeight = 6.dp,
             activeHeight = 10.dp,
             modifier = Modifier.weight(1f),
-            vibrant = ink != null,
-            activeColor = ink?.active ?: Color.White.copy(alpha = 0.92f),
-            inactiveColor = ink?.inactive ?: Color.White.copy(alpha = 0.26f),
+            vibrant = false,
+            activeColor = AnalogHeritagePlayerStyle.Brass,
+            inactiveColor = AnalogHeritagePlayerStyle.Ivory.copy(alpha = 0.26f),
         )
         Spacer(Modifier.width(10.dp))
         Icon(
@@ -1158,46 +1156,6 @@ private fun brightRowInk(): Color = when {
 private val SoftenedChromeInk = Color(0xFFA2A2A2)
 
 private fun Modifier.brightRowChrome(chrome: Boolean): Modifier = vibrantChrome(chrome)
-
-/**
- * The seek and volume bars dodged as the bottom row's glyphs are, rather than
- * laid over the cover in white. False puts them back.
- */
-private const val SLIDERS_DODGED = true
-
-/**
- * The bars' ink: a shade lighter than the bottom row's, for about 3.2x. A bar
- * is a thin line too, and at the glyphs' strength it read as dim.
- */
-private val SliderChromeInk = Color(0xFFB0B0B0)
-
-/** [SliderChromeInk] a touch down, about 2.9x, for [LocalChromeSoftened]. */
-private val SoftenedSliderInk = Color(0xFFA8A8A8)
-
-@Composable
-@ReadOnlyComposable
-private fun sliderChromeInk(): Color =
-    if (LocalChromeSoftened.current) SoftenedSliderInk else SliderChromeInk
-
-/** The unplayed track's share of [SliderChromeInk]. */
-private const val SLIDER_TRACK_ALPHA = 0.6f
-
-/** Played, unplayed and the Automix window, in the bars' ink. */
-private data class SliderInk(val active: Color, val inactive: Color, val marker: Color)
-
-/** Null where the bars are drawn as they always were. */
-@Composable
-private fun sliderInk(): SliderInk? =
-    if (LocalPlayerChrome.current && SLIDERS_DODGED) {
-        SliderInk(
-            active = sliderChromeInk(),
-            // Enough of the cover to read as track, well short of the played part.
-            inactive = sliderChromeInk().copy(alpha = SLIDER_TRACK_ALPHA),
-            marker = sliderChromeInk().copy(alpha = 0.75f),
-        )
-    } else {
-        null
-    }
 
 /**
  * Circular hit target used for the track menu and the like control.
