@@ -1,52 +1,47 @@
 # JMT Music — CURRENT WORK STATE
 
-**Last refreshed:** 22 December 2026 (Asia/Dhaka)  
-**Canonical repository:** https://github.com/hk1911369-eng/BitChord  
-**Default branch:** `main`  
-**Active branch:** `feat/jmt-music-eirs-continuity`  
-**Starting SHA:** `7fea3d11b6e76d142ff78ce36fd24034c820cac0`  
-**Task:** `JMT-MUSIC-EIRS-FOUNDATION-001`  
-**Related existing PR:** [#1 — JMT Music rebrand and Liquid Glass](https://github.com/hk1911369-eng/BitChord/pull/1), open/draft/unmerged; do not modify it.
+Last refreshed: 22 December 2026 (Asia/Dhaka)  
+Canonical repository: https://github.com/hk1911369-eng/BitChord  
+Default branch: main  
+Active branch: feat/jmt-music-eirs-continuity  
+Task: JMT-MUSIC-EIRS-FOUNDATION-001  
+PR #2: https://github.com/hk1911369-eng/BitChord/pull/2 — open, draft, unmerged.  
+PR #1: https://github.com/hk1911369-eng/BitChord/pull/1 — separate Liquid Glass/rebrand work; untouched.
 
-## Objective
+## Mission and boundaries
+Port JMT Academy's repository-backed handoff, problem-solving, evidence and learning discipline to JMT Music. This is workflow infrastructure, not an app feature or model retraining. No playback/runtime changes under this task.
 
-Port JMT Academy's repository-backed continuity and problem-solving discipline to JMT Music: resumable handoffs, task boundaries, evidence records, failure analysis and GO/NO-GO gates. This is repository workflow infrastructure, not a self-training model and not an app feature.
+## Foundation
+- Session resume prompt, task capsule, GO/NO-GO release prompt and current handoff.
+- Append-only incident/learning log and JSON evidence ledger.
+- Standard-library metadata checker, tests and secret-free GitHub Actions workflow.
+- PR #2 contains the foundation; no merge or production deployment authorized.
 
-## Initial repository facts verified
+## Current extension
+- Added .jmt/lessons.json, an initially empty structured index. Empty means no verified lessons have yet been promoted; do not invent seed lessons.
+- Extended scripts/jmt_eirs.py to validate lesson records and evidence references, retrieve lessons by query, and verify GitHub Actions evidence references against GitHub's public API.
+- Added lesson retrieval/evidence validation tests.
+- Updated EIRS workflow to run structural validation, tests and live CI-evidence verification.
+- Updated resume and problem-solving protocols to require lesson retrieval and evidence verification.
 
-- Live default branch is `main`, at `7fea3d11b6e76d142ff78ce36fd24034c820cac0`.
-- Existing Liquid Glass branch is `feature/jmt-music-rebrand-liquid-glass`, at `9a0f8c50ade2870c6250ba401a245dbacaf97ac7`.
-- PR #1 remains open, draft and unmerged. Its own description says build and on-device optical validation have not been run.
-- Existing CI workflow `.github/workflows/check.yml` runs Android unit tests and a dev APK build, plus backend Go build/vet/tests on PRs. The signed production release workflow is separate and must not be used as a routine PR check.
-- Contributor guidance specifies JDK 17, `./gradlew testDevDebugUnitTest` and `./gradlew assembleDevDebug`.
-- No JMT Music EIRS capsule, evidence ledger or problem-solving handoff existed on `main` when this task began.
+## Evidence semantics
+- --check validates repository record structure and conservative consistency only.
+- --verify-live checks GitHub Actions run ID, repository, exact head SHA and conclusion against public GitHub API. It does not establish test quality or product/device behavior.
+- CI cannot prove physical DAC/bit-perfect output, listening quality, OEM rendering, accessibility or production readiness.
+- No ledger entries have been fabricated. Promote evidence only after a completed run is tied to exact commit SHA and independently read back.
 
-## Changes planned in this task
+## Last verified state before this extension
+- PR #2 head: 44616f14b6fff9d1a12dcfff0898901099dbde4a.
+- EIRS run 51120867467 completed successfully on that exact SHA.
+- General Check run 51120867425 was in progress on that exact SHA; prior runs were cancelled by newer commits.
+- Android build/tests, Go checks on final candidate, device playback, audio output, UI rendering and production behavior were not yet verified.
 
-- Resume protocol, problem-solving/learning protocol and music-specific GO/NO-GO release gate.
-- Task capsule and append-only incident/lesson log.
-- Evidence ledger and standard-library validation tooling.
-- Secret-free pull-request workflow to validate repository EIRS metadata.
-- No application/runtime changes.
+## Extension commits
+- Workflow live-evidence verification: 52440319756639568307d95025d0177109f8a377.
+- Structured lesson index: c8d593193633018832d62bbc07d77be349348bcc.
+- Evidence verifier and lesson retrieval: 7a9b2b032a534120b6a7ba841f6158f64b178508.
+- Expanded tests: e5eb1cb414f893f906a24fd9af4b9de385a8a096.
+- Documentation updates: being committed.
 
-## Verification status
-
-- Live repository and branch state inspected.
-- EIRS checker and its tests: **passed** in GitHub Actions run `51120651132` on exact code/test SHA `65086af5d209b2ed6428f3d73863509debfdc8ae`. Both validation and unit-test steps completed successfully. The later `1dab7ac...` commit only updated this handoff document; it did not change checker/test code.
-- Existing Android/Go Check workflow run `51120751216` was pending on handoff SHA `1dab7ac...` at last inspection; do not claim it passed.
-- Android unit tests/build and Go checks have not yet been confirmed for the final handoff SHA.
-- Device, playback, audio-output, visual, provider and production verification: not run.
-- No deployment, release signing, merge, app code, dependencies, secrets or backend changes authorized or performed.
-
-## Latest implementation handoff — 22 December 2026
-
-- Ten files added: three operating prompts, task capsule, empty evidence ledger, append-only problem-solving log, current handoff, Python checker, Python unit tests and GitHub Actions workflow.
-- All ten files were fetched back from GitHub after creation; stored contents and blob SHAs were confirmed.
-- Draft PR #2: https://github.com/hk1911369-eng/BitChord/pull/2 — open, draft, unmerged; base `main` at `7fea3d11b6e76d142ff78ce36fd24034c820cac0`.
-- EIRS workflow run `51120651132` completed successfully. GitHub's job readback confirms both `Validate task capsule and evidence ledger` and `Test EIRS validation rules` passed on SHA `65086af5...`.
-- A later handoff-only commit advanced the PR head to `1dab7ac12467bb7265897fc8fc76441e3a0293bf`; its general Check workflow run `51120751216` was pending at last inspection.
-- No evidence-ledger record was added: the current ledger remains empty until a fresh evidence record can be bound to the final candidate SHA and fully recorded.
-
-## Next single action
-
-Refresh Check run `51120751216` on the current PR head. If it fails, inspect the job logs and repair only this task's allowed files; if it passes, read back the final handoff and keep the evidence ledger tied to exact observed SHAs.
+## Next action
+Wait for EIRS and general Check workflows on final PR head. If EIRS fails, inspect logs and fix only EIRS scope. If Android/Go Check fails, classify baseline versus introduced before changing anything. Read back final diff and keep PR draft until all checks and review gates pass.
