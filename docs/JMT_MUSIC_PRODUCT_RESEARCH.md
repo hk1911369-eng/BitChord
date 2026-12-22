@@ -207,9 +207,9 @@ The mainstream services are not the only standard. Local-first and self-hosted p
 
 ### PixelPlayerOSS
 
-The active open-source successor to PixelPlayer is built with Kotlin, Jetpack Compose, Media3/ExoPlayer, FFmpeg, Room, Hilt, DataStore and WorkManager. Its published feature set includes local scanning, common audio formats, gapless playback, crossfade and custom transitions, queue controls, smart playlists from local history, lyrics, listening statistics, optional Jellyfin/Navidrome/Subsonic streaming, offline downloads, backup/restore and an offline Smart Mix composer.
+The active open-source successor to PixelPlayer is built with Kotlin, Jetpack Compose, Media3/ExoPlayer, FFmpeg, Room, Hilt, DataStore and WorkManager. Its published feature set includes local scanning, common audio formats, gapless playback, crossfade and custom transitions, queue controls, smart playlists from local history, lyrics, listening statistics, optional Jellyfin/Navidrome/Subsonic streaming, offline downloads, backup/restore and an offline Smart Mix composer that accepts a mix description, adjustable energy and duration, and preview.
 
-**JMT adaptation:** make local playback a first-class experience, not a fallback screen. Build a local Smart Mix that works without network access; preserve playlists, likes, lyrics, stats and playback state in backup/restore; add self-hosted streaming only as an optional source; make downloads and cache behavior inspectable.
+**JMT adaptation:** make local playback a first-class experience, not a fallback screen. Build a local Smart Mix that works without network access, supports intent, duration and an energy target only when measured audio features are available, and lets listeners preview before replacing the queue; preserve playlists, likes, lyrics, stats and playback state in backup/restore; add self-hosted streaming only as an optional source; make downloads and cache behavior inspectable.
 
 Reference: https://github.com/PixelPlayerHQ/PixelPlayerOSS and https://f-droid.org/packages/com.lostf1sh.pixelplayeross/
 
