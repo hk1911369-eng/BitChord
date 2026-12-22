@@ -235,3 +235,16 @@ Before implementation, inspect the current Compose architecture and preserve the
 Required states: loading/scanning, permission/empty library, no eligible tracks, generated preview, failure/retry, and successful queue action. Verify process recreation for persisted settings and add tests for signal mapping, settings persistence, queue semantics and all important states. CI is not device sign-off; real phone verification remains required for final feature completion.
 
 Do not modify PR #1. Do not merge, sign, publish, deploy or distribute without explicit owner authorization.
+
+
+## Active task — Smart Mix listener-facing integration (23 December 2026)
+
+- Task: `JMT-MUSIC-LOCAL-SMART-MIX-UI-001`.
+- Branch: `feat/local-smart-mix-ui-queue`, stacked on the CI-verified engine branch `feat/local-smart-mix-composer` (PR #3).
+- Implemented in this working branch: Local Music header entry point; offline composer with Comfort/Discover/Balanced, duration/count/artist-diversity/explicit controls; persisted versioned preferences through AppSettings; device-owned ListeningStats monthly aggregation (PeerListening excluded); candidate mapping from local track ID, device-local likes, play counts and real last-played timestamps; preview with artwork, track explanations, remove-from-preview and regenerate; loading/permission/empty/error/no-eligible states; Add to Queue / Play Next without whole-queue replacement; Play Mix only when the queue is empty; identity-based removal of the exact inserted queue occurrences for undo. Queue insertion and undo are disabled in Listen Together to avoid broadcasting local file metadata.
+- New tests: settings encode/decode and bounds; local monthly history aggregation and missing timestamps; candidate mapping and exact queue-entry identity mapping.
+- New English and Bangla Smart Mix strings.
+- No changes to PlaybackService, QueueCoordinator, downloads, provider sources, auth, package identity or PR #1.
+- Verification status: **not yet CI-verified**. No Gradle build/test, physical device install, accessibility review, process-recreation test on device, or listening journey has been claimed. Open a draft PR stacked on PR #3 and use its EIRS/Check/TV workflows as the next verification gate.
+- Release status: HOLD. No merge, signing, publishing, deployment or distribution.
+
