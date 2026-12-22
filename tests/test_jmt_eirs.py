@@ -11,7 +11,7 @@ SPEC.loader.exec_module(jmt_eirs)
 
 
 class EirsValidationTests(unittest.TestCase):
-    def test_repository_capsule_empty_ledger_and_empty_lessons_are_valid(self):
+    def test_repository_records_and_promoted_lesson_are_valid(self):
         self.assertEqual(jmt_eirs.validate(), [])
 
     def test_duplicate_evidence_ids_are_rejected(self):
