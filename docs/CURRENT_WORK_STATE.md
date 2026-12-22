@@ -6,7 +6,7 @@ Default branch: main
 Active task branch: chore/gradle-ci-job-timeouts  
 Task: JMT-MUSIC-CI-GRADLE-TIMEOUTS-001  
 Base: feat/jmt-music-eirs-continuity at ba15b2a0dddf0388d52ec65bf37c0d0034dfe057  
-PR: pending creation after this handoff commit.  
+PR #5: https://github.com/hk1911369-eng/BitChord/pull/5 — open, draft, unmerged; head aaf4a17478bd4045013e5f6117785159b70d7361.  
 PR #1: open/draft/unmerged Liquid Glass/rebrand work; untouched.  
 PR #2: open/draft/unmerged EIRS foundation.  
 PR #3: open/draft/unmerged Local Smart Mix engine; do not merge or modify from this task.  
@@ -21,7 +21,7 @@ Observed on PR #3 candidate SHA db8c0cf020fbc54c9e40f8dea549dbb8a940a482:
 - Repeated inspections did not produce terminal status or downloadable artifacts. Job-log retrieval returned BlobNotFound. No Gradle failure or root cause is confirmed.
 - Workflow source inspection showed the Android and TV jobs had no explicit job-level timeout. This is a missing reliability guardrail, not proof of the cause of those stalls.
 
-A separate, low-risk task capsule JMT-MUSIC-CI-GRADLE-TIMEOUTS-001 was created on chore/gradle-ci-job-timeouts. It adds timeout-minutes: 45 to the Android job in .github/workflows/check.yml and the Android TV job in .github/workflows/tv.yml. Existing test/build commands, artifact names/paths, permissions, secrets handling and concurrency settings are intended to remain unchanged. The incident is documented as INC-2026-12-23-CI-001; root cause remains unknown and no reusable high-confidence lesson has been promoted.
+A separate, low-risk task capsule JMT-MUSIC-CI-GRADLE-TIMEOUTS-001 was created on chore/gradle-ci-job-timeouts. PR #5 is open as a draft against feat/jmt-music-eirs-continuity; it is mergeable at the current head and has no review submissions or inline review threads. It adds timeout-minutes: 45 to the Android job in .github/workflows/check.yml and the Android TV job in .github/workflows/tv.yml. Existing test/build commands, artifact names/paths, permissions, secrets handling and concurrency settings are intended to remain unchanged. The incident is documented as INC-2026-12-23-CI-001; root cause remains unknown and no reusable high-confidence lesson has been promoted.
 
 ## Smart Mix engine task — PR #3
 
