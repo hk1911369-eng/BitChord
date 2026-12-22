@@ -1,49 +1,77 @@
 # JMT Music — CURRENT WORK STATE
 
-Last refreshed: 22 December 2026 (Asia/Dhaka)  
+Last refreshed: 23 December 2026 (Asia/Dhaka)  
 Canonical repository: https://github.com/hk1911369-eng/BitChord  
 Default branch: main  
-Active branch: feat/jmt-music-eirs-continuity  
-Task: JMT-MUSIC-EIRS-FOUNDATION-001  
-PR #2: https://github.com/hk1911369-eng/BitChord/pull/2 — open, draft, unmerged.  
-PR #1: https://github.com/hk1911369-eng/BitChord/pull/1 — separate Liquid Glass/rebrand work; untouched.
+Active documentation branch: docs/jmt-music-product-expectations  
+Task: JMT-MUSIC-PRODUCT-EXPECTATIONS-001  
+Task base: feat/jmt-music-eirs-continuity at ba15b2a0dddf0388d52ec65bf37c0d0034dfe057  
+Current task objective: consolidate durable owner expectations, product principles, preservation requirements and continuation instructions. Documentation-only; no app/runtime changes.
 
-## Mission and boundaries
-Port JMT Academy's repository-backed handoff, problem-solving, evidence and learning discipline to JMT Music. This is engineering workflow infrastructure, not a user-facing music feature or model retraining. No playback/runtime changes under this task.
+## Canonical durable project memory
 
-## Implemented foundation
-- Mandatory session-resume protocol, durable current-work handoff and task capsule with allowed/prohibited path boundaries.
-- Music-specific GO/NO-GO release gate covering listening journeys, audio evidence, privacy/security, accessibility, licensing, platform support and device sign-off.
-- Append-only incident log and structured, searchable lesson index.
-- Evidence ledger bound to exact commit SHA and evidence references.
-- Standard-library Python checker with structural validation, ranked lesson retrieval and live GitHub Actions evidence verification.
-- Unit tests for malformed records, duplicate IDs, future timestamps, lesson retrieval and GitHub API authentication headers.
-- GitHub Actions workflow runs EIRS checks with least-privilege permissions (contents: read, actions: read); its short-lived workflow token is passed as GH_TOKEN. No personal access token or stored secret is required.
+- Product expectations index: docs/JMT_MUSIC_PRODUCT_EXPECTATIONS.md
+- Owner's GO-ON continuation prompt: docs/JMT_MUSIC_GO_ON_PROMPT.md
+- Mandatory session resume: docs/JMT_MUSIC_EIRS_RESUME_PROMPT.md
+- Current handoff: this file
+- Release/change gate: docs/JMT_MUSIC_GO_NO_GO_PROMPT.md
+- Supporting research: docs/JMT_MUSIC_2026_2046_FUTURE_PROOF_ROADMAP.md
+- Problem-solving protocol: docs/JMT_MUSIC_PROBLEM_SOLVING_PROTOCOL.md
+- Task capsules: .jmt/task-capsule.json and .jmt/task-capsules/
+- Incident log: .jmt/problem-solving-log.md
+- Verified lessons: .jmt/lessons.json
+- Exact-SHA evidence: .jmt/evidence-ledger.json
 
-## Confirmed incidents and lessons
-1. INC-2026-12-22-EIRS-001: workflow invoked --verify-live before the checker implemented it. Exact log showed argparse rejected the option. Fixed by implementing the CLI and tests before using the command in CI. Promoted as LESSON-CI-CONTRACT-ORDER-001.
-2. INC-2026-12-22-EIRS-002: anonymous GitHub REST lookups hit HTTP 403 rate limits. Fixed with the workflow-provided token and actions: read. Promoted as LESSON-GITHUB-API-TOKEN-001.
+Future sessions must read the product expectations and GO-ON prompt as part of the mandatory resume sequence. This repository documentation is the durable project record; chat memory is not a substitute. The requirements index distinguishes owner-established requirements, research-derived opportunities, inherited-but-unverified capabilities and verified implementation. It does not imply that every planned feature exists.
 
-Both incidents are documented in .jmt/problem-solving-log.md. Lessons are in .jmt/lessons.json and retrievable using:
-python3 scripts/jmt_eirs.py --search-lessons "CI unrecognized argument"
-python3 scripts/jmt_eirs.py --search-lessons "GitHub API rate limit"
+## Live pull-request state recovered 23 December 2026
 
-## Evidence ledger
-- EVD-EIRS-001 binds the first EIRS run to SHA db3396f9f595d992ce034a6af191f8317275d423.
-- EVD-EIRS-002 binds the next EIRS run to SHA 23e8ea4b8277c2f611da3db5851935d54351dd9c; that run validated the first evidence reference.
-- The current EIRS run on SHA 2d6a4766975cc4c85b96d1aeea4bd9ccb7fec383 completed successfully as run 51122827581. It validated the two incident/lesson records and authenticated both evidence references.
-- EIRS success proves metadata validation, EIRS tests and the evidence-verifier workflow only. It does not prove app behavior.
+| PR | Branch / head | State | Current verified notes |
+|---|---|---|---|
+| #1 | feature/jmt-music-rebrand-liquid-glass / 56789669ba5454e12fa0016372713a529c2c4cdb | Open, draft, unmerged | Separate optical-glass/rebrand work. Not modified by this task. No reviews or inline threads at latest check. Build and real-device visual validation not established. |
+| #2 | feat/jmt-music-eirs-continuity / ba15b2a0dddf0388d52ec65bf37c0d0034dfe057 | Open, draft, unmerged | EIRS foundation. EIRS run 51123124639 passed; Check run 51123124952 passed both Android and Go jobs and uploaded Android dev APK artifact 17574552798. No reviews or inline threads at latest check. |
+| #3 | feat/local-smart-mix-composer / db8c0cf020fbc54c9e40f8dea549dbb8a940a482 | Open, draft, unmerged | Local Smart Mix engine only; UI/queue integration not done. EIRS 51135986818, Check 51135986775 and TV 51135986918 all completed successfully. Android unit tests and dev APK build/upload passed; Go build/vet/test passed; TV APK build/upload passed. Android artifact 17581641098 (SHA-256 e4b31309c2bb06bb1779586ab1372a316245294c816ce683ddfe7bf7eb77de34); TV artifact 17578774247 (SHA-256 345fbbfbb047b5daea75faaa50ac6fd1997b82f32f9cb5ce657129017cee89df). No reviews or inline threads at latest check. This is CI evidence only, not device/user-journey validation. |
+| #4 | docs/jmt-music-2026-2046-roadmap / 7cef6c5bab9ca0ccd5803bb21fcc8e33673a75cb | Open, draft, unmerged | Long-term research roadmap; source-backed direction, not proof of implementation. |
+| #5 | chore/gradle-ci-job-timeouts / d0909611dfdd2ae43153788df1088cab708fe8fb | Open, draft, unmerged | Adds job-level 45-minute timeouts to Android and Android TV CI jobs. EIRS 51138105033 passed; TV 51138104893 passed and uploaded artifact 17581229564 (SHA-256 063215e51d6f587ac76ccd399273c81af2d56cc7af15973629e27b5c1d31070e). Check 51138105060: Go build/vet/test passed; Android tests passed; dev APK build was still in progress at last inspection, upload pending. No reviews or inline threads at latest check. Timeout enforcement has not been demonstrated. |
 
-## Latest Android/Go verification before this handoff update
-- General Check run 51122827516 on SHA 2d6a4766975cc4c85b96d1aeea4bd9ccb7fec383: Backend · Go completed successfully (go build, go vet, go test); Android unit tests were still running at last check, with dev APK build not yet started.
-- Earlier runs were cancelled by newer commits; do not treat cancellation as a test failure or success.
-- A new run is required for the updated final PR head after this handoff change.
+All listed PRs were open, draft and unmerged at recovery. No merge, signing, publishing, deployment or distribution was performed. PR #1 was not changed. PR #4 review feedback was not separately inspected during this recovery.
 
-## Product and safety boundaries
-- No app/runtime files, playback behavior, dependencies, backend code, secrets, signing, production endpoints or deployment configuration changed.
-- PR #1 remains separate and untouched.
-- This system records and retrieves evidence-backed lessons; it does not retrain model weights or guarantee autonomous memory.
-- No fabricated lessons or device claims. The lesson index contains only two lessons derived from actual CI logs.
+## Current documentation-consolidation task
+
+Created branch: docs/jmt-music-product-expectations  
+Base SHA: ba15b2a0dddf0388d52ec65bf37c0d0034dfe057  
+Task capsule: .jmt/task-capsules/JMT-MUSIC-PRODUCT-EXPECTATIONS-001.json
+
+Files added:
+- docs/JMT_MUSIC_PRODUCT_EXPECTATIONS.md — consolidated product direction and requirements.
+- docs/JMT_MUSIC_GO_ON_PROMPT.md — owner's supplied GO-ON prompt, preserved and extended with canonical docs to read.
+
+File updated:
+- docs/JMT_MUSIC_EIRS_RESUME_PROMPT.md — now mandates reading the product expectations and GO-ON prompt and clarifies requirement/opportunity/verification distinctions.
+
+Acceptance boundaries:
+- Documentation-only. No app/runtime source, dependencies, workflows, signing, release or deployment files are in scope.
+- The requirements document is a durable index, not a claim that all requirements are implemented.
+- Open questions remain open until owner approval; research-derived opportunities are not silently promoted to commitments.
+- Every changed file must be fetched back from GitHub and the final PR diff must be checked against the task capsule allowlist.
+- EIRS CI must pass on the exact final PR head SHA.
+
+## EIRS foundation and verified lessons
+
+The EIRS repository system includes session recovery, problem-solving protocol, task capsules, append-only incident log, structured lesson retrieval, exact-SHA evidence ledger and GO/NO-GO gate.
+
+Verified lessons:
+1. LESSON-CI-CONTRACT-ORDER-001 — implement and test a CLI contract before changing workflow callers.
+2. LESSON-GITHUB-API-TOKEN-001 — use the workflow-provided least-privilege token for GitHub REST evidence checks.
+
+The Smart Mix and CI timeout work are separate tasks. Do not conflate their evidence or change their candidate SHAs while their workflows are active.
 
 ## Next action
-Refresh latest-head EIRS and Android/Go Check runs. If Android tests or dev APK build fail, inspect logs and classify root cause before modifying anything. Read back the final diff and keep PR #2 draft until all checks and review gates pass.
+
+1. Fetch/read back the two new docs, updated resume prompt, task capsule and this handoff from docs/jmt-music-product-expectations.
+2. Verify all changed paths against the capsule allowlist and inspect the complete diff.
+3. Open a draft PR against feat/jmt-music-eirs-continuity; do not merge.
+4. Verify fresh EIRS/Check workflows on the exact documentation PR head SHA. No Android app tests are applicable to this documentation-only change.
+5. Continue PR #5 CI observation without moving its candidate SHA. If Android dev APK build/upload finishes, record the exact outcome; the 45-minute timeout remains unexercised unless a job actually reaches it.
+6. Smart Mix PR #3's CI gates have now passed on its exact SHA, but do not begin UI integration until the engine task's capsule/evidence/handoff are formally updated and the task is closed. Then create a separate capsule and PR for Compose UI and playback-queue integration.
+7. Keep all release decisions on GO/NO-GO evidence. Never merge, sign, publish, deploy or distribute without explicit owner authorization.
