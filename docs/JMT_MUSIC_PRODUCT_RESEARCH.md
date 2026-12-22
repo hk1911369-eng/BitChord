@@ -1,91 +1,201 @@
-# JMT Music — Product Research and Transformation Plan
+# JMT Music — Competitive Research, UX Principles, and Product Roadmap
 
-**Status:** Research baseline and phased implementation plan  
-**Base:** BitChord fork; preserve upstream GPL-3.0 notices, attribution, and third-party licences.
+**Status:** Expanded research baseline and implementation contract  
+**Base:** BitChord fork. Preserve all upstream functionality, GPL-3.0 notices, attribution, and third-party licences.
 
-## Product direction
+## 1. Product thesis
 
-JMT Music should become an original, Android-first music experience. Learn from competitors' product mechanics, not their proprietary code, logos, trade dress, or pixel-identical screens. Do not promise access to another service's catalogue, APIs, recommendations, or premium-only capabilities unless the integration is permitted and technically verified.
+JMT Music should feel like one coherent, premium music companion — not a settings-heavy collection of unrelated features. It should be immediately usable by someone who only wants to press Play, while deeper controls remain available when needed.
 
-## Competitive feature map
+**Non-negotiable rule: additive development.** No existing playback, source, library, download, lyric, audio, integration, TV, Wear OS, or accessibility feature may be removed or silently degraded to make room for new features. Before implementing a new capability, audit the inherited code and reuse/extend an existing implementation where possible.
 
-| Product | Distinctive product strengths worth studying | JMT adaptation |
-|---|---|---|
-| Spotify | Discover Weekly-style discovery, Daily Mixes, radio/autoplay, collaborative playlists, social listening, Blend-like taste overlap, cross-device handoff, queue controls, DJ-style mixes | Transparent discovery lanes, explainable taste profiles, collaborative sessions, blend playlists, persistent queue and handoff |
-| YouTube Music | Official audio plus videos, live versions, covers, remixes, user uploads, audio/video switch, contextual mixes, YouTube account/library continuity | Version-aware track pages, live/cover/remix grouping, audio/video mode where source permits, source-aware search |
-| Apple Music | Editorial curation, artist pages, album credits, lyrics, Lossless and Spatial Audio, library-first experience, Replay summaries | Editorial shelves, credits and liner notes, clear quality badges, annual listening recap |
-| Deezer | Flow continuous personalized stream, mood/genre controls, SongCatcher identification, lyric translation, shared taste mixes and quizzes | Mood-aware radio, taste sliders, song identification entry point, translation-ready lyrics and shared mixes |
-| TIDAL | Hi-res FLAC, artist-focused editorial, credits, DJ integrations and immersive formats (availability varies) | Bitrate/codec transparency, artist/producer credits, robust external-DJ/export hooks where licensing allows |
-| Qobuz | Hi-res FLAC, human-written editorial, album reviews, artist/label following, synced lyrics and translations, detailed audio metadata | Editorial discovery, follow artists/labels, technical track details, lyrics translations |
-| Amazon Music | Alexa/device ecosystem, HD/Ultra HD and spatial catalogue, household plans and voice-led playback | Voice/search intents, output-device routing and audio-quality-aware playback |
-| SoundCloud | Independent uploads, emerging artists, remixes, DJ sets, creator-to-listener culture | Independent-source discovery and source attribution; never misrepresent upload rights |
-| Bandcamp | Direct artist support, purchases and ownership-oriented fan relationships | Clear artist support links and purchase destinations rather than pretending streams equal ownership |
-| Pandora | Radio-first stations and thumbs-based preference feedback (regional availability varies) | Simple station controls and explicit positive/negative feedback signals |
+Study competitors' product mechanics and user value. Do not copy proprietary source code, branding, artwork, trade dress, private APIs, paid catalogues, or subscription entitlements. Integrations must use permitted APIs and respect the user's existing access.
 
-## Feature inventory and priority
+## 2. Competitive research: what is worth learning
 
-### Foundation — preserve and polish
-- Search, browse, artist/album/playlist pages, local library and downloads.
-- Background playback, media session, queue, shuffle/repeat, sleep timer and playback speed.
-- Lyrics, animated artwork, favourites, history and scrobbling.
-- Crossfade, Automix, equalizer, audio output routing and source selection.
-- Spotify playlist import/integration and YouTube Music source support already present in the inherited codebase; verify current behaviour rather than rebuilding it.
+### Spotify
+- Made For You mixes use listening, sharing, saves, skips, and signals from listeners with similar taste. Discover Weekly, Release Radar, On Repeat/Repeat Rewind, and Daylist provide different discovery intents and refresh rhythms.
+- DJ supports text/voice requests to change the listening mood; Prompted Playlist turns natural-language intent into an editable playlist.
+- Blend, Jam, collaborative playlists, queue control, and cross-device continuity turn music into a social and continuous activity.
+- **JMT adaptation:** a simple "Play something for me" entry point; explainable daily/weekly mixes; New Releases from followed artists; rediscovery of saved-but-forgotten tracks; optional shared queue and taste blend.
+- Sources: Spotify playlist personalization (https://support.spotify.com/uk/article/find-playlists/); DJ (https://support.spotify.com/us/article/dj/); 2026 discovery controls (https://newsroom.spotify.com/2026-01-28/music-discovery-features/).
 
-### Discovery — build in deliberate increments
-1. **Taste model:** explicit likes/dislikes, skips, replays, completion, saves, follows and user-selected moods/genres. Keep user controls and a reset/export path.
-2. **Discovery shelves:** new releases, similar artists, deep cuts, forgotten favourites, local library rediscovery, regional scenes and editorial picks.
-3. **Continuous radio:** seed from a track, artist, album, playlist, mood or genre; diversity controls; avoid-repeat memory; queue preview.
-4. **Weekly discovery:** a periodically refreshed, explainable set of unfamiliar tracks; separate known favourites from new candidates.
-5. **Collaborative listening:** shared queue, invite links, group taste blend and session host controls.
-6. **Version intelligence:** group studio/live/acoustic/remix/cover/clean/explicit variants; let users choose a preferred version.
-7. **Listening insights:** weekly/monthly/yearly recaps, top artists/albums/genres, listening streaks and privacy-aware share cards.
+### YouTube Music
+- Samples offers a vertical preview feed and previews from artist, album, playlist, and mix pages.
+- Ask Music accepts natural-language or voice requests to create radio mixes/playlists, discover artists, and explore music/podcast topics; availability is membership/region dependent.
+- Its breadth of official recordings, live versions, covers, remixes, and DJ sets is a differentiator, as is audio/video context.
+- **JMT adaptation:** optional preview cards (never autoplay with sound unexpectedly); group alternate versions; make source and version clear; "More like this" from the current track; voice/text request composer where a permitted model/provider is configured.
+- Sources: Samples help (https://support.google.com/youtubemusic/answer/13468882); Ask Music help (https://support.google.com/youtubemusic/answer/17090260); 2026 product announcement (https://blog.youtube/news-and-events/made-on-youtube-music-new-discovery-features/).
 
-### Listening experience
-- Word- and line-synced lyrics, translation when a reliable provider exists, and credits.
-- Audio/video switching only when the selected source actually supplies both.
-- Hi-res/lossless badges only when stream metadata confirms the actual delivered format.
-- Queue preview, reorder/remove/undo, autoplay controls, gapless playback and crossfade.
-- Output-device picker, cast/remote playback where supported, Android Auto, widgets and Wear OS.
-- Offline downloads with clear source, format, storage and rights information.
+### Apple Music
+- Discovery Station, personalized picks, artist/album recommendations, editorial radio, and artist notifications.
+- AutoMix creates DJ-like transitions; lyrics include timed highlighting, translations, and pronunciations on supported tracks; Sing adds vocal controls.
+- Lossless/Hi-Res Lossless, Spatial Audio, Music Haptics, concert discovery, and a distinct classical-music discovery/search model.
+- **JMT adaptation:** polished transitions; synchronized lyric focus and optional translations; verified quality indicators; artist-follow notifications; contextual credits and concert links; classical metadata only when source data supports it.
+- Sources: Apple Music features (https://www.apple.com/apple-music/); App Store feature summary (https://apps.apple.com/us/app/apple-music/id1108187390).
 
-## Liquid-glass design direction
+### Deezer
+- Flow is an endless personalized soundtrack; Flow Tuner lets listeners include/exclude genres and subgenres.
+- SongCatcher identifies music; Shaker/taste-sharing features make it easier to compare and share taste; lyrics and translation support deeper listening.
+- Deezer's 2026 Flow Tuner announcement emphasizes user control over genre/subgenre inputs and excludes AI-generated tracks from Flow under its stated policy.
+- **JMT adaptation:** one-tap endless radio; simple genre/mood chips; "less like this" and "more like this" feedback; optional music identification; clear preference reset.
+- Source: Deezer Flow Tuner (https://newsroom-deezer.com/2026/02/deezer-launches-flow-tuner-personalized-recommendations/).
 
-Use a restrained, performance-aware glass language rather than applying blur to every component:
-- Artwork-led ambient background with a darkened/blurred backdrop behind Now Playing.
-- Floating translucent player controls, bottom navigation and sheets with subtle borders and specular highlights.
-- Layer hierarchy: artwork/background → tinted glass panels → solid high-contrast text and controls.
-- Dynamic accent derived from album artwork, constrained by contrast checks.
-- Light and dark glass variants; preserve a conventional high-contrast fallback.
-- Motion should communicate depth and transitions, not delay core playback actions.
-- Reduce blur, transparency and motion under battery/performance constraints or accessibility settings.
-- Avoid low-contrast text on busy artwork; glass is decoration, not a substitute for readable surfaces.
+### Qobuz
+- Editorially led discovery; artist/album/label context; detailed credits and technical file information.
+- 2026 mobile update introduced a redesigned player, synchronized real-time lyrics and translations, an Explore section for similar artists/albums/radio/playlists/label/genre, and swipe-based queue management.
+- **JMT adaptation:** a compact "Explore this track" panel; clear songwriter/producer/performer credits; lyric translation when licensed/available; swipe queue actions with undo; show actual stream codec/bit depth/sample rate rather than marketing labels.
+- Sources: Qobuz player/lyrics announcement (https://www.qobuz.com/us-en/magazine/story/2026/07/23/qobuz-unveils-a-new-player-and-real-time-lyrics/); Qobuz community release (https://community.qobuz.com/press-en/qobuz-unveils-a-new-player-and-real-time-lyrics).
 
-## Implementation phases
+### TIDAL
+- HiRes FLAC up to 24-bit/192 kHz (where available), standard lossless FLAC, lower-data modes, and DJ integrations with selected partner software/hardware.
+- **JMT adaptation:** quality badge derived from the actual decoded stream; data-saver mode; optional BPM/key metadata and DJ export only when source metadata and rights allow.
+- Sources: TIDAL quality guide (https://support.tidal.com/hc/en-us/articles/17412130162961-HiRes-FLAC-audio); DJ integrations (https://tidal.com/djs).
 
-1. **Brand baseline:** app display name, launcher identity, app metadata and documentation. Keep package/application ID stable initially so existing installs can update.
-2. **Glass theme:** add a user-selectable JMT Glass appearance alongside System/Light/Dark; wire persistence, settings UI, theme palette, surfaces and player overlays. Test Android API 26 fallback and API 31+ blur.
-3. **Navigation/player redesign:** refine Home, Search, Library, Now Playing, queue and artist/album details with a consistent component system.
-4. **Discovery intelligence:** instrument reliable local listening events, build deterministic recommendation baselines, then evaluate ranking quality before introducing ML.
-5. **Social/editorial/insights:** collaborative listening, editorial metadata, recap and creator support.
-6. **Verification:** compile phone/TV/Wear targets where supported, run unit tests, check accessibility/contrast, battery, memory, playback regressions and licensing.
+### Amazon Music
+- X-Ray exposes credits, related playlists, and track/artist facts during playback.
+- Alexa+ supports natural-language music requests, recommendations, playlist creation, and iterative refinement; synced lyrics are available on supported songs.
+- **JMT adaptation:** "About this track" with verified credits/facts; voice search and queue requests; optional hands-free controls; never invent credits or trivia when metadata is missing.
+- Sources: Amazon X-Ray FAQ (https://artists.amazonmusic.com/faqs); Alexa+ in app (https://digprjsurvey.amazon.com/csad/help/node/TfGX7vQtmLvNuMbILD); lyrics help (https://digprjsurvey.amazon.com/csad/help/node/T7Vr52cJWK0sj67dLP).
 
-## Engineering guardrails
+### SoundCloud
+- Track/artist/search-based Stations create a long stream of related music; strong independent creator, remix, DJ-set, and emerging-scene discovery.
+- **JMT adaptation:** source-aware independent discovery and a "start a station" action from tracks/search; distinguish official releases from user uploads and remixes.
+- Source: SoundCloud Stations (https://help.soundcloud.com/hc/en-us/articles/115003565208-Stations-and-how-they-work).
 
-- Work on a feature branch and submit a reviewable PR; do not commit to `main`.
-- Keep applicationId `com.music.bitchord` during the first rebrand phase to avoid breaking upgrade continuity. A package migration is a separate release decision.
-- Keep upstream GPL-3.0 notices and all bundled third-party attributions intact.
-- Do not scrape private APIs, bypass subscription controls, or redistribute copyrighted catalogues.
-- Recommendations must be measurable and controllable; never claim an algorithm is personalized before it uses a user's own signals.
-- Maintain offline playback and core player responsiveness when discovery services are unavailable.
+### Bandcamp
+- Purchase-owned collections, wishlists, artist following, artist messages, listening parties, reviews, and artist/merch discovery.
+- **JMT adaptation:** artist support and purchase links; follow artist/label; release notifications; never imply a stream is an owned download.
+- Source: Bandcamp for Fans (https://bandcamp.com/fans).
 
-## Research references
+### Pandora
+- Radio-first discovery and simple thumbs-up/down feedback are useful patterns even where availability is region-limited.
+- **JMT adaptation:** a low-friction station mode and clear feedback controls rather than a complicated preference editor.
 
-- Tom's Guide, *Best music streaming services available right now* (2026): https://www.tomsguide.com/buying-guide/best-music-streaming-services
-- TechRadar, *The best music streaming services* (2026): https://www.techradar.com/audio/audio-streaming/the-best-music-streaming-services
-- Deezer Universal Registration Document 2024, product features (Flow, Shaker, SongCatcher, lyrics): https://www.deezer-investors.com/wp-content/uploads/2025/05/1.-Deezer-URD-2024-final.pdf
-- What Hi-Fi, Qobuz mobile redesign and synchronized lyrics (2026): https://www.whathifi.com/streaming-entertainment/music-streaming/qobuzs-redesigned-mobile-app-has-a-new-feature-that-should-settle-arguments-once-and-for-all
-- The Verge, music streaming service comparison: https://www.theverge.com/22910685/music-listening-service-spotify-apple-youtube-amazon
-- Design Monks, Liquid Glass UI patterns: https://www.designmonks.co/blog/liquid-glass-ui
-- Clay, glassmorphism implementation practices: https://clay.global/blog/glassmorphism-ui
+## 3. JMT experience architecture: simple on the surface
 
-This is a research baseline, not a claim that every feature is implemented. Feature availability, regional rights, provider APIs and pricing must be rechecked before integration.
+### Primary navigation
+Keep the top-level structure small and familiar:
+1. **Home** — continue listening, one-tap personal radio, recent activity, a few curated discovery rows.
+2. **Search** — one search field for songs, artists, albums, playlists, lyrics, and available sources; filters stay secondary.
+3. **Library** — liked songs, playlists, albums, artists, downloads, history, and local files.
+4. **Now Playing** — always reachable from the mini-player; artwork, transport, queue, lyrics, and track details are organized as clear sections.
+
+Do not add a separate tab for every feature. Put advanced tools in contextual menus, a player detail sheet, or settings. Keep the existing navigation and routes intact while improving labels and grouping.
+
+### Home should answer three questions
+- "What can I play immediately?" — Continue Listening and one-tap Play.
+- "What fits my taste right now?" — one personal mix/radio card and a small number of mood/genre shortcuts.
+- "What is new or worth exploring?" — releases from followed artists and a restrained discovery shelf.
+
+Avoid a wall of 20 algorithmic carousels. Personalize the order; allow hide/reorder; explain why an item appears.
+
+### Now Playing should prioritize listening
+- Primary play/pause and next controls remain obvious and large.
+- Artwork is the visual anchor; title and artist stay readable.
+- Queue, lyrics, output, quality, credits, and recommendations are accessible through clear tabs/sections or a single "More" area.
+- The mini-player remains consistent while browsing.
+- Queue gestures always have visible alternatives and undo; never make swipe the only way to perform an action.
+
+### Progressive disclosure
+- Default view: familiar controls, no technical jargon.
+- Expanded view: queue, lyrics, output, audio quality, credits, and related music.
+- Advanced settings: equalizer, bit-perfect/DAC, codecs, crossfade, normalization, source selection, and developer diagnostics.
+- Keep existing power-user capabilities; relocate only if necessary and preserve direct access for current users.
+
+### Onboarding
+Ask only for a few optional taste signals (favorite artists/genres/moods). Do not block playback or require account linking. Recommendations improve from actual listens and explicit feedback over time. Offer a skip button and let users change these choices later.
+
+## 4. Liquid Glass: what it actually means
+
+Apple's public guidance describes a dynamic functional material for navigation and controls, not simply a blur overlay:
+- A distinct floating controls/navigation layer over the content layer.
+- Background content remains visible and can scroll beneath the glass.
+- Optical edge bending/refraction, highlights, reflections, light/color adaptation, depth, and responsive interaction.
+- Regular and Clear variants have different use cases; Clear is best over rich media and may need localized dimming for contrast.
+- Use it selectively. Do not put glass on every card or stack glass panels on glass panels. Keep content surfaces conventional.
+- Adapt to accessibility settings: reduced transparency, increased contrast, reduced motion; maintain legible controls and predictable hit targets.
+
+**Platform honesty:** Apple's native Liquid Glass renderer is a proprietary Apple-platform capability. Android cannot call Apple's SwiftUI/UIKit implementation. JMT Android therefore needs its own original AGSL/RuntimeShader optical material inspired by Apple's published principles — not a claim that it is literally Apple's system renderer.
+
+### JMT Optical Glass implementation requirements
+1. Render the real backdrop, not a static tint-only panel.
+2. Use a rounded-surface signed-distance field to compute edge normals and a curved refraction profile.
+3. Displace backdrop samples at the rim and corners; add restrained chromatic dispersion only at high-curvature edges.
+4. Add directional specular highlights, inner rim, ambient color pickup, and a physically separated shadow.
+5. Support Clear (media-first) and Regular (legibility-first) variants without mixing them on one surface.
+6. Make press/drag response deform or shift the optical surface subtly; morph related controls during transitions.
+7. Use the optical shader on a few key functional elements: bottom navigation, floating mini-player/transport, and transient menus/sheets. Do not glassify every content card.
+8. Use API 33+ AGSL for full refraction; older devices get an honest solid/material fallback, not a blur-only mode labeled as full optical glass.
+9. Provide a performance fallback and accessibility overrides. Default to optical refraction on supported devices; do not silently enable the frost-only mode.
+10. Test on real Android hardware with colorful moving artwork behind the glass, not only on a static dark screen.
+
+**Current branch change:** the existing lens pipeline was tuned to increase refraction height/displacement, preserve more backdrop detail, reduce opaque tint, strengthen the specular rim/shadow, and require API 33+ for the full optical treatment. This is an implementation step, not yet proof of visual parity; it requires build and on-device validation.
+
+Apple reference material:
+- Liquid Glass overview: https://developer.apple.com/documentation/TechnologyOverviews/liquid-glass
+- Custom Liquid Glass effects: https://developer.apple.com/documentation/SwiftUI/Applying-Liquid-Glass-to-custom-views
+- Human Interface Guidelines — Materials: https://developer.apple.com/design/human-interface-guidelines/materials
+- WWDC25, Meet Liquid Glass: https://developer.apple.com/videos/play/wwdc2025/219/
+
+## 5. Feature roadmap (additive; audit before building)
+
+### P0 — preserve and finish the foundation
+- Verify every inherited feature remains present and functional after rebrand and theme work.
+- Complete JMT name, icon/branding, visual system, and accessible navigation.
+- Optical Glass variants and responsive player/navigation.
+- Search quality, persistent mini-player, queue management and reliable playback.
+
+### P1 — listener-visible improvements
+- Personal radio from a song/artist/album/playlist/mood.
+- Daily Mix-style listening lanes, weekly discovery, new releases from followed artists, and forgotten-library rediscovery.
+- "More like this", "Less like this", "Don't play this artist", and "Why am I seeing this?" controls.
+- Track version grouping: studio/live/acoustic/remix/cover/clean/explicit.
+- Track Explore: related songs/albums/artists, genre/label context, credits and editorial links.
+- Synchronized lyrics, translations where available, and a compact karaoke mode.
+- Swipe-to-reorder/remove queue with undo; persistent and customizable mini-player shortcuts.
+- Verified audio quality, codec, sample rate and bit depth; data saver and download storage controls.
+
+### P2 — distinctive JMT intelligence and community
+- Conversational "Play something for..." prompt, text first and voice optional; requests create a playable mix, not a technical chat page.
+- Mood/activity radio with genre inclusion/exclusion controls.
+- Samples-style short previews with explicit tap-to-play, save, and open-full-track actions.
+- Taste Blend and shared listening queue with invite links and host controls.
+- Artist/label following, release notifications, concert links, and artist support/purchase links.
+- Listening recap (weekly/monthly/yearly) with privacy-aware share cards.
+- Listening-party mode and optional social listening, with privacy controls.
+
+### P3 — specialist features, still easy to reach
+- Advanced equalizer, output routing, USB DAC/bit-perfect controls, BPM/key, DJ integrations, spatial formats when actually supported.
+- Classical music search by composer/work/movement/performer where metadata supports it.
+- Voice assistant and hands-free queue control.
+- Cross-device handoff, Android Auto, widgets, Wear OS and TV refinements.
+
+## 6. Recommendation system: build it honestly
+
+Start with a deterministic, local-first ranking baseline before ML:
+- Positive signals: likes, saves, playlist adds, full listens, replays, follows.
+- Negative/weak signals: quick skips, repeated skips, explicit dislikes, hide artist/track.
+- Context: recent listening, time-of-day only if user consents, selected mood/genre, source availability, language/region if user chooses.
+- Candidate pools: followed artists/new releases, similar artists, collaborative-filter candidates where enough consented data exists, library rediscovery, editorial picks, source-provided radio.
+- Ranking: relevance + freshness + novelty + diversity - repetition - explicit negative feedback.
+- Explain recommendations in plain language ("Because you saved X" / "New from an artist you follow").
+- New-user cold start: optional taste selection plus popular/editorial seeds; never pretend it is personalized.
+- Give controls to pause history, clear signals, reset taste, export data, and turn personalization off.
+- Do not send raw listening history to external services without clear disclosure and consent.
+
+## 7. Engineering and compatibility guardrails
+
+- Use focused feature branches and reviewable PRs; never commit directly to `main`.
+- Keep applicationId `com.music.bitchord` until a separately planned migration; changing it would break normal in-place updates.
+- Keep GPL-3.0 and all bundled dependency notices/attributions intact.
+- No private API scraping, DRM bypass, paywall bypass, or redistribution of copyrighted catalogue content.
+- Do not claim Hi-Res/Lossless/Spatial playback unless the actual stream and output path support it.
+- No recommendation, social, or AI feature may block basic local playback.
+- Avoid introducing a required paid API. AI/voice features should be optional and degrade gracefully.
+- Build and test phone, TV, and Wear OS targets; verify playback, downloads, lyrics, queue, Bluetooth/USB audio, accessibility, battery, and memory.
+- Do not mark a feature complete until its UI, state, persistence, failure states, and tests are verified.
+
+## 8. Research references and feature availability caveat
+
+Competitor features vary by country, plan, device, catalogue rights, and rollout. Research was conducted against official product/help pages where possible. This is a strategic feature map, not a claim that JMT can reproduce proprietary catalogues or subscription entitlements.
