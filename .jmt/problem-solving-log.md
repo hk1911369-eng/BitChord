@@ -62,7 +62,7 @@ Append incidents; do not rewrite history. Never include secrets, tokens, private
 - Related task / branch / commit / PR: JMT-MUSIC-LOCAL-SMART-MIX-001; feat/local-smart-mix-composer; failing candidate SHA 62723f8c7061564550b8f78f495b40c60fcf5057; correction commit 1cd830527c498348e238b66fea5d0f2985b7e62a; PR #3.
 - Severity and user impact: Low; Android and TV candidate builds failed before release, with no runtime or user-data impact.
 - Environment (device/API/build variant/provider): GitHub Actions, ubuntu-latest, JDK 17, DevDebug Android and TV compilation.
-- Reproduction steps: Run the Check workflow's `./gradlew testDevDebugUnitTest` against failing SHA 62723f8c7061564550b8f78f495b40c60fcf5057a.
+- Reproduction steps: Run the Check workflow's `./gradlew testDevDebugUnitTest` against failing SHA 62723f8c7061564550b8f78f495b40c60fcf5057.
 - Expected: Kotlin compilation completes and the Android unit-test task executes.
 - Actual: `:app:compileDevDebugKotlin` and `:tv:compileDevDebugKotlin` fail at LocalSmartMix.kt:74 with "Smart cast to 'CharSequence' is impossible, because 'localUri' is a public API property declared in different module." The unit tests did not reach execution; the dev APK step was skipped.
 - Evidence links (redacted): https://github.com/hk1911369-eng/BitChord/actions/runs/51130152939
