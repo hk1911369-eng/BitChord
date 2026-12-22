@@ -207,6 +207,16 @@ class LocalSmartMixTest {
     }
 
     @Test
+    fun zeroPlayCountWithLastPlayedTimestampIsNotDescribedAsUnheard() {
+        val result = LocalSmartMix.compose(
+            listOf(candidate("played-before", playCount = 0, lastPlayedAtMs = now - 86_400_000L)),
+            request(durationMs = 180_000L, intent = LocalSmartMix.Intent.DISCOVER),
+        )
+
+        assertEquals("A track you have played before", result.selections.single().reason)
+    }
+
+    @Test
     fun emptyLibraryReturnsAnEmptyMix() {
         val result = LocalSmartMix.compose(emptyList(), request())
 
