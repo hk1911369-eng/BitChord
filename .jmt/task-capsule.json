@@ -21,7 +21,8 @@
       "docs/CURRENT_WORK_STATE.md",
       ".jmt/task-capsule.json",
       ".jmt/task-capsules/JMT-MUSIC-ANALOG-NOW-PLAYING-001.json",
-      ".jmt/evidence-ledger.json"
+      ".jmt/evidence-ledger.json",
+      ".github/workflows/check.yml"
     ],
     "prohibited_paths": [
       "app/**",
@@ -34,7 +35,6 @@
       "keystore.properties",
       "*.jks",
       "*.keystore",
-      ".github/workflows/**",
       "feature/Liquid Glass runtime implementation",
       "launcher/adaptive-icon/notification assets until source logo is approved",
       "provider authentication, network/source integrations, playback engine and audio DSP"
