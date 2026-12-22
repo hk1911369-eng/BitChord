@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="smart_mix">স্মার্ট মিক্স</string>
+    <string name="smart_mix_local_only">এই ডিভাইসের স্থানীয় গান ও শোনার ইতিহাস থেকে তৈরি। কোনো ক্লাউড AI নেই।</string>
+    <string name="smart_mix_permission_required">স্থানীয় গান স্ক্যান করতে অডিও অ্যাক্সেস অনুমতি দিন।</string>
+    <string name="smart_mix_grant_permission">অডিও অ্যাক্সেস দিন</string>
+    <string name="smart_mix_loading">স্থানীয় গান স্ক্যান ও এই ডিভাইসের শোনার ইতিহাস পড়া হচ্ছে…</string>
+    <string name="smart_mix_empty_library">কোনো স্থানীয় অডিও গান পাওয়া যায়নি।</string>
+    <string name="smart_mix_history_error">স্থানীয় শোনার ইতিহাস পড়া যায়নি। Smart Mix আপনার ইতিহাস অনুমান করবে না।</string>
+    <string name="smart_mix_retry">আবার চেষ্টা করুন</string>
+    <string name="smart_mix_intent">শোনার ধরন</string>
+    <string name="smart_mix_comfort">পরিচিত গান</string>
+    <string name="smart_mix_discover">নতুন আবিষ্কার</string>
+    <string name="smart_mix_balanced">ভারসাম্যপূর্ণ</string>
+    <string name="smart_mix_duration">লক্ষ্য সময়: %1$d মিনিট</string>
+    <string name="smart_mix_max_tracks">সর্বোচ্চ গান: %1$d</string>
+    <string name="smart_mix_artist_diversity">এক শিল্পীর সর্বোচ্চ গান</string>
+    <string name="smart_mix_allow_explicit">স্পষ্ট ভাষার গান রাখুন</string>
+    <string name="smart_mix_generate">প্রিভিউ তৈরি করুন</string>
+    <string name="smart_mix_regenerate">আবার প্রিভিউ তৈরি করুন</string>
+    <string name="smart_mix_preview">%1$dটি গান · প্রায় %2$d মিনিট</string>
+    <string name="smart_mix_no_eligible">এই সেটিংসে উপযুক্ত স্থানীয় গান পাওয়া যায়নি। সময় বাড়ান অথবা স্পষ্ট ভাষার গান অনুমোদন করুন।</string>
+    <string name="smart_mix_add_to_queue">কিউতে যোগ করুন</string>
+    <string name="smart_mix_play_next">পরের গান হিসেবে চালান</string>
+    <string name="smart_mix_play_now">স্মার্ট মিক্স চালান</string>
+    <string name="smart_mix_undo">শেষ কিউ যোগ বাতিল</string>
+    <string name="smart_mix_queue_private">Listen Together চলাকালে কিউ বন্ধ রাখা হয়েছে, যাতে স্থানীয় ফাইলের তথ্য অন্যদের সঙ্গে শেয়ার না হয়।</string>
+    <string name="smart_mix_remove_track">প্রিভিউ থেকে গান সরান</string>
+    <string name="smart_mix_queue_added">স্মার্ট মিক্স কিউতে যোগ হয়েছে।</string>
+    <string name="smart_mix_queue_add_failed">স্মার্ট মিক্স কিউতে যোগ করা যায়নি।</string>
+    <string name="smart_mix_play_started">স্মার্ট মিক্স চালু হয়েছে।</string>
+    <string name="smart_mix_play_failed">স্মার্ট মিক্স চালু করা যায়নি।</string>
+    <string name="smart_mix_undo_success">স্মার্ট মিক্স কিউ থেকে সরানো হয়েছে।</string>
+    <string name="smart_mix_undo_failed">স্মার্ট মিক্স বাতিল করা যায়নি। কিছু গান ইতিমধ্যে বাজতে শুরু করে থাকতে পারে।</string>
+    <string name="smart_mix_reason_artist">আপনার বেছে নেওয়া শিল্পীর গান</string>
+    <string name="smart_mix_reason_liked">আপনি গানটি পছন্দ করেছেন</string>
+    <string name="smart_mix_reason_new">আপনার শোনার ইতিহাসে নতুন</string>
+    <string name="smart_mix_reason_unplayed">এখনো শোনা হয়নি</string>
+    <string name="smart_mix_reason_rediscover">আবার আবিষ্কার করার মতো গান</string>
+    <string name="smart_mix_reason_played">আগে শুনেছেন এমন গান</string>
+    <string name="smart_mix_reason_library">আপনার অফলাইন লাইব্রেরি থেকে</string>
+</resources>
