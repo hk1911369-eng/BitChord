@@ -4,7 +4,7 @@ Canonical repository: https://github.com/hk1911369-eng/BitChord
 Product: JMT Music (fork of BitChord; retain upstream attribution and GPL-3.0 obligations).
 
 ## Mandatory start sequence
-1. Read this file, docs/CURRENT_WORK_STATE.md, docs/JMT_MUSIC_PROBLEM_SOLVING_PROTOCOL.md, docs/JMT_MUSIC_GO_NO_GO_PROMPT.md, .jmt/task-capsule.json, .jmt/evidence-ledger.json and .jmt/lessons.json.
+1. Read this file, docs/CURRENT_WORK_STATE.md, docs/JMT_MUSIC_PRODUCT_EXPECTATIONS.md, docs/JMT_MUSIC_GO_ON_PROMPT.md, docs/JMT_MUSIC_PROBLEM_SOLVING_PROTOCOL.md, docs/JMT_MUSIC_GO_NO_GO_PROMPT.md, .jmt/task-capsule.json, .jmt/evidence-ledger.json and .jmt/lessons.json. If the active task has a dedicated capsule, read it too.
 2. Confirm live default/active branches, exact SHAs, open PRs, base/head, workflow runs and review feedback. GitHub state is authoritative; chat memory is only a pointer.
 3. Run python3 scripts/jmt_eirs.py --check and python3 scripts/jmt_eirs.py --verify-live. Search prior lessons with --search-lessons "symptom component".
 4. Inspect actual source and tests relevant to the active task. Confirm capsule allowlist, denylist, acceptance criteria and recovery plan.
@@ -14,7 +14,9 @@ Product: JMT Music (fork of BitChord; retain upstream attribution and GPL-3.0 ob
 
 ## Continuity and safety
 - Keep one current handoff in docs/CURRENT_WORK_STATE.md; update it after milestones, blockers and PR transitions.
-- Product decisions belong in product docs; task boundaries in the capsule; claims in the evidence ledger; incidents in the append-only log; reusable lessons in the structured lesson index.
+- Product decisions belong in docs/JMT_MUSIC_PRODUCT_EXPECTATIONS.md; supporting research belongs in the future-proof roadmap; task boundaries in the capsule; claims in the evidence ledger; incidents in the append-only log; reusable lessons in the structured lesson index.
+- Treat the product expectations document as the consolidated index, but preserve the distinction between owner-established requirements, research-derived opportunities, inherited-but-unverified capabilities, and verified implementation. Do not turn a research idea into an owner-approved commitment without authorization.
+- The owner's copyable continuation contract is docs/JMT_MUSIC_GO_ON_PROMPT.md.
 - Fetch changed files back from GitHub after writes. API success is not readback verification.
 - Never claim build, tests, hardware output, visual quality, accessibility, security, release readiness or production behavior without matching evidence on exact candidate SHA.
 - Never store credentials, tokens, keystores, private listening data or personal account data in repository records.
