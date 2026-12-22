@@ -1,63 +1,95 @@
 {
   "version": 1,
-  "task_id": "JMT-MUSIC-LOCAL-SMART-MIX-001",
-  "created_at": "2026-12-22T17:43:20Z",
-  "objective": "Build the first testable foundation of a local-first Smart Mix composer that creates varied offline listening queues from tracks already available on the device, without network access or paid services.",
+  "task_id": "JMT-MUSIC-LOCAL-SMART-MIX-UI-001",
+  "created_at": "2026-12-23T00:00:00Z",
+  "objective": "Integrate the CI-verified local Smart Mix engine into the local-library UI with persisted settings, preview and safe queue actions.",
   "repository": {
     "full_name": "hk1911369-eng/BitChord",
-    "branch": "feat/local-smart-mix-composer",
-    "starting_commit": "ba15b2a0dddf0388d52ec65bf37c0d0034dfe057"
+    "branch": "feat/local-smart-mix-ui-queue",
+    "starting_commit": "6504b41e2196d75cc737af0ab443613b72b597e4",
+    "stacked_on": "feat/local-smart-mix-composer",
+    "stacked_pr": 3
   },
   "scope": {
     "allowed_paths": [
       ".jmt/task-capsule.json",
+      ".jmt/task-capsules/JMT-MUSIC-LOCAL-SMART-MIX-UI-001.json",
       ".jmt/evidence-ledger.json",
-      "app/src/main/java/com/music/bitchord/data/LocalSmartMix.kt",
-      "app/src/test/java/com/music/bitchord/LocalSmartMixTest.kt",
+      ".jmt/problem-solving-log.md",
       "docs/CURRENT_WORK_STATE.md",
-      ".jmt/problem-solving-log.md"
+      "app/src/main/java/com/music/bitchord/MainActivity.kt",
+      "app/src/main/java/com/music/bitchord/ui/screens/LocalFolder.kt",
+      "app/src/main/java/com/music/bitchord/ui/screens/LocalSmartMixSheet.kt",
+      "app/src/main/java/com/music/bitchord/data/settings/AppSettings.kt",
+      "app/src/main/java/com/music/bitchord/data/settings/LocalSmartMixSettings.kt",
+      "app/src/main/java/com/music/bitchord/data/stats/ListeningStats.kt",
+      "app/src/main/java/com/music/bitchord/playback/PlayerConnection.kt",
+      "app/src/main/java/com/music/bitchord/playback/QueueScreenUndo.kt",
+      "app/src/main/res/values/strings.xml",
+      "app/src/main/res/values-bn/strings.xml",
+      "app/src/test/java/com/music/bitchord/LocalSmartMixSettingsTest.kt",
+      "app/src/test/java/com/music/bitchord/LocalSmartMixSheetTest.kt",
+      "app/src/test/java/com/music/bitchord/data/stats/ListeningStatsSmartMixTest.kt",
+      "app/src/test/java/com/music/bitchord/LocalSmartMixTest.kt"
     ],
     "prohibited_paths": [
-      "app/build.gradle.kts",
-      "settings.gradle.kts",
-      "gradle/**",
-      "app/src/main/java/com/music/bitchord/playback/**",
       "app/src/main/java/com/music/bitchord/download/**",
+      "app/src/main/java/com/music/bitchord/data/sources/**",
+      "app/src/main/java/com/music/bitchord/auth/**",
+      "app/src/main/java/com/music/bitchord/playback/PlaybackService.kt",
+      "app/src/main/java/com/music/bitchord/playback/QueueCoordinator.kt",
+      "app/src/main/java/com/music/bitchord/playback/QueueTimeline.kt",
+      "app/src/main/java/com/music/bitchord/playback/BoundedQueuePlanner.kt",
       "shared/**",
       "sharedUi/**",
       "tv/**",
       "wearos/**",
       "backend/**",
+      "gradle/**",
+      ".github/workflows/**",
       "local.properties",
       "keystore.properties",
       "*.jks",
-      "*.keystore"
+      "*.keystore",
+      "PR #1 Liquid Glass/rebrand implementation"
     ]
   },
   "risk_level": "medium",
-  "dependencies": [],
+  "dependencies": [
+    "JMT-MUSIC-LOCAL-SMART-MIX-001 engine task, CI-verified on db8c0cf020fbc54e9c40f8dea549dbb8a940a482"
+  ],
   "acceptance_criteria": [
-    "Composer only selects playable tracks with localUri and never attempts network access.",
-    "Videos, podcasts, excluded tracks, invalid-duration tracks and duplicate recordings are filtered out.",
-    "Comfort, Discover and Balanced intents rank tracks using explicit local signals only.",
-    "Selection respects target duration, maximum track count and per-artist diversity limits.",
-    "Selection is deterministic for identical input and request state.",
-    "The engine returns a truthful short reason for each selected track.",
-    "Unit tests cover eligibility, duplicate filtering, intent ranking, artist diversity, duration bounds, determinism and empty results.",
-    "No existing playback, download, library, provider, account, signing or dependency behavior is changed."
+    "Expose Smart Mix only from a relevant local-library context and identify it as local/offline.",
+    "Support Comfort, Discover and Balanced intents with duration, max-track, artist-diversity and explicit-content controls.",
+    "Build candidate signals only from local listening data and device-local liked state; never send library metadata or history to providers.",
+    "Use truthful play counts and last-played timestamps. If recency is unavailable in the summary model, extend it with a defaulted field and tests; never invent timestamps.",
+    "Provide preview with artwork/title/artist, truthful reason, selected count and total duration before queue action.",
+    "Support regenerate and editing without unexpectedly discarding the current preview.",
+    "Provide explicit queue actions that preserve the current queue by default and respect existing party/queue semantics.",
+    "Provide safe identity-based undo for the Smart Mix queue action; never restore an old whole queue over intervening user edits.",
+    "Persist composer preferences using existing AppSettings SharedPreferences conventions and restore after process recreation.",
+    "Render loading/scanning, permission-required, empty-library, no-eligible-track, generated-preview, failure/retry and queue-success states.",
+    "Keep core composer and local playback offline; no AI, provider, network or paid API dependency.",
+    "Add tests for settings persistence/serialization, stats-to-candidate mapping, preview states and queue undo semantics.",
+    "No changes to PlaybackService, queue planner/coordinator internals, downloads, providers, auth, signing or package identity."
   ],
   "verification": [
     "./gradlew :app:testDevDebugUnitTest",
     "./gradlew :app:compileDevDebugKotlin",
+    "./gradlew :app:assembleDevDebug",
     "git diff --check",
-    "Review exact changed paths and read back committed files."
+    "EIRS structural validation, lesson retrieval and live evidence verification on exact final SHA",
+    "Review exact changed paths and read back committed files",
+    "Real phone verification of permission, preview, queue, undo and process-recreation journeys before claiming user-facing completion"
   ],
-  "recovery_plan": "Keep changes isolated on feat/local-smart-mix-composer. If a test fails, inspect the failure and existing lesson index before changing the algorithm. Revert only this task's new files if the approach proves unsound; do not modify existing playback or download pipelines.",
-  "resume_instruction": "Read docs/JMT_MUSIC_EIRS_RESUME_PROMPT.md and docs/CURRENT_WORK_STATE.md, inspect this capsule, search relevant lessons, then continue from the latest exact branch SHA and workflow evidence.",
+  "recovery_plan": "Keep the UI integration isolated on feat/local-smart-mix-ui-queue, stacked on PR #3. Preserve existing Media3 playback service and queue planner invariants. If safe undo cannot be implemented without changing prohibited queue internals, stop and narrow the task to preview plus non-destructive queue insertion, document the blocker, and seek separate task approval rather than implementing a fragile whole-queue restore.",
+  "resume_instruction": "Read the mandatory resume prompt, current work state, consolidated product expectations, GO-ON prompt, GO/NO-GO gate, this capsule, evidence ledger, lesson index and problem log. Recover live PR #3 and this branch's exact head; inspect verified lessons and existing queue undo patterns before implementation.",
   "owner_decisions": [
-    "JMT Music is additive and must preserve inherited functionality.",
-    "The first Smart Mix foundation must work fully offline and must not require paid APIs.",
-    "Do not claim a user-facing feature is complete until the composer is integrated into the UI and verified on device."
+    "Smart Mix must work offline and require no paid APIs.",
+    "The engine task is separate from this user-facing integration task.",
+    "Preserve inherited playback and queue behavior.",
+    "Do not merge, sign, publish, deploy or distribute without explicit owner authorization.",
+    "Do not call the feature complete until device validation and the actual listening journey are verified."
   ],
   "completion_status": "ci-verified",
   "completed_at": "2026-12-23",
@@ -89,5 +121,6 @@
     "Physical audio-output validation"
   ],
   "release_status": "HOLD",
-  "release_limitation": "Engine CI verification is not user-facing feature completion or release sign-off. No merge, device verification, playback journey, signing, publishing, deployment or distribution has been performed."
+  "release_limitation": "Engine CI verification is not user-facing feature completion or release sign-off. No merge, device verification, playback journey, signing, publishing, deployment or distribution has been performed.",
+  "status": "planned"
 }
