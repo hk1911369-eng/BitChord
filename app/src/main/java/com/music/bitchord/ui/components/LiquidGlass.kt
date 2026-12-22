@@ -34,6 +34,7 @@ import com.music.bitchord.ui.components.backdrop.effects.colorControls
 import com.music.bitchord.ui.components.backdrop.effects.lens
 import com.music.bitchord.ui.components.backdrop.highlight.Highlight
 import com.music.bitchord.ui.components.backdrop.highlight.HighlightElement
+import com.music.bitchord.ui.components.backdrop.highlight.HighlightStyle
 import com.music.bitchord.ui.components.backdrop.internal.ShapeProvider
 import com.music.bitchord.ui.components.backdrop.shadow.Shadow
 import androidx.compose.ui.unit.dp
@@ -57,15 +58,15 @@ internal val LocalGlassExport = compositionLocalOf<LayerBackdrop?> { null }
  * The backdrop blur pipeline requires [android.graphics.RenderEffect] on a
  * [android.graphics.RenderNode], available from Android 12 (API 31).
  */
-fun isGlassSupported(sdkInt: Int = Build.VERSION.SDK_INT): Boolean = sdkInt >= Build.VERSION_CODES.S
+fun isGlassSupported(sdkInt: Int = Build.VERSION.SDK_INT): Boolean = sdkInt >= Build.VERSION_CODES.TIRAMISU
 
 /** Apple-matched defaults (Echo's GlassEffectConfig()), fixed rather than user sliders. */
 private const val VIBRANCY = 1f
-private const val BLUR_RADIUS_DP = 8f
-private const val LENS_HEIGHT = 0.5f
-private const val LENS_AMOUNT = 0.5f
-private const val LENS_MAX_DP = 48f
-private const val SURFACE_OPACITY = 0.4f
+private const val BLUR_RADIUS_DP = 5f
+private const val LENS_HEIGHT = 0.85f
+private const val LENS_AMOUNT = 0.85f
+private const val LENS_MAX_DP = 72f
+private const val SURFACE_OPACITY = 0.22f
 
 /**
  * Resolution fraction the glass surface records and processes its backdrop at.
@@ -78,7 +79,7 @@ private const val SURFACE_OPACITY = 0.4f
  * shader, on as many as six surfaces at once in the middle of a fold, and the
  * blur is what hides the upscale.
  */
-private const val GLASS_RESOLUTION_SCALE = 0.33f
+private const val GLASS_RESOLUTION_SCALE = 0.5f
 
 /**
  * The blur and resolution under [AppSettings.glassPerformance]. With no lens to
@@ -254,8 +255,24 @@ fun Modifier.liquidGlass(
                 )
             }
         },
-        highlight = { Highlight.Default },
-        shadow = { Shadow.Default },
+        highlight = {
+            Highlight(
+                width = 1.2.dp,
+                blurRadius = 0.8.dp,
+                alpha = 1f,
+                style = HighlightStyle.Default.copy(
+                    color = Color.White.copy(alpha = 0.68f),
+                    falloff = 0.72f,
+                ),
+            )
+        },
+        shadow = {
+            Shadow(
+                radius = 30.dp,
+                offset = androidx.compose.ui.unit.DpOffset(0.dp, 5.dp),
+                color = Color.Black.copy(alpha = 0.22f),
+            )
+        },
         onDrawSurface = {
             drawRect(color = surfaceTintColor, size = size)
         },
