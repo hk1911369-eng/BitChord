@@ -80,6 +80,12 @@ fun LocalSmartMixSheet(
     var busy by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
+    val queueAdded = stringResource(R.string.smart_mix_queue_added)
+    val queueAddFailed = stringResource(R.string.smart_mix_queue_add_failed)
+    val playStarted = stringResource(R.string.smart_mix_play_started)
+    val playFailed = stringResource(R.string.smart_mix_play_failed)
+    val undoSuccess = stringResource(R.string.smart_mix_undo_success)
+    val undoFailed = stringResource(R.string.smart_mix_undo_failed)
     val songs = (pageState as? UiState.Success)?.data.orEmpty()
 
     LaunchedEffect(permissionGranted, pageState, retryRevision) {
@@ -103,7 +109,6 @@ fun LocalSmartMixSheet(
     fun saveSettings(next: LocalSmartMixSettings) {
         settings = next.sanitized()
         AppSettings.setLocalSmartMixSettings(settings)
-        mix = null
         message = null
     }
 
@@ -306,11 +311,7 @@ fun LocalSmartMixSheet(
                                         onClick = {
                                             scope.launch {
                                                 busy = true
-                                                message = if (onQueue(current.songs, false)) {
-                                                    null
-                                                } else {
-                                                    "Could not add the mix to the queue."
-                                                }
+                                                message = if (onQueue(current.songs, false)) queueAdded else queueAddFailed
                                                 busy = false
                                             }
                                         },
@@ -321,11 +322,7 @@ fun LocalSmartMixSheet(
                                         onClick = {
                                             scope.launch {
                                                 busy = true
-                                                message = if (onQueue(current.songs, true)) {
-                                                    null
-                                                } else {
-                                                    "Could not move the mix to play next."
-                                                }
+                                                message = if (onQueue(current.songs, true)) queueAdded else queueAddFailed
                                                 busy = false
                                             }
                                         },
@@ -338,7 +335,7 @@ fun LocalSmartMixSheet(
                                     onClick = {
                                         scope.launch {
                                             busy = true
-                                            message = if (onPlayMix(current.songs)) null else "Could not start Smart Mix."
+                                            message = if (onPlayMix(current.songs)) playStarted else playFailed
                                             busy = false
                                         }
                                     },
@@ -352,11 +349,7 @@ fun LocalSmartMixSheet(
                                     onClick = {
                                         scope.launch {
                                             busy = true
-                                            message = if (onUndo()) {
-                                                stringResource(R.string.smart_mix_undo_success)
-                                            } else {
-                                                stringResource(R.string.smart_mix_undo_failed)
-                                            }
+                                            message = if (onUndo()) undoSuccess else undoFailed
                                             busy = false
                                         }
                                     },
