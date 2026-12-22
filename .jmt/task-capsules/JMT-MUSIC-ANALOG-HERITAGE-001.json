@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "task_id": "JMT-MUSIC-ANALOG-HERITAGE-001",
+  "created_at": "2026-12-23T03:00:00+06:00",
+  "objective": "Establish an owner-directed Analog Heritage × Modern Hi-Fi brand and experience specification for JMT Music, preserving the supplied waveform concept and equal representation of Jayed, Mohammad and Talha.",
+  "repository": {
+    "full_name": "hk1911369-eng/BitChord",
+    "branch": "feat/jmt-music-analog-heritage-brand-system",
+    "starting_commit": "ba15b2a0dddf0388d52ec65bf37c0d0034dfe057",
+    "stacked_on": "feat/jmt-music-eirs-continuity",
+    "stacked_pr": 2
+  },
+  "scope": {
+    "allowed_paths": [
+      "docs/JMT_MUSIC_ANALOG_HERITAGE_DESIGN_SYSTEM.md",
+      "docs/CURRENT_WORK_STATE.md",
+      ".jmt/task-capsule.json",
+      ".jmt/task-capsules/JMT-MUSIC-ANALOG-HERITAGE-001.json"
+    ],
+    "prohibited_paths": [
+      "app/**",
+      "shared/**",
+      "sharedUi/**",
+      "tv/**",
+      "wearos/**",
+      "backend/**",
+      "gradle/**",
+      "app/build.gradle.kts",
+      "local.properties",
+      "keystore.properties",
+      "*.jks",
+      "*.keystore",
+      ".github/workflows/**",
+      "docs/JMT_MUSIC_GO_NO_GO_PROMPT.md",
+      "feature/Liquid Glass runtime implementation"
+    ]
+  },
+  "risk_level": "low",
+  "dependencies": [],
+  "acceptance_criteria": [
+    "Design direction defines Analog Heritage × Modern Hi-Fi, with modern usability as a hard constraint.",
+    "Logo concept preserves the owner-supplied waveform, gives Jayed, Mohammad and Talha equal visual dignity, and avoids forced literal initials.",
+    "Historical references from gramophones, instruments, records, tape/cassette players, radios and hi-fi systems are translated into usable design rules rather than decorative clutter.",
+    "Color, typography, motion, accessibility, light/dark and platform-specific design rules are documented.",
+    "Home, Now Playing, Library, Sound Studio and Discovery intent is defined.",
+    "No runtime code, playback behavior, dependencies, package ID, signing, provider integrations or Liquid Glass implementation is changed.",
+    "Next task is a source-asset-backed logo/vector proof and Now Playing prototype."
+  ],
+  "verification": [
+    "Read back every changed file from GitHub.",
+    "Inspect exact changed paths and compare against the capsule allowlist.",
+    "Run python3 scripts/jmt_eirs.py --check on the branch once PR CI has run or in a local checkout.",
+    "Run python3 -m unittest discover -s tests -p 'test_jmt_eirs.py' -v where repository runtime is available.",
+    "Run git diff --check in a local checkout where available.",
+    "Evaluate GO/NO-GO for this documentation-only change; do not claim app behavior or device validation."
+  ],
+  "recovery_plan": "Keep the work isolated on feat/jmt-music-analog-heritage-brand-system stacked on PR #2. If scope expands into runtime files, stop and create a separately reviewed implementation capsule. Revert only this branch if the direction is rejected; do not alter main or PR #1.",
+  "resume_instruction": "Read the EIRS resume prompt and current work state, recover live GitHub state and exact branch SHA, inspect this capsule, then continue with source-image-backed logo/vector proof and Now Playing prototype.",
+  "owner_decisions": [
+    "JMT Music adopts Analog Heritage × Modern Hi-Fi as the proposed brand direction.",
+    "Jayed, Mohammad and Talha must have equal visual dignity in the logo concept.",
+    "The supplied black hand-drawn waveform on muted sage is the logo source concept; do not replace it with a generic symbol.",
+    "Preserve com.music.bitchord, GPL-3.0 obligations, upstream attribution, signing/update continuity and inherited functionality.",
+    "Do not merge, sign, publish, deploy or distribute without separate explicit authorization."
+  ]
+}

@@ -1,49 +1,40 @@
 # JMT Music — CURRENT WORK STATE
 
-Last refreshed: 22 December 2026 (Asia/Dhaka)  
+Last refreshed: 23 December 2026 (Asia/Dhaka)  
 Canonical repository: https://github.com/hk1911369-eng/BitChord  
-Default branch: main  
-Active branch: feat/jmt-music-eirs-continuity  
-Task: JMT-MUSIC-EIRS-FOUNDATION-001  
-PR #2: https://github.com/hk1911369-eng/BitChord/pull/2 — open, draft, unmerged.  
-PR #1: https://github.com/hk1911369-eng/BitChord/pull/1 — separate Liquid Glass/rebrand work; untouched.
+Default branch: `main`  
+Main SHA: `7fea3d11b6e76d142ff78ce36fd24034c820cac0`
 
-## Mission and boundaries
-Port JMT Academy's repository-backed handoff, problem-solving, evidence and learning discipline to JMT Music. This is engineering workflow infrastructure, not a user-facing music feature or model retraining. No playback/runtime changes under this task.
+## Live pull-request map
 
-## Implemented foundation
-- Mandatory session-resume protocol, durable current-work handoff and task capsule with allowed/prohibited path boundaries.
-- Music-specific GO/NO-GO release gate covering listening journeys, audio evidence, privacy/security, accessibility, licensing, platform support and device sign-off.
-- Append-only incident log and structured, searchable lesson index.
-- Evidence ledger bound to exact commit SHA and evidence references.
-- Standard-library Python checker with structural validation, ranked lesson retrieval and live GitHub Actions evidence verification.
-- Unit tests for malformed records, duplicate IDs, future timestamps, lesson retrieval and GitHub API authentication headers.
-- GitHub Actions workflow runs EIRS checks with least-privilege permissions (contents: read, actions: read); its short-lived workflow token is passed as GH_TOKEN. No personal access token or stored secret is required.
+- PR #1 — [Start JMT Music rebrand and Liquid Glass transformation](https://github.com/hk1911369-eng/BitChord/pull/1): open, draft, unmerged; head `56789669ba5454e12fa0016372713a529c2c4cdb`; base main. It combines app-name/optical-glass/product-research changes and remains separate. Latest known workflow evidence from the earlier handoff had Android tests and TV build failing; re-fetch current runs before any decision. Do not treat this as a verified release candidate.
+- PR #2 — [Add JMT Music EIRS continuity and problem-solving system](https://github.com/hk1911369-eng/BitChord/pull/2): open, draft, unmerged; head `ba15b2a0dddf0388d52ec65bf37c0d0034dfe057`; base main. Latest fetched PR workflows: EIRS run 51123124639 success and General Check run 51123124952 success on this exact SHA. This does not prove app/device behavior.
+- PR #3 — Smart Mix composer: open, draft, stacked on PR #2; head `6504b41e2196d75cc737af0ab443613b72b597e4`.
+- PR #4 — long-range roadmap: open, draft, stacked on PR #2; head `7cef6c5bab9ca0ccd5803bb21fcc8e33673a75cb`.
+- PR #5 — Gradle CI timeouts: open, draft, stacked on PR #2; head `d0909611dfdd2ae43153788df1088cab708fe8fb`.
+- PR #6 — product expectations / GO-ON continuity: open, draft, stacked on PR #2; head `5b7f782045f7d74b5212c0aae813cf6e753b8217`.
+- PR #7 — Smart Mix UI/queue: open, draft, stacked on PR #3; head `819070e751ab88c0306e48eeef6472c41ea20bb2`.
 
-## Confirmed incidents and lessons
-1. INC-2026-12-22-EIRS-001: workflow invoked --verify-live before the checker implemented it. Exact log showed argparse rejected the option. Fixed by implementing the CLI and tests before using the command in CI. Promoted as LESSON-CI-CONTRACT-ORDER-001.
-2. INC-2026-12-22-EIRS-002: anonymous GitHub REST lookups hit HTTP 403 rate limits. Fixed with the workflow-provided token and actions: read. Promoted as LESSON-GITHUB-API-TOKEN-001.
+No reviews or inline comments were returned for PR #2 in the latest inspection. Do not infer review status for other PRs.
 
-Both incidents are documented in .jmt/problem-solving-log.md. Lessons are in .jmt/lessons.json and retrievable using:
-python3 scripts/jmt_eirs.py --search-lessons "CI unrecognized argument"
-python3 scripts/jmt_eirs.py --search-lessons "GitHub API rate limit"
+## Current task: JMT-MUSIC-ANALOG-HERITAGE-001
 
-## Evidence ledger
-- EVD-EIRS-001 binds the first EIRS run to SHA db3396f9f595d992ce034a6af191f8317275d423.
-- EVD-EIRS-002 binds the next EIRS run to SHA 23e8ea4b8277c2f611da3db5851935d54351dd9c; that run validated the first evidence reference.
-- The current EIRS run on SHA 2d6a4766975cc4c85b96d1aeea4bd9ccb7fec383 completed successfully as run 51122827581. It validated the two incident/lesson records and authenticated both evidence references.
-- EIRS success proves metadata validation, EIRS tests and the evidence-verifier workflow only. It does not prove app behavior.
+Branch: `feat/jmt-music-analog-heritage-brand-system`  
+Starting SHA: `ba15b2a0dddf0388d52ec65bf37c0d0034dfe057` (PR #2 head)  
+Stacked on PR #2; keep the new design work isolated from PR #1's Liquid Glass implementation.
 
-## Latest Android/Go verification before this handoff update
-- General Check run 51122827516 on SHA 2d6a4766975cc4c85b96d1aeea4bd9ccb7fec383: Backend · Go completed successfully (go build, go vet, go test); Android unit tests were still running at last check, with dev APK build not yet started.
-- Earlier runs were cancelled by newer commits; do not treat cancellation as a test failure or success.
-- A new run is required for the updated final PR head after this handoff change.
+Owner-directed direction: **Analog Heritage × Modern Hi-Fi**. Brand line: **Analog Soul. Digital Freedom.** The app should draw from gramophones, musical instruments, shellac/vinyl, reel-to-reel and cassette machines, vintage radios and classic hi-fi. Keep modern Android usability, accessibility, performance and playback reliability.
 
-## Product and safety boundaries
-- No app/runtime files, playback behavior, dependencies, backend code, secrets, signing, production endpoints or deployment configuration changed.
-- PR #1 remains separate and untouched.
-- This system records and retrieves evidence-backed lessons; it does not retrain model weights or guarantee autonomous memory.
-- No fabricated lessons or device claims. The lesson index contains only two lessons derived from actual CI logs.
+Logo concept: preserve the supplied black hand-drawn waveform on muted sage. Its intended meaning is three equal founder voices—Jayed, Mohammad and Talha—forming one continuous musical signal. Do not force J/M/T letterforms or assign unequal visual hierarchy. Refine the original into a clean vector master only after working from the actual source image bytes; no replacement generic mark.
+
+Design scope: design specification and EIRS records only. No runtime code, launcher assets, playback, dependencies, package ID, signing, provider integration or Liquid Glass changes in this phase.
+
+## EIRS continuity
+
+Mandatory docs read from PR #2 head: resume prompt, current state, problem-solving protocol, GO/NO-GO gate, root task capsule, evidence ledger and lessons index. Existing lessons cover CI command sequencing and authenticated GitHub Actions evidence retrieval; neither is directly applicable to this design-only work.
+
+The root EIRS checker requires a version-1 capsule, exact 40-character starting SHA, allowed/prohibited path arrays, non-empty acceptance/verification arrays, and valid risk level. Do not add unobserved evidence or invent a lesson.
 
 ## Next action
-Refresh latest-head EIRS and Android/Go Check runs. If Android tests or dev APK build fail, inspect logs and classify root cause before modifying anything. Read back the final diff and keep PR #2 draft until all checks and review gates pass.
+
+Complete the isolated design-system specification and task capsule, create a focused draft PR stacked on PR #2, read back all changed files, and inspect the exact-SHA CI result. After the design is accepted, proceed to the source-image-backed vector logo proof and Now Playing prototype under a new implementation task capsule. Keep release status NO-GO until all applicable GO/NO-GO gates are evidenced.
