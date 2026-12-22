@@ -822,6 +822,7 @@ object AppSettings {
     val filterNonMusicAudio = MutableStateFlow(true)
 
     val localMusicSort = MutableStateFlow(LocalMusicSort.TITLE_ASC)
+    val localSmartMixSettings = MutableStateFlow(LocalSmartMixSettings())
     val downloadedMusicSort = MutableStateFlow(LocalMusicSort.TITLE_ASC)
     val localMusicViewType = MutableStateFlow(LibraryViewType.LIST)
     val downloadedMusicViewType = MutableStateFlow(LibraryViewType.LIST)
@@ -1379,6 +1380,7 @@ object AppSettings {
         replayGenres.value = prefs.getBoolean(KEY_REPLAY_GENRES, true)
         filterNonMusicAudio.value = prefs.getBoolean(KEY_FILTER_NON_MUSIC_AUDIO, true)
         localMusicSort.value = readLocalMusicSort(KEY_LOCAL_MUSIC_SORT)
+        localSmartMixSettings.value = LocalSmartMixSettings.decode(prefs.getString(KEY_LOCAL_SMART_MIX_SETTINGS, null))
         downloadedMusicSort.value = readLocalMusicSort(KEY_DOWNLOADED_MUSIC_SORT)
         localMusicViewType.value = readLibraryViewType(KEY_LOCAL_MUSIC_VIEW_TYPE)
         downloadedMusicViewType.value = readLibraryViewType(KEY_DOWNLOADED_MUSIC_VIEW_TYPE)
@@ -2422,6 +2424,12 @@ object AppSettings {
         prefs.edit().putString(KEY_LOCAL_MUSIC_SORT, value.name).apply()
     }
 
+    fun setLocalSmartMixSettings(value: LocalSmartMixSettings) {
+        val safe = value.sanitized()
+        localSmartMixSettings.value = safe
+        prefs.edit().putString(KEY_LOCAL_SMART_MIX_SETTINGS, safe.encode()).apply()
+    }
+
     fun setDownloadedMusicSort(value: LocalMusicSort) {
         downloadedMusicSort.value = value
         prefs.edit().putString(KEY_DOWNLOADED_MUSIC_SORT, value.name).apply()
@@ -2818,6 +2826,7 @@ object AppSettings {
     private const val KEY_FILTER_NON_MUSIC_AUDIO = "filter_non_music_audio"
     private const val KEY_SHOW_CACHE_FOLDER = "show_cache_folder"
     private const val KEY_LOCAL_MUSIC_SORT = "local_music_sort"
+    private const val KEY_LOCAL_SMART_MIX_SETTINGS = "local_smart_mix_settings"
     private const val KEY_DOWNLOADED_MUSIC_SORT = "downloaded_music_sort"
     private const val KEY_LIBRARY_SORT = "library_sort"
     private const val KEY_DETAIL_SONG_SORTS = "detail_song_sorts"
