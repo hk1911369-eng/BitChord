@@ -17,7 +17,7 @@ Open pull requests recovered from GitHub:
 - PR #6 — product expectations / GO-ON continuity: open, draft, stacked on PR #2; head `5b7f782045f7d74b5212c0aae813cf6e753b8217`.
 - PR #7 — Smart Mix UI/queue: open, draft, stacked on PR #3; head `819070e751ab88c0306e48eeef6472c41ea20bb2`.
 - PR #8 — [Analog Heritage design system](https://github.com/hk1911369-eng/BitChord/pull/8): open, draft, unmerged; branch `feat/jmt-music-analog-heritage-brand-system`; exact head `5e6b9c25ef538bb8f13312b2f709906ad78ae49c`; base PR #2 branch at `ba15b2a0dddf0388d52ec65bf37c0d0034dfe057`. Four documentation/EIRS files only. No reviews or inline threads. It must not be merged independently of PR #2.
-- New implementation branch `feat/jmt-music-analog-now-playing`: created from PR #8 head `5e6b9c25ef538bb8f13312b2f709906ad78ae49c`. Task capsule commit `69081db2a05583ff039c5e079c8bf4ed0e3b973e`; root capsule pointer commit `1ac8fb10c1a9f46f8cbf8495510d470f7d9a3351`. No PR opened yet. It is intentionally stacked on PR #8 and therefore transitively PR #2.
+- Implementation branch `feat/jmt-music-analog-now-playing`: created from PR #8 head `5e6b9c25ef538bb8f13312b2f709906ad78ae49c`. Latest branch SHA before this handoff update: `e4325b4d7ce8f910c6301a7587f6523eb5f87eae`. It is stacked on PR #8 and transitively PR #2. A draft PR is to be opened against `feat/jmt-music-analog-heritage-brand-system` after this handoff update.
 
 ## Current implementation task
 
@@ -27,25 +27,36 @@ Starting SHA: `5e6b9c25ef538bb8f13312b2f709906ad78ae49c`.
 
 Objective: implement a focused Analog Heritage × Modern Hi-Fi Now Playing prototype in the existing shared Compose player, preserving transport/session behavior. Logo vectorization is explicitly blocked until the original owner-supplied image bytes are available; do not redraw it from description or substitute upstream `Logo.png`.
 
-Task capsule: `.jmt/task-capsules/JMT-MUSIC-ANALOG-NOW-PLAYING-001.json`. Root `.jmt/task-capsule.json` now points to this task. Allowed files are narrowly scoped to the shared player screen/controls/chrome, one style helper, a focused JVM test, implementation note, EIRS capsule/ledger and this handoff. No dependency, Gradle, backend, provider, playback engine, DSP, signing, launcher, package ID or Liquid Glass runtime changes are authorized.
+Task capsule: `.jmt/task-capsules/JMT-MUSIC-ANALOG-NOW-PLAYING-001.json`. Root `.jmt/task-capsule.json` points to this task. Allowed paths include the shared player screen/controls/chrome, one style helper, a focused JVM test, `.github/workflows/check.yml`, implementation note, EIRS capsule/ledger and this handoff. No dependency, Gradle, backend, provider, playback engine, DSP, signing, launcher, package ID or Liquid Glass runtime changes are authorized.
 
 ## Architecture recovered
 
-- Android and desktop share the main player implementation in `sharedUi/src/jvmSharedMain/kotlin/com/music/bitchord/ui/player/NowPlayingScreen.kt` (4,834 lines; current blob SHA `0860b2788af114fa47009b817d5df2f05a4cd78e`).
+- Android and desktop share the main player implementation in `sharedUi/src/jvmSharedMain/kotlin/com/music/bitchord/ui/player/NowPlayingScreen.kt` (4,834 lines at the initial inspection; source blob SHA before this task `0860b2788af114fa47009b817d5df2f05a4cd78e`).
 - `PlayerHost.kt` provides platform boundaries for settings, artwork, audio output, video/canvas, party, messages and audio pipeline.
 - `PlayerControls.kt` owns scrubber, transport and action-row components.
 - `PlayerChrome.kt` owns backdrop blending helpers.
 - `PlayerState.kt` owns artwork and seek state.
 - `sharedUi/build.gradle.kts` defines Android and JVM targets, with `jvmSharedMain` shared by both. Existing test source set is `sharedUi/src/jvmTest`.
-- The current Now Playing implementation is feature-rich and deeply stateful (queue, lyrics, output, casting, party, canvas/video, orientation, seek, gestures). Do not replace or broadly rewrite it. Make a minimal additive visual change and preserve every callback and state path.
-- Existing root `Logo.png` is an upstream repository asset, not proof of the owner's supplied waveform artwork. Do not repurpose it as the new JMT logo.
+- The existing Now Playing implementation is feature-rich and deeply stateful (queue, lyrics, output, casting, party, canvas/video, orientation, seek, gestures). This task does not replace it or modify its playback state/callback paths.
+
+## Implementation completed in this pass
+
+- Added `AnalogHeritagePlayerStyle.kt` with warm ivory, muted sage, aged brass and charcoal tokens.
+- Applied brass progress and ivory track colors to seek and volume sliders.
+- Changed the player canvas fallback to charcoal.
+- Changed the track-title display moment to a restrained serif; artist metadata retains its existing sans-serif treatment.
+- Changed the no-art placeholder accent to muted sage.
+- Added `AnalogHeritagePlayerStyleTest.kt`, checking ivory/brass/sage contrast against charcoal.
+- Added `docs/JMT_MUSIC_ANALOG_NOW_PLAYING_IMPLEMENTATION.md` documenting scope and limitations.
+- Added a `Shared UI JVM tests` step (`./gradlew :sharedUi:jvmTest`) to the general Check workflow so the new shared-module regression test is actually run in CI. The task capsule was amended to allow only this one workflow file.
+- The changes are visual-only. No playback engine, queue, lyrics, output routing, provider, account, media session, Canvas/video, DSP or platform host behavior was intentionally changed.
 
 ## EIRS lessons and problem-solving
 
 Read the resume prompt, current state, problem-solving protocol, GO/NO-GO gate, root capsule, evidence ledger and lessons index. The two verified lessons are:
 1. `LESSON-CI-CONTRACT-ORDER-001`: implement/test CLI contract before wiring CI callers.
 2. `LESSON-GITHUB-API-TOKEN-001`: use least-privilege workflow token for GitHub REST evidence checks.
-Neither is directly applicable to the current Compose visual task. No debugging incident has been observed in this new task; do not invent one.
+Neither is directly applicable to this Compose visual task. No debugging incident has been observed in this new task; do not invent one.
 
 ## Latest exact-SHA CI observation for PR #8
 
@@ -56,6 +67,14 @@ Candidate SHA: `5e6b9c25ef538bb8f13312b2f709906ad78ae49c`.
   - Android job `158024571133`: still IN PROGRESS at latest observation. Setup steps passed; `Tests` step still running; APK build/upload pending.
 - Recheck Android job before using this result. No local Gradle/Python execution, APK installation, device playback, UI rendering or accessibility checks are claimed.
 
+## Current verification status for this implementation
+
+- Candidate before this handoff update: `e4325b4d7ce8f910c6301a7587f6523eb5f87eae`.
+- GitHub compare from task starting SHA confirms exactly these 10 changed paths: `.github/workflows/check.yml`, two task-capsule records, this handoff, implementation note, style helper, NowPlayingScreen, PlayerChrome, PlayerControls and the JVM style test.
+- No local checkout or Gradle runtime was available; no tests or build are claimed as run locally.
+- PR CI has not yet been triggered for this implementation branch. Open the focused draft PR and inspect exact-SHA EIRS, sharedUi JVM tests, Android unit tests and APK build before considering the implementation verified.
+- No device rendering, TalkBack, large-font, playback journey or audio output checks have been performed.
+
 ## Product and safety constraints
 
 - Product: JMT Music, fork of BitChord; preserve GPL-3.0 and upstream attribution.
@@ -65,15 +84,10 @@ Candidate SHA: `5e6b9c25ef538bb8f13312b2f709906ad78ae49c`.
 - No paid APIs/services/dependencies without explicit approval.
 - No merge, signing, publishing, deployment or distribution without separate explicit authorization.
 
-## Work completed in this continuation
+## Logo dependency
 
-- Recovered live repository metadata, default branch, all eight open PRs, PR #8 exact head/base, review state and exact-SHA workflow status.
-- Read all mandatory EIRS continuity documents and records.
-- Inspected current player architecture and confirmed the Now Playing implementation is shared across Android and desktop.
-- Created isolated branch `feat/jmt-music-analog-now-playing`.
-- Added implementation task capsule and pointed root capsule to it.
-- No runtime code or logo assets have been changed yet.
+The owner's black hand-drawn waveform on muted sage remains the required source. The repository's upstream `Logo.png` is not that supplied JMT artwork. Do not create a replacement mark or alter launcher assets without the original image bytes.
 
 ## Next action
 
-Continue architecture inspection around the existing NowPlayingScreen's artwork stage, background and transport composition, then implement the smallest additive Analog Heritage visual treatment with focused tests. Keep the logo work blocked until the actual source image bytes are available. Recheck PR #8 Android CI separately; do not wait for or alter PR #1 Liquid Glass work. Update this handoff and evidence ledger after implementation and exact-SHA CI.
+Open a draft implementation PR against PR #8's branch. Inspect exact-SHA EIRS, `:sharedUi:jvmTest`, Android unit tests and `assembleDevDebug`; fix only verified failures. Then review the visual prototype on a real Android device and obtain the original waveform image before beginning logo vectorization.
