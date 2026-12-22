@@ -199,3 +199,61 @@ Start with a deterministic, local-first ranking baseline before ML:
 ## 8. Research references and feature availability caveat
 
 Competitor features vary by country, plan, device, catalogue rights, and rollout. Research was conducted against official product/help pages where possible. This is a strategic feature map, not a claim that JMT can reproduce proprietary catalogues or subscription entitlements.
+
+
+## 9. Open-source Android player benchmark
+
+The mainstream services are not the only standard. Local-first and self-hosted players expose the parts of music playback that a streaming subscription cannot solve: ownership of the library, metadata correctness, offline reliability, user-controlled storage and playback that remains useful without an account.
+
+### PixelPlayerOSS
+
+The active open-source successor to PixelPlayer is built with Kotlin, Jetpack Compose, Media3/ExoPlayer, FFmpeg, Room, Hilt, DataStore and WorkManager. Its published feature set includes local scanning, common audio formats, gapless playback, crossfade and custom transitions, queue controls, smart playlists from local history, lyrics, listening statistics, optional Jellyfin/Navidrome/Subsonic streaming, offline downloads, backup/restore and an offline Smart Mix composer.
+
+**JMT adaptation:** make local playback a first-class experience, not a fallback screen. Build a local Smart Mix that works without network access; preserve playlists, likes, lyrics, stats and playback state in backup/restore; add self-hosted streaming only as an optional source; make downloads and cache behavior inspectable.
+
+Reference: https://github.com/PixelPlayerHQ/PixelPlayerOSS and https://f-droid.org/packages/com.lostf1sh.pixelplayeross/
+
+### Auxio
+
+Auxio prioritizes a fast, opinionated offline library experience. Its documented features include Media3 playback, careful artist/album-artist grouping, disc and track metadata, SD-card-aware folders, playback-state persistence, gapless playback, ReplayGain, Android Auto, widgets and privacy-focused local operation.
+
+**JMT adaptation:** prioritize correct library semantics over decorative features. Preserve album artist, track/disc number, original date and folder context; make scans incremental and recoverable; keep the library responsive with large collections; support ReplayGain without forcing it on listeners.
+
+Reference: https://github.com/OxygenCobalt/Auxio
+
+### Finamp
+
+Finamp is a client for a user's own Jellyfin music server. It combines streaming and offline downloads with gapless playback, transcoding for constrained networks, dynamic artwork colors, lyrics, ReplayGain, Android Auto/CarPlay and optional AudioMuse-based sonic analysis.
+
+**JMT adaptation:** support user-owned libraries and optional self-hosted sources; offer adaptive stream quality where the server supports it; make offline downloads explicit and durable; use analysis only when the user opts in and the data source is clear.
+
+Reference: https://github.com/finamp-app/finamp
+
+### Linthra and other offline-first clients
+
+Linthra demonstrates a useful separation: the app works as a local offline player without an account, while Jellyfin, Navidrome/Subsonic and Plex connections are optional. Its feature set includes local browsing, playlists, favourites, queue controls, background playback and downloads from connected servers.
+
+**JMT adaptation:** local music must never be gated behind sign-in or a cloud connection. Self-hosted providers should be modular and optional, with provider failure isolated from local playback.
+
+Reference: https://f-droid.org/packages/io.github.thezupzup.linthra/
+
+### Hybrid-client experiments
+
+Projects such as YumaPlayer illustrate the appeal of combining YouTube Music library access, Spotify-oriented discovery, local files, FLAC streaming and automix in one client. Treat these as product/architecture experiments, not as permission to reuse code or rely on undocumented/private interfaces. Every source must be reviewed for license, API terms, authentication safety, availability and maintenance risk before adoption.
+
+Reference: https://github.com/MuwMx/YumaPlayer
+
+### Cross-player conclusions
+
+| Capability | JMT product requirement |
+|---|---|
+| Local-first playback | Fully usable without account, internet or provider availability |
+| Library correctness | Stable identities, album artist, multi-artist credits, track/disc order, folder and SD-card handling |
+| Offline mix generation | Local Smart Mix with Comfort, Discover and Balanced intents; no network dependency |
+| Playback reliability | Gapless, crossfade, queue recovery, process-death restore, headset and background controls |
+| Audio integrity | ReplayGain/normalization as opt-in processing; transparent codec/rate/bit-depth reporting; no unsupported bit-perfect claims |
+| Storage | Download manager, cache visibility, free-space awareness, duplicate handling and backup/restore |
+| Self-hosted sources | Optional Jellyfin/Navidrome/Subsonic/Plex-style adapters; never required for local playback |
+| Privacy | Local history by default; clear consent before scrobbling, analytics or external recommendation processing |
+
+Do not add every feature to the default interface. Keep the main listener flow simple and expose specialist controls progressively. The differentiator should be that online discovery, owned music and offline listening feel like one library with transparent source and quality information.
