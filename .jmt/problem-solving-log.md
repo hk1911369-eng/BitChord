@@ -105,3 +105,20 @@ This close-out supersedes the pending-verification statements in incidents INC-2
 - The engine task capsule is marked `ci-verified` and closed at its defined engine scope. This does not close PR #3 or authorize merging.
 - No real-device install, phone/TV UI inspection, queue integration, lifecycle journey, listening journey or physical audio validation was performed. Smart Mix remains an engine foundation, not a user-facing completed feature.
 - No new general lesson is promoted: the existing lesson index contains only two CI-process lessons, neither of which generalizes to these domain/code corrections without more evidence.
+
+### INC-2026-12-23-SMART-MIX-UI-001 — Compose sheet compilation failed on Material3 opt-in and missing size import
+- Date (UTC): 2026-12-23
+- Related task / branch / commit / PR: `JMT-MUSIC-LOCAL-SMART-MIX-UI-001`; `feat/local-smart-mix-ui-queue`; failing head `70369311a9bc2c07dab16fd9e16f3e0eba5c3f07`; PR #7. Candidate correction commit: `a4aa1bd2a3475cbe237296e2307ad34e58937ca1`.
+- Severity and user impact: Low; CI could not compile the new Smart Mix UI, so no dev APK was produced. No release, runtime or user-data impact.
+- Environment (device/API/build variant/provider): GitHub Actions, Ubuntu 26.04, JDK 17, Android DevDebug and Android TV DevDebug.
+- Reproduction steps: Run PR #7 Check workflow run `51147163827` (Android job `157957798096`) and TV workflow run `51147164127` (Android TV job `157957798007`) on failing head `70369311a9bc2c07dab16fd9e16f3e0eba5c3f07`.
+- Expected: `LocalSmartMixSheet.kt` compiles for both app and TV variants; Android unit tests and APK build proceed.
+- Actual: Android `:app:compileDevDebugKotlin` and TV `:tv:compileDevDebugKotlin` both failed. Compiler diagnostics reported experimental Material3 API use at lines 111, 132 and 134, and unresolved `size` at line 285. Android test task did not reach test execution; both APK build/upload steps were skipped.
+- Evidence links (redacted): https://github.com/hk1911369-eng/BitChord/actions/runs/51147163827 and https://github.com/hk1911369-eng/BitChord/actions/runs/51147164127
+- Hypotheses and falsifying experiments: The exact Kotlin diagnostics point to a missing `ExperimentalMaterial3Api` opt-in for the bottom-sheet API and a missing `androidx.compose.foundation.layout.size` import. The same source file is compiled by both app and TV variants, explaining the shared failure.
+- Root cause: confirmed by compiler diagnostics and source inspection. `LocalSmartMixSheet.kt` used Material3 APIs requiring opt-in without annotating the composable, and called `Modifier.size` without importing the extension.
+- Failed attempts and why they failed: No retry was performed on the unchanged failing SHA; rerunning it would reproduce the same compile failure.
+- Fix and regression test: On candidate commit `a4aa1bd2a3475cbe237296e2307ad34e58937ca1`, added the `ExperimentalMaterial3Api` import and function-level `@OptIn(ExperimentalMaterial3Api::class)`, and imported `androidx.compose.foundation.layout.size`. Verification is pending; no passing result is claimed yet.
+- Verification (exact commands, SHA, results): Failed Android Check run `51147163827` and TV run `51147164127` on `70369311a9bc2c07dab16fd9e16f3e0eba5c3f07`. Correction commit `a4aa1bd2a3475cbe237296e2307ad34e58937ca1` has not yet been verified by CI.
+- Reusable lesson (scope + confidence): Pending successful verification. Do not promote a lesson until the corrected app and TV compilation both pass.
+- Remaining limitations: Physical-device testing, process-recreation testing, accessibility review and a real listening journey remain outstanding.
