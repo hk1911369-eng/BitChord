@@ -2,6 +2,7 @@ import importlib.util
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 MODULE_PATH = Path(__file__).resolve().parents[1] / "scripts" / "jmt_eirs.py"
@@ -54,6 +55,17 @@ class EirsValidationTests(unittest.TestCase):
                 self.assertTrue(any("in the future" in error for error in errors))
             finally:
                 jmt_eirs.LEDGER = original
+
+    def test_github_api_headers_use_scoped_token_when_available(self):
+        with patch.dict("os.environ", {"GH_TOKEN": "temporary-test-token"}, clear=True):
+            headers = jmt_eirs.github_api_headers()
+        self.assertEqual(headers["Authorization"], "Bearer temporary-test-token")
+        self.assertEqual(headers["Accept"], "application/vnd.github+json")
+
+    def test_github_api_headers_work_without_token_for_local_public_checks(self):
+        with patch.dict("os.environ", {}, clear=True):
+            headers = jmt_eirs.github_api_headers()
+        self.assertNotIn("Authorization", headers)
 
     def test_lessons_search_ranks_component_and_symptom_matches(self):
         original = jmt_eirs.LESSONS
