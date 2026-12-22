@@ -120,3 +120,19 @@ Supersedes prior candidate/run status above. Re-read mandatory resume prompt, cu
 - Source and test files were inspected; 11 tests are present. No UI/queue integration, real device test, rendered UI inspection, listening journey or physical audio validation has been performed. Smart Mix is still an engine foundation, not a complete user-facing feature.
 
 Next action: poll runs 51128575598 and 51128575699 to completion. Inspect logs only if a step fails. After passing, record run evidence for exact SHA 5c232ee272883c7a8eba8b601137d45b2e95296b in .jmt/evidence-ledger.json, validate with EIRS checker/live verifier, and then open a new capsule/branch for the Compose Smart Mix interface and queue integration. Do not modify PR #1. No merge, signing, release, deployment or distribution authorized.
+
+## Live recovery addendum — 22 December 2026 (regression-test investigation)
+
+This entry records the test-first continuation and supersedes the earlier next-action references.
+
+- PR #3 remains open, draft and unmerged on `feat/local-smart-mix-composer`, stacked on `feat/jmt-music-eirs-continuity`. The regression-test-only commit is `f387df785eab7f51609d44296489fe93ad2443ca`.
+- PR #3 changed paths remain exactly the four capsule-allowed paths: `.jmt/task-capsule.json`, `app/src/main/java/com/music/bitchord/data/LocalSmartMix.kt`, `app/src/test/java/com/music/bitchord/LocalSmartMixTest.kt` and this handoff.
+- Source inspection identified a reason-string inconsistency: a candidate with `playCount == 0` but a non-null `lastPlayedAtMs` can be described as new to listening history in Discover mode. The scoring logic itself checks both signals before treating a track as never played; the explanation path does not.
+- Added regression test `zeroPlayCountWithLastPlayedTimestampIsNotDescribedAsUnheard` first, with no production-code change. GitHub readback confirmed the test is present. The test result has not yet been observed; do not describe the defect as reproduced until the Android test job reports it.
+- EIRS run 51129907900 completed successfully on test-only SHA `f387df785eab7f51609d44296489fe93ad2443ca`.
+- Check run 51129908609: Go job passed; Android job was still provisioning at last poll, before the Tests step.
+- TV run 51129907910: Android TV dev APK build was still running at last poll.
+- The prior Check/TV runs 51128848718 and 51128848484 were cancelled when the new test commit superseded their SHA; they are not failures and provide no verification of the new head.
+- No production-code correction, new incident, or new lesson has been made. No device/UI/listening validation has been performed.
+
+Next action: poll the latest-head Android unit-test and TV build workflows. If the new regression test fails as expected, capture the exact failure, then make the smallest correction to `reasonFor` and verify the test passes. If it does not fail, inspect the test setup and logic rather than forcing a red result. Re-run all applicable checks on the final exact SHA, update the evidence ledger only with independently verified workflow evidence, and keep Smart Mix classified as an engine foundation until UI/queue integration and device verification exist. Do not touch PR #1 or merge/sign/release/deploy/distribute.
