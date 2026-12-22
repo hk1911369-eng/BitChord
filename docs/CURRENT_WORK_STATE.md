@@ -3,47 +3,75 @@
 Last refreshed: 22 December 2026 (Asia/Dhaka)  
 Canonical repository: https://github.com/hk1911369-eng/BitChord  
 Default branch: main  
-Active branch: feat/jmt-music-eirs-continuity  
-Task: JMT-MUSIC-EIRS-FOUNDATION-001  
-PR #2: https://github.com/hk1911369-eng/BitChord/pull/2 — open, draft, unmerged.  
-PR #1: https://github.com/hk1911369-eng/BitChord/pull/1 — separate Liquid Glass/rebrand work; untouched.
+Active branch: feat/local-smart-mix-composer  
+Current task: JMT-MUSIC-LOCAL-SMART-MIX-001  
+Stacked base: feat/jmt-music-eirs-continuity at ba15b2a0dddf0388d52ec65bf37c0d0034dfe057  
+PR #1: https://github.com/hk1911369-eng/BitChord/pull/1 — open, draft, unmerged; rebrand, optical-glass implementation and product research.  
+PR #2: https://github.com/hk1911369-eng/BitChord/pull/2 — open, draft, unmerged; EIRS foundation.  
+PR #3: not yet opened; local Smart Mix work is on the active branch.
 
-## Mission and boundaries
-Port JMT Academy's repository-backed handoff, problem-solving, evidence and learning discipline to JMT Music. This is engineering workflow infrastructure, not a user-facing music feature or model retraining. No playback/runtime changes under this task.
+## Product north star
 
-## Implemented foundation
-- Mandatory session-resume protocol, durable current-work handoff and task capsule with allowed/prohibited path boundaries.
-- Music-specific GO/NO-GO release gate covering listening journeys, audio evidence, privacy/security, accessibility, licensing, platform support and device sign-off.
-- Append-only incident log and structured, searchable lesson index.
-- Evidence ledger bound to exact commit SHA and evidence references.
-- Standard-library Python checker with structural validation, ranked lesson retrieval and live GitHub Actions evidence verification.
-- Unit tests for malformed records, duplicate IDs, future timestamps, lesson retrieval and GitHub API authentication headers.
-- GitHub Actions workflow runs EIRS checks with least-privilege permissions (contents: read, actions: read); its short-lived workflow token is passed as GH_TOKEN. No personal access token or stored secret is required.
+JMT Music is intended to be a best-in-class Android music experience across online listening and offline/local playback. It should combine useful ideas from Spotify, YouTube Music, Apple Music, TIDAL, Qobuz, Deezer, Amazon Music, SoundCloud, Bandcamp, Pandora and strong open-source players without copying proprietary code, branding, private APIs, DRM bypasses or paid entitlements.
 
-## Confirmed incidents and lessons
-1. INC-2026-12-22-EIRS-001: workflow invoked --verify-live before the checker implemented it. Exact log showed argparse rejected the option. Fixed by implementing the CLI and tests before using the command in CI. Promoted as LESSON-CI-CONTRACT-ORDER-001.
-2. INC-2026-12-22-EIRS-002: anonymous GitHub REST lookups hit HTTP 403 rate limits. Fixed with the workflow-provided token and actions: read. Promoted as LESSON-GITHUB-API-TOKEN-001.
+The detailed competitive research, UX architecture, optical-glass requirements and phased roadmap are in docs/JMT_MUSIC_PRODUCT_RESEARCH.md on PR #1's branch. Research highlights:
+- Spotify: personalized mixes, discovery cadence, natural-language DJ and social listening.
+- YouTube Music: broad alternate versions/live/remixes, Samples-style previews, radio and contextual discovery.
+- Apple Music: polished transitions, lyrics, discovery and high-quality audio presentation.
+- TIDAL/Qobuz: honest lossless/Hi-Res handling, credits and editorial exploration.
+- PixelPlayerOSS: local-first smart mixes, offline library, gapless/crossfade, self-hosted libraries, backup/restore and optional online lookups.
+- Auxio: fast, accurate local-library organization, gapless playback, ReplayGain and opinionated low-friction UX.
+- Finamp: offline downloads, transcoded streaming and self-hosted music support.
 
-Both incidents are documented in .jmt/problem-solving-log.md. Lessons are in .jmt/lessons.json and retrievable using:
-python3 scripts/jmt_eirs.py --search-lessons "CI unrecognized argument"
-python3 scripts/jmt_eirs.py --search-lessons "GitHub API rate limit"
+Core product rule: additive development. Preserve inherited playback, sources, downloads, library, lyrics, audio routing, integrations, TV/Wear OS and accessibility. A green unit test is not proof of actual device audio or UI behavior.
 
-## Evidence ledger
-- EVD-EIRS-001 binds the first EIRS run to SHA db3396f9f595d992ce034a6af191f8317275d423.
-- EVD-EIRS-002 binds the next EIRS run to SHA 23e8ea4b8277c2f611da3db5851935d54351dd9c; that run validated the first evidence reference.
-- The current EIRS run on SHA 2d6a4766975cc4c85b96d1aeea4bd9ccb7fec383 completed successfully as run 51122827581. It validated the two incident/lesson records and authenticated both evidence references.
-- EIRS success proves metadata validation, EIRS tests and the evidence-verifier workflow only. It does not prove app behavior.
+## Current repository and PR state
 
-## Latest Android/Go verification before this handoff update
-- General Check run 51122827516 on SHA 2d6a4766975cc4c85b96d1aeea4bd9ccb7fec383: Backend · Go completed successfully (go build, go vet, go test); Android unit tests were still running at last check, with dev APK build not yet started.
-- Earlier runs were cancelled by newer commits; do not treat cancellation as a test failure or success.
-- A new run is required for the updated final PR head after this handoff change.
+- PR #1 head: 9a0f8c50ade2870c6250ba401a245dbacaf97ac7; open, draft, mergeable; no review submissions or inline review threads at last inspection.
+- PR #2 head: ba15b2a0dddf0388d52ec65bf37c0d0034dfe057; open, draft, mergeable; no review submissions or inline review threads at last inspection.
+- PR #2 EIRS workflow run 51123124639 completed successfully on that exact SHA.
+- PR #2 general Check run 51123124952 completed successfully on that exact SHA. Android unit tests and dev APK build/upload passed; Go build, vet and tests passed.
+- PR #2 checks do not validate PR #1 optical rendering or any device listening journey.
+- PR #1 and PR #2 remain separate and unmerged. No merge, signing, release, deployment or distribution has been authorized.
 
-## Product and safety boundaries
-- No app/runtime files, playback behavior, dependencies, backend code, secrets, signing, production endpoints or deployment configuration changed.
-- PR #1 remains separate and untouched.
-- This system records and retrieves evidence-backed lessons; it does not retrain model weights or guarantee autonomous memory.
-- No fabricated lessons or device claims. The lesson index contains only two lessons derived from actual CI logs.
+## EIRS foundation
+
+Implemented on PR #2:
+- Resume protocol and durable handoff.
+- Music-specific problem-solving protocol and GO/NO-GO release gate.
+- Task capsule, evidence ledger, incident log and structured lesson index.
+- Python checker for structural validation, lesson retrieval and authenticated live GitHub Actions evidence verification.
+- Two evidence-backed CI lessons: workflow CLI contract ordering and authenticated GitHub API access.
+- EIRS workflow and Android/Go checks passed on PR #2's exact head SHA above.
+
+EIRS is repository-backed continuity and evidence retrieval; it does not retrain model weights or guarantee autonomous memory.
+
+## Active task: local-first Smart Mix composer
+
+Task capsule: .jmt/task-capsule.json  
+Branch: feat/local-smart-mix-composer  
+Starting SHA: ba15b2a0dddf0388d52ec65bf37c0d0034dfe057  
+Latest code SHA before this handoff update: b9dbf5ea93fb7069800bd689c03a5a8cd8101ae9
+
+Implemented so far:
+- Added app/src/main/java/com/music/bitchord/data/LocalSmartMix.kt.
+- Added app/src/test/java/com/music/bitchord/LocalSmartMixTest.kt.
+- Composer is a pure local-only engine: it accepts caller-provided local tracks/signals and has no network, account, provider, playback or download dependency.
+- It filters remote-only rows, videos, podcasts, excluded/invalid tracks and duplicate local URIs.
+- It supports Comfort, Discover and Balanced ranking intents; liked/familiar/recency/skip/seed-artist signals; duration and track-count limits; artist diversity; deterministic selection; and short explanation strings.
+- No existing runtime flow has been rewired yet. This is an engine foundation, not a user-facing feature complete state.
+- No Gradle tests or Android build have been run for this new task yet. The new test suite must run on the exact PR candidate SHA before claims of correctness.
+
+## Scope and safety
+
+The active capsule allows only:
+- .jmt/task-capsule.json
+- app/src/main/java/com/music/bitchord/data/LocalSmartMix.kt
+- app/src/test/java/com/music/bitchord/LocalSmartMixTest.kt
+- docs/CURRENT_WORK_STATE.md
+
+Do not alter existing playback/download pipelines, dependencies, signing, app identity, provider integrations, shared UI, TV/Wear OS or backend in this task. Search relevant EIRS lessons before debugging. Keep changes focused and additive.
 
 ## Next action
-Refresh latest-head EIRS and Android/Go Check runs. If Android tests or dev APK build fail, inspect logs and classify root cause before modifying anything. Read back the final diff and keep PR #2 draft until all checks and review gates pass.
+
+Create a draft PR #3 stacked on feat/jmt-music-eirs-continuity, inspect the exact changed-path diff, then run the Android unit-test and compile/build workflows. Fix only evidenced failures within the capsule. After the engine passes, the next task is to wire it into an ordinary-listener-facing offline Smart Mix composer with duration/intent controls, persistence, empty/error states and real-device verification. Keep PR #1's Liquid Glass/rebrand work untouched.
