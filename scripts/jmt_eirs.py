@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Validate JMT Music continuity records and retrieve verified lessons."""
 from __future__ import annotations
-import argparse, json, re, sys
+import argparse, json, os, re, sys
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -124,6 +124,13 @@ def search_lessons(query: str) -> list[dict[str,Any]]:
     ranked.sort(key=lambda x:(-x[0],x[1]["lesson_id"]))
     return [x[1] for x in ranked]
 
+def github_api_headers() -> dict[str,str]:
+    headers={"Accept":"application/vnd.github+json","User-Agent":"JMT-Music-EIRS"}
+    token=os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+    if token:
+        headers["Authorization"]=f"Bearer {token}"
+    return headers
+
 def verify_live_evidence() -> list[str]:
     ledger=json.loads(LEDGER.read_text(encoding="utf-8")); failures=[]; checked=0
     expected={"passed":"success","failed":"failure","skipped":"skipped","flaky":"failure","unavailable":"cancelled","inconclusive":"neutral"}
@@ -132,7 +139,7 @@ def verify_live_evidence() -> list[str]:
         if ref.get("kind")!="github_actions_run": continue
         checked+=1; run_id=ref["run_id"]
         url=f"https://api.github.com/repos/hk1911369-eng/BitChord/actions/runs/{run_id}"
-        req=Request(url,headers={"Accept":"application/vnd.github+json","User-Agent":"JMT-Music-EIRS"})
+        req=Request(url,headers=github_api_headers())
         try:
             with urlopen(req,timeout=15) as response: run=json.loads(response.read().decode("utf-8"))
         except (HTTPError,URLError,TimeoutError,json.JSONDecodeError) as exc:
