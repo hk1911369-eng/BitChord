@@ -56,3 +56,20 @@ Append incidents; do not rewrite history. Never include secrets, tokens, private
 - Verification (exact commands, SHA, results): EIRS workflow run 51122827581 passed on SHA 2d6a4766975cc4c85b96d1aeea4bd9ccb7fec383; structural validation, unit tests and authenticated live verification of both ledger records completed successfully: https://github.com/hk1911369-eng/BitChord/actions/runs/51122827581.
 - Reusable lesson (scope + confidence): CI automation that calls GitHub REST endpoints should use the workflow's least-privilege GITHUB_TOKEN and only the required read permission; do not rely on anonymous rate limits. Scope: GitHub Actions integrations. Confidence: high.
 - Remaining limitations: Local execution without a token remains subject to anonymous public API rate limits.
+
+### INC-2026-12-23-SMART-MIX-001 — Cross-module local URI smart-cast compilation failure
+- Date (UTC): 2026-12-22
+- Related task / branch / commit / PR: JMT-MUSIC-LOCAL-SMART-MIX-001; feat/local-smart-mix-composer; failing candidate SHA 62723f8c7061564550b8f78f495b40c60fcf5057; correction commit 1cd830527c498348e238b66fea5d0f2985b7e62a; PR #3.
+- Severity and user impact: Low; Android and TV candidate builds failed before release, with no runtime or user-data impact.
+- Environment (device/API/build variant/provider): GitHub Actions, ubuntu-latest, JDK 17, DevDebug Android and TV compilation.
+- Reproduction steps: Run the Check workflow's `./gradlew testDevDebugUnitTest` against failing SHA 62723f8c7061564550b8f78f495b40c60fcf5057a.
+- Expected: Kotlin compilation completes and the Android unit-test task executes.
+- Actual: `:app:compileDevDebugKotlin` and `:tv:compileDevDebugKotlin` fail at LocalSmartMix.kt:74 with "Smart cast to 'CharSequence' is impossible, because 'localUri' is a public API property declared in different module." The unit tests did not reach execution; the dev APK step was skipped.
+- Evidence links (redacted): https://github.com/hk1911369-eng/BitChord/actions/runs/51130152939
+- Hypotheses and falsifying experiments: The compiler diagnostic identifies the nullable property read twice across a module boundary. This is not a test assertion failure or dependency-resolution failure.
+- Root cause: confirmed. Kotlin cannot smart-cast the public API property after a null check because its getter is not guaranteed stable across module boundaries.
+- Failed attempts and why they failed: No workaround or retry was applied to the failing SHA; rerunning the same source would reproduce the same compiler diagnostic.
+- Fix and regression test: Snapshot `song.localUri` into a local immutable variable before checking null and blankness. Committed as 1cd830527c498348e238b66fea5d0f2985b7e62a. No test was weakened or removed. Verification on the corrected SHA is still running; do not mark this incident fully resolved until Android tests and relevant builds complete.
+- Verification (exact commands, SHA, results): Failing run 51130152939 on 62723f8c7061564550b8f78f495b40c60fcf5057; compile failure confirmed. Corrected SHA 1cd830527c498348e238b66fea5d0f2985b7e62a: EIRS run 51131348279 passed; Go build/vet/test passed in Check run 51131348261; Android Tests step and TV dev APK build were still in progress at last poll.
+- Reusable lesson (scope + confidence): When a nullable public API property from another module must be checked and then used, snapshot it into a local val before the null/blank checks to provide a stable smart-cast target. Scope: Kotlin multiplatform/module-boundary code. Confidence: high for this compiler pattern; promote to the lesson index only after the corrected build verifies.
+- Remaining limitations: The separate Discover explanation regression test has not yet been executed because the original candidate failed compilation. No phone UI, playback integration, device listening or physical audio validation has been performed.
