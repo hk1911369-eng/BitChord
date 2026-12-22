@@ -39,3 +39,20 @@ Append incidents; do not rewrite history. Never include secrets, tokens, private
 - Verification (exact commands, SHA, results): JMT Music EIRS workflow run 51122131812; SHA 23e8ea4b8277c2f611da3db5851935d54351dd9c; structural validation passed, unit tests passed, live evidence verification passed.
 - Reusable lesson (scope + confidence): For coordinated code/CI contract changes, commit and test the implementation and CLI first; update the workflow invocation last. Do not expose a new CI command until the checked-in program accepts it. Scope: all repository CI workflows. Confidence: high.
 - Remaining limitations: This incident concerns only EIRS CI orchestration; it does not validate Android playback, device output or production behavior.
+
+### INC-2026-12-22-EIRS-002 — Anonymous GitHub Actions evidence requests hit API rate limits
+- Date (UTC): 2026-12-22
+- Related task / branch / commit / PR: JMT-MUSIC-EIRS-FOUNDATION-001; feat/jmt-music-eirs-continuity; failing head c87a7299039089405f3970f3406cac2460fbfeb8; PR #2.
+- Severity and user impact: Low; CI evidence verification failed, with no application/runtime or user-data impact.
+- Environment (device/API/build variant/provider): GitHub Actions; public GitHub REST API.
+- Reproduction steps: Run --verify-live against two valid GitHub Actions evidence records without an Authorization header.
+- Expected: The verifier fetches each run and checks repository, SHA and conclusion.
+- Actual: Both requests returned HTTP 403 rate limit exceeded. Structural validation and EIRS unit tests passed.
+- Evidence links (redacted): https://github.com/hk1911369-eng/BitChord/actions/runs/51122555907
+- Hypotheses and falsifying experiments: Inspected job logs; both independent run lookups failed with the same anonymous API rate-limit response, not a missing run or SHA mismatch.
+- Root cause: confirmed. The verifier used unauthenticated requests; GitHub's unauthenticated REST quota was exhausted for the runner's shared egress IP.
+- Failed attempts and why they failed: Retrying anonymous requests cannot reliably restore quota and would leave CI nondeterministic.
+- Fix and regression test: Use the workflow-provided GITHUB_TOKEN as GH_TOKEN, add only actions: read permission, and test both authenticated-header and no-token local behavior.
+- Verification (exact commands, SHA, results): Pending rerun on the updated workflow commit; do not mark the fix verified until the EIRS workflow completes.
+- Reusable lesson (scope + confidence): CI automation that calls GitHub REST endpoints should use the workflow's least-privilege GITHUB_TOKEN and only the required read permission; do not rely on anonymous rate limits. Scope: GitHub Actions integrations. Confidence: high.
+- Remaining limitations: Local execution without a token remains subject to anonymous public API rate limits.
