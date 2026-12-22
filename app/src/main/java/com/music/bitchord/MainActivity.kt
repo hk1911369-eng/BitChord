@@ -6339,7 +6339,6 @@ private fun BitChordApp(
                         }
                     }
                 },
-                onRetryHistory = {},
             )
         }
 
