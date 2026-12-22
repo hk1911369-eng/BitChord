@@ -58,5 +58,36 @@
     "JMT Music is additive and must preserve inherited functionality.",
     "The first Smart Mix foundation must work fully offline and must not require paid APIs.",
     "Do not claim a user-facing feature is complete until the composer is integrated into the UI and verified on device."
-  ]
+  ],
+  "completion_status": "ci-verified",
+  "completed_at": "2026-12-23",
+  "completion_summary": "The local-only Smart Mix engine task is complete at its defined engine scope. Exact-head EIRS, Android unit tests/dev APK build, Go build/vet/test, and Android TV dev APK build all passed on db8c0cf020fbc54c9e40f8dea549dbb8a940a482. Evidence is recorded in .jmt/evidence-ledger.json as EVD-SMART-MIX-ENGINE-EIRS-001, EVD-SMART-MIX-ENGINE-ANDROID-001 and EVD-SMART-MIX-ENGINE-TV-001.",
+  "verified_commit_sha": "db8c0cf020fbc54c9e40f8dea549dbb8a940a482",
+  "verified_workflows": [
+    {
+      "name": "JMT Music EIRS",
+      "run_id": "51135986818",
+      "conclusion": "success"
+    },
+    {
+      "name": "Check",
+      "run_id": "51135986775",
+      "conclusion": "success"
+    },
+    {
+      "name": "TV",
+      "run_id": "51135986918",
+      "conclusion": "success"
+    }
+  ],
+  "remaining_out_of_scope": [
+    "Compose Smart Mix UI and Home/Library entry points",
+    "Playback queue preview/replacement, edit, regenerate and undo behavior",
+    "Composer settings persistence and process recreation",
+    "Real phone and Android TV device validation",
+    "Rendered UI/accessibility inspection and actual listening journey",
+    "Physical audio-output validation"
+  ],
+  "release_status": "HOLD",
+  "release_limitation": "Engine CI verification is not user-facing feature completion or release sign-off. No merge, device verification, playback journey, signing, publishing, deployment or distribution has been performed."
 }
