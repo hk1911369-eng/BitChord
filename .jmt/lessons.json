@@ -28,6 +28,33 @@
         "https://github.com/hk1911369-eng/BitChord/actions/runs/51122131812"
       ],
       "verified_at": "2026-12-22T17:23:46Z"
+    },
+    {
+      "lesson_id": "LESSON-GITHUB-API-TOKEN-001",
+      "title": "Use the workflow token for GitHub REST evidence checks",
+      "components": [
+        "GitHub Actions",
+        "GitHub REST API",
+        "evidence verifier"
+      ],
+      "tags": [
+        "github-api",
+        "rate-limit",
+        "authentication",
+        "least-privilege"
+      ],
+      "symptoms": [
+        "HTTP 403 rate limit exceeded during CI",
+        "evidence lookups fail intermittently in Actions"
+      ],
+      "root_cause": "The verifier used anonymous GitHub REST requests and exhausted the shared unauthenticated API quota.",
+      "lesson": "In GitHub Actions, pass the workflow-provided GITHUB_TOKEN to API clients and grant only the required read permission (actions: read for workflow-run metadata). Do not depend on anonymous rate limits.",
+      "confidence": "high",
+      "source_incident": "INC-2026-12-22-EIRS-002",
+      "evidence_refs": [
+        "https://github.com/hk1911369-eng/BitChord/actions/runs/51122555907"
+      ],
+      "verified_at": "2026-12-22T17:25:48Z"
     }
   ]
 }
