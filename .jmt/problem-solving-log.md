@@ -56,3 +56,21 @@ Append incidents; do not rewrite history. Never include secrets, tokens, private
 - Verification (exact commands, SHA, results): EIRS workflow run 51122827581 passed on SHA 2d6a4766975cc4c85b96d1aeea4bd9ccb7fec383; structural validation, unit tests and authenticated live verification of both ledger records completed successfully: https://github.com/hk1911369-eng/BitChord/actions/runs/51122827581.
 - Reusable lesson (scope + confidence): CI automation that calls GitHub REST endpoints should use the workflow's least-privilege GITHUB_TOKEN and only the required read permission; do not rely on anonymous rate limits. Scope: GitHub Actions integrations. Confidence: high.
 - Remaining limitations: Local execution without a token remains subject to anonymous public API rate limits.
+
+
+### INC-2026-12-23-CI-001 — Android and TV Gradle jobs remain active without bounded job timeouts
+- Date (UTC): 2026-12-23
+- Related task / branch / commit / PR: JMT-MUSIC-CI-GRADLE-TIMEOUTS-001; chore/gradle-ci-job-timeouts; observed source candidate db8c0cf020fbc54c9e40f8dea549dbb8a940a482; Smart Mix PR #3.
+- Severity and user impact: Low operational reliability impact; CI runners remain occupied and required verification is unavailable. No application/runtime or user-data impact is established.
+- Environment (device/API/build variant/provider): GitHub Actions ubuntu-latest; Android Gradle unit-test job and Android TV Gradle APK-build job.
+- Reproduction steps: Inspect Check run 51135986775 / Android job 157919081917 and TV run 51135986918 / Android TV job 157918927512 on exact head SHA db8c0cf020fbc54c9e40f8dea549dbb8a940a482. Repeated job inspection reports the Gradle steps still in progress and subsequent build/artifact steps pending.
+- Expected: Android unit tests and TV APK build terminate with a success/failure result within a bounded CI execution window.
+- Actual: Android Tests and TV Build the TV dev APK remain in progress; no artifact is listed. Job log retrieval returned BlobNotFound, so no Gradle output is available.
+- Evidence links (redacted): https://github.com/hk1911369-eng/BitChord/actions/runs/51135986775 ; https://github.com/hk1911369-eng/BitChord/actions/runs/51135986918
+- Hypotheses and falsifying experiments: Workflow source inspection confirms neither Gradle job declares job-level timeout-minutes. This is a concrete missing guardrail, not proof of the cause of the observed stalls. No Gradle root cause is asserted.
+- Root cause: unknown. The workflow lacks an explicit finite job timeout; why these particular Gradle invocations stopped advancing cannot be established from the unavailable logs.
+- Failed attempts and why they failed: Repeated job/log inspection did not yield a terminal status or decoded Gradle output; the log endpoint returned BlobNotFound. No speculative source change was made to the Smart Mix engine.
+- Fix and regression test: Separate CI-hardening task adds a 45-minute job-level timeout to Android and Android TV only. No application code, test command, artifact configuration, permissions or secrets handling changes.
+- Verification (exact commands, SHA, results): Source inspection on PR #3 candidate SHA db8c0cf020fbc54c9e40f8dea549dbb8a940a482; Check run 51135986775 Go build/vet/test job passed; EIRS run 51135986818 passed; Android job 157919081917 and TV job 157918927512 remained in progress at latest inspection. Timeout enforcement itself is not yet verified.
+- Reusable lesson (scope + confidence): Do not infer a Gradle root cause from a stalled job without logs. Add explicit bounded job timeouts to long-running CI jobs and preserve the original task as a separate, capsule-scoped change. Scope: GitHub Actions workflow reliability. Confidence: provisional until the new workflow is exercised.
+- Remaining limitations: The timeout limits runaway duration; it does not diagnose Gradle daemon, dependency-resolution, runner or test deadlocks. A 45-minute cutoff may need tuning from subsequent CI observations.
