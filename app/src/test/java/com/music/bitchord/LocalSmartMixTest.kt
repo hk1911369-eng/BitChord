@@ -104,6 +104,18 @@ class LocalSmartMixTest {
     }
 
     @Test
+    fun missingTimestampDoesNotMislabelAPlayedTrackAsUnheard() {
+        val played = candidate("played", playCount = 3, lastPlayedAtMs = null)
+
+        val result = LocalSmartMix.compose(
+            listOf(played),
+            request(durationMs = 180_000L, intent = LocalSmartMix.Intent.COMFORT),
+        )
+
+        assertEquals("A track you have played before", result.selections.single().reason)
+    }
+
+    @Test
     fun discoverIntentPrefersNeverPlayedOverRecentlyRepeatedTracks() {
         val familiar = candidate("repeated", playCount = 30, lastPlayedAtMs = now - 1_000L)
         val undiscovered = candidate("unheard")
