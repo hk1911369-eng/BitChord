@@ -55,12 +55,13 @@ val LocalAppBackdrop = staticCompositionLocalOf<Backdrop> { error("No AppBackdro
 internal val LocalGlassExport = compositionLocalOf<LayerBackdrop?> { null }
 
 /**
- * The backdrop blur pipeline requires [android.graphics.RenderEffect] on a
- * [android.graphics.RenderNode], available from Android 12 (API 31).
+ * Full JMT optical glass requires Android RuntimeShader/AGSL (API 33+).
+ * Earlier releases retain the app's non-glass fallback rather than presenting
+ * a blur-only surface as if it were the full optical treatment.
  */
 fun isGlassSupported(sdkInt: Int = Build.VERSION.SDK_INT): Boolean = sdkInt >= Build.VERSION_CODES.TIRAMISU
 
-/** Apple-matched defaults (Echo's GlassEffectConfig()), fixed rather than user sliders. */
+/** JMT optical-glass tuning: refraction is deliberately visible, not blur-only. */
 private const val VIBRANCY = 1f
 private const val BLUR_RADIUS_DP = 5f
 private const val LENS_HEIGHT = 0.85f
@@ -71,13 +72,10 @@ private const val SURFACE_OPACITY = 0.22f
 /**
  * Resolution fraction the glass surface records and processes its backdrop at.
  *
- * A third, which is what Echo's `glassResolutionScale` comes to at this blur
- * radius. It was briefly raised to a half while the sharp-text bug was being
- * chased — wrongly, as it turned out: the cause was a transparent backdrop, not
- * the resample (see MainActivity's `paintBackdrop`). A third is nine times fewer
- * pixels than full resolution through the colour matrix, the blur and the lens
- * shader, on as many as six surfaces at once in the middle of a fold, and the
- * blur is what hides the upscale.
+ * Half-resolution retains enough edge detail for the stronger lens displacement
+ * while still reducing shader work substantially versus a full-resolution pass.
+ * The backdrop is opaque (see MainActivity's `paintBackdrop`), so refraction
+ * samples real artwork and controls rather than a transparent layer.
  */
 private const val GLASS_RESOLUTION_SCALE = 0.5f
 
@@ -193,9 +191,11 @@ fun Modifier.liquidGlassRim(shape: CornerBasedShape): Modifier {
 }
 
 /**
- * Renders this composable as a liquid glass surface sampling [LocalAppBackdrop]:
- * vibrancy, blur and lens refraction, then a theme-adaptive surface tint (light
- * glass on light theme, dark on dark). Returns the receiver unchanged on devices
+ * Renders this composable as JMT Optical Glass, sampling [LocalAppBackdrop] and
+ * combining vibrancy, a restrained blur, edge refraction, chromatic dispersion,
+ * a directional specular rim and a floating shadow. This is an Android AGSL
+ * implementation inspired by public Liquid Glass design principles; Apple's
+ * native proprietary renderer is not available to third-party Android apps. Returns the receiver unchanged on devices
  * without RenderEffect support — callers should still gate on [isGlassSupported]
  * to fall back to the regular Haze treatment there.
  *
@@ -206,8 +206,8 @@ fun Modifier.liquidGlassRim(shape: CornerBasedShape): Modifier {
  * sample would be sampling a layer nothing is drawing into.
  *
  * Under [AppSettings.glassPerformance] the lens goes and the blur frosts instead,
- * for phones that can't spare the refraction shader. The vibrancy, tint, rim and
- * shadow are the same either way.
+ * for phones that can't spare the refraction shader. This is an explicit fallback,
+ * not the default JMT Glass appearance. The vibrancy, tint, rim and shadow remain.
  *
  * [shape] is restricted to [CornerBasedShape] because the backdrop's lens effect
  * throws for any other shape type.
