@@ -90,3 +90,18 @@ Append incidents; do not rewrite history. Never include secrets, tokens, private
 - Verification (exact commands, SHA, results): Source readback passed on SHA 8183c8c84e646be028f7af86aa323de40aa1bd3a. EIRS run 51132708973 passed; Go build/vet/test passed in Check run 51132708846. Android Tests and TV dev APK build were still in progress at last poll; no Android unit-test or TV build success is claimed.
 - Reusable lesson (scope + confidence): Keep explanation predicates aligned with the domain predicates used by ranking/eligibility; when multiple signals define a state, do not classify from one signal alone. Confidence: provisional until the regression test executes successfully. Do not promote to .jmt/lessons.json yet.
 - Remaining limitations: Android regression result and APK builds pending; no UI/queue integration, device test, listening journey or physical audio validation.
+
+
+## Smart Mix engine close-out — 23 December 2026
+
+This close-out supersedes the pending-verification statements in incidents INC-2026-12-23-SMART-MIX-001 and INC-2026-12-23-SMART-MIX-002. The historical incident descriptions above are retained unchanged.
+
+- Exact verified PR #3 head: `db8c0cf020fbc54c9e40f8dea549dbb8a940a482`.
+- EIRS run `51135986818` completed successfully: capsule/evidence/lesson validation, EIRS unit tests, lesson retrieval and live evidence verification all passed.
+- Check run `51135986775` completed successfully: Android `testDevDebugUnitTest`, Android `assembleDevDebug`, Go `go build ./...`, `go vet ./...` and `go test ./...` passed. Android dev APK artifact `17581641098` was uploaded with SHA-256 `e4b31309c2bb06bb1779586ab1372a316245294c816ce683ddfe7bf7eb77de34`.
+- TV run `51135986918` completed successfully and uploaded TV dev APK artifact `17578774247` with SHA-256 `345fbbfbb047b5daea75faaa50ac6fd1997b82f32f9cb5ce657129017cee89df`.
+- The Android unit-test job passed after the immutable `localUri` snapshot correction, so the cross-module Kotlin smart-cast correction is CI-verified. The Android test suite also passed with `zeroPlayCountWithLastPlayedTimestampIsNotDescribedAsUnheard` present, so the Discover explanation correction is CI-verified. The test was not observed failing on a prior run; the source-level cause was established by inspection.
+- Evidence records added to `.jmt/evidence-ledger.json`: `EVD-SMART-MIX-ENGINE-EIRS-001`, `EVD-SMART-MIX-ENGINE-ANDROID-001`, `EVD-SMART-MIX-ENGINE-TV-001`.
+- The engine task capsule is marked `ci-verified` and closed at its defined engine scope. This does not close PR #3 or authorize merging.
+- No real-device install, phone/TV UI inspection, queue integration, lifecycle journey, listening journey or physical audio validation was performed. Smart Mix remains an engine foundation, not a user-facing completed feature.
+- No new general lesson is promoted: the existing lesson index contains only two CI-process lessons, neither of which generalizes to these domain/code corrections without more evidence.
