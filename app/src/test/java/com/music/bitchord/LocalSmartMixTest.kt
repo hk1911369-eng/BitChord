@@ -22,6 +22,7 @@ class LocalSmartMixTest {
         liked: Boolean = false,
         excluded: Boolean = false,
         isVideo: Boolean = false,
+        isVideoOrigin: Boolean = false,
         isPodcast: Boolean = false,
         isExplicit: Boolean? = false,
     ) = LocalSmartMix.Candidate(
@@ -32,6 +33,7 @@ class LocalSmartMixTest {
             thumbnailUrl = null,
             localUri = uri,
             isVideo = isVideo,
+            isVideoOrigin = isVideoOrigin,
             isPodcast = isPodcast,
             isExplicit = isExplicit,
         ),
@@ -64,6 +66,7 @@ class LocalSmartMixTest {
             candidate("local"),
             candidate("remote", uri = null),
             candidate("video", isVideo = true),
+            candidate("video-origin", isVideoOrigin = true),
             candidate("podcast", isPodcast = true),
             candidate("excluded", excluded = true),
             candidate("zero-duration", durationMs = 0L),
@@ -130,6 +133,22 @@ class LocalSmartMixTest {
 
         assertEquals(2, result.selections.size)
         assertEquals(2, result.songs.map { it.artist }.distinct().size)
+    }
+
+    @Test
+    fun missingArtistTagsDoNotCollapseTheWholeLibraryIntoOneArtist() {
+        val candidates = listOf(
+            candidate("untagged-1", artist = ""),
+            candidate("untagged-2", artist = ""),
+            candidate("untagged-3", artist = ""),
+        )
+
+        val result = LocalSmartMix.compose(
+            candidates,
+            request(durationMs = 540_000L, maxPerArtist = 1),
+        )
+
+        assertEquals(3, result.selections.size)
     }
 
     @Test
