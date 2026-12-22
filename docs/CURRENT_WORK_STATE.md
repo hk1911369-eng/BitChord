@@ -72,6 +72,18 @@ The active capsule allows only:
 
 Do not alter existing playback/download pipelines, dependencies, signing, app identity, provider integrations, shared UI, TV/Wear OS or backend in this task. Search relevant EIRS lessons before debugging. Keep changes focused and additive.
 
+## Latest live verification refresh — 22 December 2026
+
+Candidate SHA: a39a1db7454641a3a82769b0c03e1a9768734ddf (PR #3, branch feat/local-smart-mix-composer).
+- PR #3 remains open, draft, unmerged and mergeable; base is feat/jmt-music-eirs-continuity at ba15b2a0dddf0388d52ec65bf37c0d0034dfe057.
+- Changed paths were rechecked and remain exactly the four capsule-allowed files: task capsule, LocalSmartMix.kt, LocalSmartMixTest.kt and this handoff.
+- EIRS run 51126960523 completed successfully on this exact SHA (metadata validation, EIRS tests, lesson retrieval and live verification).
+- General Check run 51126960493: Backend · Go passed (go build ./..., go vet ./..., go test ./...). Android job was still running its Tests step at last poll; APK build/upload had not started.
+- TV run 51126960483: Android TV dev APK build was still running; upload had not started.
+- No Android or TV failure is confirmed. Do not diagnose or modify code until a completed result/log identifies a defect.
+- No PR reviews or inline review threads were present on PR #1, #2 or #3 at this inspection.
+- No device listening journey, phone visual inspection or real-device audio-quality validation has been performed.
+
 ## Next action
 
 Create a draft PR #3 stacked on feat/jmt-music-eirs-continuity, inspect the exact changed-path diff, then run the Android unit-test and compile/build workflows. Fix only evidenced failures within the capsule. After the engine passes, the next task is to wire it into an ordinary-listener-facing offline Smart Mix composer with duration/intent controls, persistence, empty/error states and real-device verification. Keep PR #1's Liquid Glass/rebrand work untouched.
