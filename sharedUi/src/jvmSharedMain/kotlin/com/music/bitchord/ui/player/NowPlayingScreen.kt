@@ -139,6 +139,7 @@ import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
@@ -2768,7 +2769,7 @@ fun NowPlayingScreen(
                     .fillMaxSize()
                     .onSizeChanged { playerBounds = it }
                     .then(dockHost)
-                    .background(Color.Black),
+                    .background(AnalogHeritagePlayerStyle.Charcoal),
             ) {
                 // Three themes, one rule between them: a full-screen Spotify Canvas
                 // is its own backdrop until a panel opens.
@@ -3903,7 +3904,7 @@ fun NowPlayingScreen(
                                     Icon(
                                         imageVector = BitChordIcons.MusicNote,
                                         contentDescription = null,
-                                        tint = Color.White.copy(alpha = 0.35f),
+                                        tint = AnalogHeritagePlayerStyle.Sage.copy(alpha = 0.55f),
                                         modifier = Modifier
                                             .size(40.dp)
                                             .graphicsLayer {
@@ -4274,9 +4275,10 @@ fun NowPlayingScreen(
                                         MarqueeText(
                                             text = song.title,
                                             style = MaterialTheme.typography.titleLarge.copy(
+                                                fontFamily = FontFamily.Serif,
                                                 fontSize = 20.sp,
                                             ),
-                                            color = Color.White,
+                                            color = AnalogHeritagePlayerStyle.Ivory,
                                             enabled = scrolling,
                                             // Before the title, in the artist line's
                                             // colour.
