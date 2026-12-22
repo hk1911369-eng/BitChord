@@ -104,3 +104,19 @@ This addendum supersedes the older PR #3 candidate/run references and the stale 
 - No device test, phone UI integration, listening journey, audio-output verification or real-device validation has been performed. Smart Mix remains an engine foundation, not a user-facing completed feature.
 
 Next action: poll runs 51128102909 and 51128102779 until completion. If a failure occurs, inspect the exact failed step/log and search lessons before making the smallest in-capsule correction. If both pass, record verified evidence against their exact SHA, then create a separate task capsule/branch for the listener-facing Compose UI and playback-queue integration. Keep PR #1 untouched. No merge, signing, release, deployment or distribution is authorized.
+
+
+## Live recovery addendum — 23 December 2026
+
+Supersedes prior candidate/run status above. Re-read mandatory resume prompt, current handoff, problem-solving protocol, GO/NO-GO gate, active task capsule, evidence ledger and lesson index from the live feature branch.
+
+- PR #3 is open, draft, unmerged and mergeable. Branch feat/local-smart-mix-composer; exact current head at inspection: 5c232ee272883c7a8eba8b601137d45b2e95296b. Base branch feat/jmt-music-eirs-continuity at ba15b2a0dddf0388d52ec65bf37c0d0034dfe057.
+- PR #1 remains separate (feature/jmt-music-rebrand-liquid-glass, head 56789669ba5454e12fa0016372713a529c2c4cdb); PR #2 remains EIRS foundation (head ba15b2a0dddf0388d52ec65bf37c0d0034dfe057). All three remain open/draft/unmerged. PR #3 has no submitted reviews or inline review threads at this inspection.
+- PR #3 changed paths are exactly .jmt/task-capsule.json, app/src/main/java/com/music/bitchord/data/LocalSmartMix.kt, app/src/test/java/com/music/bitchord/LocalSmartMixTest.kt and docs/CURRENT_WORK_STATE.md. They match the capsule allowlist.
+- Fresh checks are now associated with the exact current head 5c232ee272883c7a8eba8b601137d45b2e95296b: EIRS run 51128575763 completed successfully; Check run 51128575598 is in progress; TV run 51128575699 is in progress.
+- Check run 51128575598: Backend · Go completed successfully (go build ./..., go vet ./..., go test ./...). Android Tests step was still running at last poll; APK build/upload had not started.
+- TV run 51128575699: Android TV dev APK build was still running at last poll; upload had not started.
+- No confirmed Android/TV failure. Do not change algorithm speculatively. EIRS ledger still contains only EIRS foundation evidence; Smart Mix CI evidence must be added only after completed runs are independently verified and must bind to exact tested SHA.
+- Source and test files were inspected; 11 tests are present. No UI/queue integration, real device test, rendered UI inspection, listening journey or physical audio validation has been performed. Smart Mix is still an engine foundation, not a complete user-facing feature.
+
+Next action: poll runs 51128575598 and 51128575699 to completion. Inspect logs only if a step fails. After passing, record run evidence for exact SHA 5c232ee272883c7a8eba8b601137d45b2e95296b in .jmt/evidence-ledger.json, validate with EIRS checker/live verifier, and then open a new capsule/branch for the Compose Smart Mix interface and queue integration. Do not modify PR #1. No merge, signing, release, deployment or distribution authorized.
