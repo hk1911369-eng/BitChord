@@ -124,5 +124,8 @@
   ],
   "release_status": "HOLD",
   "release_limitation": "Engine CI verification is not user-facing feature completion or release sign-off. No merge, device verification, playback journey, signing, publishing, deployment or distribution has been performed.",
-  "status": "planned"
+  "status": "in_progress",
+  "implementation_started_at": "2026-12-23",
+  "last_checkpoint": "Composer UI, persisted settings, local-only history mapping, Bangla/English strings, preview editing, queue insertion and identity-targeted undo implemented; CI and device verification pending.",
+  "current_branch": "feat/local-smart-mix-ui-queue"
 }
