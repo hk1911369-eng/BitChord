@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "task_id": "JMT-MUSIC-EIRS-FOUNDATION-001",
+  "created_at": "2026-12-22T00:00:00Z",
+  "objective": "Introduce repository-backed continuity, task handoff, evidence discipline, problem-solving and GO/NO-GO release gates for JMT Music without changing runtime playback behavior.",
+  "repository": {
+    "full_name": "hk1911369-eng/BitChord",
+    "branch": "feat/jmt-music-eirs-continuity",
+    "starting_commit": "7fea3d11b6e76d142ff78ce36fd24034c820cac0"
+  },
+  "scope": {
+    "allowed_paths": [
+      "docs/JMT_MUSIC_EIRS_RESUME_PROMPT.md",
+      "docs/JMT_MUSIC_PROBLEM_SOLVING_PROTOCOL.md",
+      "docs/JMT_MUSIC_GO_NO_GO_PROMPT.md",
+      "docs/CURRENT_WORK_STATE.md",
+      ".jmt/**",
+      "scripts/jmt_eirs.py",
+      "tests/test_jmt_eirs.py",
+      ".github/workflows/jmt-eirs.yml"
+    ],
+    "prohibited_paths": [
+      "app/**",
+      "shared/**",
+      "sharedUi/**",
+      "tv/**",
+      "wearos/**",
+      "backend/**",
+      "gradle/**",
+      "build.gradle.kts",
+      "settings.gradle.kts",
+      "app/build.gradle.kts",
+      "local.properties",
+      "keystore.properties",
+      "*.jks",
+      "*.keystore"
+    ]
+  },
+  "risk_level": "low",
+  "dependencies": [],
+  "acceptance_criteria": [
+    "A resume prompt requires live repository recovery, capsule inspection, evidence review and a durable handoff.",
+    "A problem-solving protocol captures reproduction, hypotheses, regression tests, root cause, failed attempts and reusable lessons.",
+    "A GO/NO-GO gate is tailored to music playback, audio evidence, privacy, platform support, licensing and release continuity.",
+    "A machine-checkable task capsule and evidence ledger exist.",
+    "A standard-library-only checker validates capsule and evidence-ledger structure and rejects malformed or contradictory records.",
+    "Unit tests cover valid state and representative invalid states.",
+    "A pull-request workflow runs the EIRS checker without requiring secrets or modifying application behavior.",
+    "No runtime app code, dependencies, secrets, signing, deployment or production behavior changes."
+  ],
+  "verification": [
+    "python3 scripts/jmt_eirs.py --check",
+    "python3 -m unittest discover -s tests -p 'test_jmt_eirs.py' -v",
+    "git diff --check",
+    "Review exact changed paths and read back committed files."
+  ],
+  "recovery_plan": "Keep changes isolated on feat/jmt-music-eirs-continuity. If checker or workflow fails, preserve failure output and repair only this task's allowed files. Do not modify the existing Liquid Glass PR or runtime application modules.",
+  "resume_instruction": "Read docs/JMT_MUSIC_EIRS_RESUME_PROMPT.md and docs/CURRENT_WORK_STATE.md, verify live GitHub state and capsule SHA, run python3 scripts/jmt_eirs.py --check, then continue from the recorded next action.",
+  "owner_decisions": [
+    "JMT Music remains additive: preserve inherited features and platform behavior.",
+    "No runtime playback or UI changes are part of the EIRS foundation task."
+  ]
+}
