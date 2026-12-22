@@ -37,6 +37,15 @@ Port JMT Academy's repository-backed continuity and problem-solving discipline t
 - Device, playback, audio-output, visual, provider and production verification: not run.
 - No deployment, release signing, merge, app code, dependencies, secrets or backend changes authorized or performed.
 
+## Latest implementation handoff — 22 December 2026
+
+- Ten files added: three operating prompts, task capsule, empty evidence ledger, append-only problem-solving log, current handoff, Python checker, Python unit tests and GitHub Actions workflow.
+- All ten files were fetched back from GitHub after creation; stored contents and blob SHAs were confirmed.
+- Draft PR #2: https://github.com/hk1911369-eng/BitChord/pull/2 — open, draft, unmerged; base `main` at `7fea3d11b6e76d142ff78ce36fd24034c820cac0`.
+- Current task commit at handoff: `65086af5d209b2ed6428f3d73863509debfdc8ae`.
+- EIRS workflow run `51120651132` and existing Check workflow run `51120650841` were observed queued/in progress on the exact task commit. No result is claimed yet.
+- No evidence records were added because no test result has completed and been independently inspected.
+
 ## Next single action
 
-Implement and run the EIRS metadata checker plus unit tests, then verify its GitHub Actions run against the exact task commit and read back all handoff files.
+Refresh the two workflow runs and exact-SHA check-runs. If EIRS validation/tests fail, inspect the logs and fix only this task's allowed files; if they pass, record the run IDs and read back the final handoff.
