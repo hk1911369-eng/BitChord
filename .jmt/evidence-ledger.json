@@ -50,6 +50,80 @@
         "url": "https://github.com/hk1911369-eng/BitChord/actions/runs/51122131812"
       },
       "record_status": "active"
+    },
+    {
+      "evidence_id": "EVD-SMART-MIX-ENGINE-EIRS-001",
+      "claim_id": "SMART-MIX-ENGINE-CI-001",
+      "claim_type": "Smart Mix task capsule, EIRS metadata, lesson index and live evidence validation",
+      "repository": "hk1911369-eng/BitChord",
+      "commit_sha": "db8c0cf020fbc54c9e40f8dea549dbb8a940a482",
+      "branch": "feat/local-smart-mix-composer",
+      "environment": "ci",
+      "environment_id": "GitHub Actions ubuntu-latest; Python 3.12",
+      "evidence_class": "ci-tested",
+      "observed_at": "2026-12-22T18:27:14Z",
+      "result": "passed",
+      "scope": "EIRS structural validation, EIRS unit tests, lesson retrieval and live verification steps completed successfully on the exact Smart Mix PR head.",
+      "limitations": [
+        "Does not establish UI integration, queue behavior, device playback, rendered visual quality, accessibility, listening journey, physical audio output or release readiness."
+      ],
+      "verifier": "GitHub Actions JMT Music EIRS workflow",
+      "evidence_ref": {
+        "kind": "github_actions_run",
+        "run_id": "51135986818",
+        "url": "https://github.com/hk1911369-eng/BitChord/actions/runs/51135986818"
+      },
+      "record_status": "active"
+    },
+    {
+      "evidence_id": "EVD-SMART-MIX-ENGINE-ANDROID-001",
+      "claim_id": "SMART-MIX-ENGINE-ANDROID-CI-001",
+      "claim_type": "Smart Mix Android unit tests, Go checks and development APK build",
+      "repository": "hk1911369-eng/BitChord",
+      "commit_sha": "db8c0cf020fbc54c9e40f8dea549dbb8a940a482",
+      "branch": "feat/local-smart-mix-composer",
+      "environment": "ci",
+      "environment_id": "GitHub Actions ubuntu-latest; JDK 17; Android DevDebug; Go toolchain from backend/go.mod",
+      "evidence_class": "ci-tested",
+      "observed_at": "2026-12-22T18:42:45Z",
+      "result": "passed",
+      "scope": "Android testDevDebugUnitTest passed; assembleDevDebug passed and artifact bitchord-dev-debug uploaded (artifact ID 17581641098; SHA-256 e4b31309c2bb06bb1779586ab1372a316245294c816ce683ddfe7bf7eb77de34). Backend Go build ./..., go vet ./... and go test ./... also passed in the same Check workflow.",
+      "limitations": [
+        "CI build/test evidence only; no physical device installation or playback journey was performed.",
+        "Does not establish queue/UI integration, lifecycle behavior in a real session, audio output quality or release readiness."
+      ],
+      "verifier": "GitHub Actions Check workflow",
+      "evidence_ref": {
+        "kind": "github_actions_run",
+        "run_id": "51135986775",
+        "url": "https://github.com/hk1911369-eng/BitChord/actions/runs/51135986775"
+      },
+      "record_status": "active"
+    },
+    {
+      "evidence_id": "EVD-SMART-MIX-ENGINE-TV-001",
+      "claim_id": "SMART-MIX-ENGINE-TV-CI-001",
+      "claim_type": "Android TV development APK build",
+      "repository": "hk1911369-eng/BitChord",
+      "commit_sha": "db8c0cf020fbc54c9e40f8dea549dbb8a940a482",
+      "branch": "feat/local-smart-mix-composer",
+      "environment": "ci",
+      "environment_id": "GitHub Actions ubuntu-latest; JDK 17; Android TV DevDebug",
+      "evidence_class": "ci-built",
+      "observed_at": "2026-12-22T18:33:40Z",
+      "result": "passed",
+      "scope": "Android TV dev APK build completed and artifact bitchord-tv-dev-debug uploaded (artifact ID 17578774247; SHA-256 345fbbfbb047b5daea75faaa50ac6fd1997b82f32f9cb5ce657129017cee89df).",
+      "limitations": [
+        "Build artifact evidence only; no Android TV device installation, remote-navigation or playback journey was performed.",
+        "Does not establish TV UI quality or release readiness."
+      ],
+      "verifier": "GitHub Actions TV workflow",
+      "evidence_ref": {
+        "kind": "github_actions_run",
+        "run_id": "51135986918",
+        "url": "https://github.com/hk1911369-eng/BitChord/actions/runs/51135986918"
+      },
+      "record_status": "active"
     }
   ]
 }
