@@ -75,3 +75,18 @@ The Smart Mix and CI timeout work are separate tasks. Do not conflate their evid
 5. Continue PR #5 CI observation without moving its candidate SHA. If Android dev APK build/upload finishes, record the exact outcome; the 45-minute timeout remains unexercised unless a job actually reaches it.
 6. Smart Mix PR #3's CI gates have now passed on its exact SHA, but do not begin UI integration until the engine task's capsule/evidence/handoff are formally updated and the task is closed. Then create a separate capsule and PR for Compose UI and playback-queue integration.
 7. Keep all release decisions on GO/NO-GO evidence. Never merge, sign, publish, deploy or distribute without explicit owner authorization.
+
+
+## Live addendum — PR #6 opened, 23 December 2026
+
+- Draft PR #6: https://github.com/hk1911369-eng/BitChord/pull/6
+- Title: docs: consolidate JMT Music product expectations and GO-ON continuity
+- Base: `feat/jmt-music-eirs-continuity` at `ba15b2a0dddf0388d52ec65bf37c0d0034dfe057`.
+- Branch: `docs/jmt-music-product-expectations`. PR head at creation: `6bd52e2091fcfe33845a8da0c9ee25379ce3859b`. The handoff update below will advance the branch; always recover the live head from GitHub before relying on a SHA.
+- PR #6 is open, draft and unmerged. No submitted reviews or inline review threads at the latest check. GitHub reports mergeable after its initial calculation.
+- Exact changed paths: `.jmt/task-capsules/JMT-MUSIC-PRODUCT-EXPECTATIONS-001.json`, `docs/CURRENT_WORK_STATE.md`, `docs/JMT_MUSIC_EIRS_RESUME_PROMPT.md`, `docs/JMT_MUSIC_GO_ON_PROMPT.md`, `docs/JMT_MUSIC_PRODUCT_EXPECTATIONS.md`. All five are within the capsule allowlist.
+- All five files were fetched back from GitHub after writes. Readback confirmed expected sections and continuation rules. The complete PR diff was inspected; no app/runtime, dependency, workflow, signing, release or deployment paths are changed.
+- No workflow runs were present yet for the PR creation SHA at the time of inspection. Fresh EIRS/Check workflows must pass on the live final PR head after this handoff commit.
+- No merge or release action was taken.
+
+**Superseding next action:** recover PR #6's current live head after this handoff update; inspect its exact changed paths and run EIRS/Check workflows. If this documentation-only PR passes on its exact head and receives review, retain it as a draft until owner authorization. Continue monitoring PR #5 without moving its SHA. PR #3's EIRS, Android/Go Check and TV CI all passed on exact head `db8c0cf020fbc54c9e40f8dea549dbb8a940a482`; next, formally update its task capsule, evidence ledger and handoff, then close the engine task before opening a separate Smart Mix UI/queue integration task.
