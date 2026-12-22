@@ -30,7 +30,8 @@
       "app/src/test/java/com/music/bitchord/LocalSmartMixSettingsTest.kt",
       "app/src/test/java/com/music/bitchord/LocalSmartMixSheetTest.kt",
       "app/src/test/java/com/music/bitchord/data/stats/ListeningStatsSmartMixTest.kt",
-      "app/src/test/java/com/music/bitchord/LocalSmartMixTest.kt"
+      "app/src/test/java/com/music/bitchord/LocalSmartMixTest.kt",
+      "app/src/main/java/com/music/bitchord/ui/screens/DetailScreen.kt"
     ],
     "prohibited_paths": [
       "app/src/main/java/com/music/bitchord/download/**",
@@ -71,7 +72,8 @@
     "Render loading/scanning, permission-required, empty-library, no-eligible-track, generated-preview, failure/retry and queue-success states.",
     "Keep core composer and local playback offline; no AI, provider, network or paid API dependency.",
     "Add tests for settings persistence/serialization, stats-to-candidate mapping, preview states and queue undo semantics.",
-    "No changes to PlaybackService, queue planner/coordinator internals, downloads, providers, auth, signing or package identity."
+    "No changes to PlaybackService, queue planner/coordinator internals, downloads, providers, auth, signing or package identity.",
+    "Expose Smart Mix from the Local Music header even while the library is loading, empty or awaiting media permission; show a truthful permission/retry state."
   ],
   "verification": [
     "./gradlew :app:testDevDebugUnitTest",
@@ -82,7 +84,7 @@
     "Review exact changed paths and read back committed files",
     "Real phone verification of permission, preview, queue, undo and process-recreation journeys before claiming user-facing completion"
   ],
-  "recovery_plan": "Keep the UI integration isolated on feat/local-smart-mix-ui-queue, stacked on PR #3. Preserve existing Media3 playback service and queue planner invariants. If safe undo cannot be implemented without changing prohibited queue internals, stop and narrow the task to preview plus non-destructive queue insertion, document the blocker, and seek separate task approval rather than implementing a fragile whole-queue restore.",
+  "recovery_plan": "Keep the UI integration isolated on feat/local-smart-mix-ui-queue, stacked on PR #3. Preserve existing Media3 playback service and queue planner invariants. Use the existing identity-based queue removal API only to undo Smart Mix insertions; never replace the whole queue by default. Disable party queue insertion so device-local file metadata is not broadcast. If safe undo cannot be implemented without changing prohibited queue internals, stop and narrow the task to preview plus non-destructive queue insertion, document the blocker, and seek separate task approval.",
   "resume_instruction": "Read the mandatory resume prompt, current work state, consolidated product expectations, GO-ON prompt, GO/NO-GO gate, this capsule, evidence ledger, lesson index and problem log. Recover live PR #3 and this branch's exact head; inspect verified lessons and existing queue undo patterns before implementation.",
   "owner_decisions": [
     "Smart Mix must work offline and require no paid APIs.",
