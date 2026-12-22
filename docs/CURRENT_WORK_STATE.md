@@ -9,39 +9,41 @@ PR #2: https://github.com/hk1911369-eng/BitChord/pull/2 — open, draft, unmerge
 PR #1: https://github.com/hk1911369-eng/BitChord/pull/1 — separate Liquid Glass/rebrand work; untouched.
 
 ## Mission and boundaries
-Port JMT Academy's repository-backed handoff, problem-solving, evidence and learning discipline to JMT Music. This is workflow infrastructure, not an app feature or model retraining. No playback/runtime changes under this task.
+Port JMT Academy's repository-backed handoff, problem-solving, evidence and learning discipline to JMT Music. This is engineering workflow infrastructure, not a user-facing music feature or model retraining. No playback/runtime changes under this task.
 
-## Foundation
-- Session resume prompt, task capsule, GO/NO-GO release prompt and current handoff.
-- Append-only incident/learning log and JSON evidence ledger.
-- Standard-library metadata checker, tests and secret-free GitHub Actions workflow.
-- PR #2 contains the foundation; no merge or production deployment authorized.
+## Implemented foundation
+- Mandatory session-resume protocol, durable current-work handoff and task capsule with allowed/prohibited path boundaries.
+- Music-specific GO/NO-GO release gate covering listening journeys, audio evidence, privacy/security, accessibility, licensing, platform support and device sign-off.
+- Append-only incident log and structured, searchable lesson index.
+- Evidence ledger bound to exact commit SHA and evidence references.
+- Standard-library Python checker with structural validation, ranked lesson retrieval and live GitHub Actions evidence verification.
+- Unit tests for malformed records, duplicate IDs, future timestamps, lesson retrieval and GitHub API authentication headers.
+- GitHub Actions workflow runs EIRS checks with least-privilege permissions (contents: read, actions: read); its short-lived workflow token is passed as GH_TOKEN. No personal access token or stored secret is required.
 
-## Current extension
-- Added .jmt/lessons.json, an initially empty structured index. Empty means no verified lessons have yet been promoted; do not invent seed lessons.
-- Extended scripts/jmt_eirs.py to validate lesson records and evidence references, retrieve lessons by query, and verify GitHub Actions evidence references against GitHub's public API.
-- Added lesson retrieval/evidence validation tests.
-- Updated EIRS workflow to run structural validation, tests and live CI-evidence verification.
-- Updated resume and problem-solving protocols to require lesson retrieval and evidence verification.
+## Confirmed incidents and lessons
+1. INC-2026-12-22-EIRS-001: workflow invoked --verify-live before the checker implemented it. Exact log showed argparse rejected the option. Fixed by implementing the CLI and tests before using the command in CI. Promoted as LESSON-CI-CONTRACT-ORDER-001.
+2. INC-2026-12-22-EIRS-002: anonymous GitHub REST lookups hit HTTP 403 rate limits. Fixed with the workflow-provided token and actions: read. Promoted as LESSON-GITHUB-API-TOKEN-001.
 
-## Evidence semantics
-- --check validates repository record structure and conservative consistency only.
-- --verify-live checks GitHub Actions run ID, repository, exact head SHA and conclusion against public GitHub API. It does not establish test quality or product/device behavior.
-- CI cannot prove physical DAC/bit-perfect output, listening quality, OEM rendering, accessibility or production readiness.
-- No ledger entries have been fabricated. Promote evidence only after a completed run is tied to exact commit SHA and independently read back.
+Both incidents are documented in .jmt/problem-solving-log.md. Lessons are in .jmt/lessons.json and retrievable using:
+python3 scripts/jmt_eirs.py --search-lessons "CI unrecognized argument"
+python3 scripts/jmt_eirs.py --search-lessons "GitHub API rate limit"
 
-## Last verified state before this extension
-- PR #2 head: 44616f14b6fff9d1a12dcfff0898901099dbde4a.
-- EIRS run 51120867467 completed successfully on that exact SHA.
-- General Check run 51120867425 was in progress on that exact SHA; prior runs were cancelled by newer commits.
-- Android build/tests, Go checks on final candidate, device playback, audio output, UI rendering and production behavior were not yet verified.
+## Evidence ledger
+- EVD-EIRS-001 binds the first EIRS run to SHA db3396f9f595d992ce034a6af191f8317275d423.
+- EVD-EIRS-002 binds the next EIRS run to SHA 23e8ea4b8277c2f611da3db5851935d54351dd9c; that run validated the first evidence reference.
+- The current EIRS run on SHA 2d6a4766975cc4c85b96d1aeea4bd9ccb7fec383 completed successfully as run 51122827581. It validated the two incident/lesson records and authenticated both evidence references.
+- EIRS success proves metadata validation, EIRS tests and the evidence-verifier workflow only. It does not prove app behavior.
 
-## Extension commits
-- Workflow live-evidence verification: 52440319756639568307d95025d0177109f8a377.
-- Structured lesson index: c8d593193633018832d62bbc07d77be349348bcc.
-- Evidence verifier and lesson retrieval: 7a9b2b032a534120b6a7ba841f6158f64b178508.
-- Expanded tests: e5eb1cb414f893f906a24fd9af4b9de385a8a096.
-- Documentation updates: being committed.
+## Latest Android/Go verification before this handoff update
+- General Check run 51122827516 on SHA 2d6a4766975cc4c85b96d1aeea4bd9ccb7fec383: Backend · Go completed successfully (go build, go vet, go test); Android unit tests were still running at last check, with dev APK build not yet started.
+- Earlier runs were cancelled by newer commits; do not treat cancellation as a test failure or success.
+- A new run is required for the updated final PR head after this handoff change.
+
+## Product and safety boundaries
+- No app/runtime files, playback behavior, dependencies, backend code, secrets, signing, production endpoints or deployment configuration changed.
+- PR #1 remains separate and untouched.
+- This system records and retrieves evidence-backed lessons; it does not retrain model weights or guarantee autonomous memory.
+- No fabricated lessons or device claims. The lesson index contains only two lessons derived from actual CI logs.
 
 ## Next action
-Wait for EIRS and general Check workflows on final PR head. If EIRS fails, inspect logs and fix only EIRS scope. If Android/Go Check fails, classify baseline versus introduced before changing anything. Read back final diff and keep PR draft until all checks and review gates pass.
+Refresh latest-head EIRS and Android/Go Check runs. If Android tests or dev APK build fail, inspect logs and classify root cause before modifying anything. Read back the final diff and keep PR #2 draft until all checks and review gates pass.
