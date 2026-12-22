@@ -1,4 +1,30 @@
 {
   "version": 1,
-  "records": []
+  "records": [
+    {
+      "evidence_id": "EVD-EIRS-001",
+      "claim_id": "EIRS-METADATA-AND-TESTS-001",
+      "claim_type": "EIRS metadata validation, unit tests and live evidence verifier",
+      "repository": "hk1911369-eng/BitChord",
+      "commit_sha": "db3396f9f595d992ce034a6af191f8317275d423",
+      "branch": "feat/jmt-music-eirs-continuity",
+      "environment": "ci",
+      "environment_id": "GitHub Actions ubuntu-latest; Python 3.12",
+      "evidence_class": "ci-tested",
+      "observed_at": "2026-12-22T17:23:09Z",
+      "result": "passed",
+      "scope": "Task capsule, evidence-ledger and lesson-index structural validation; EIRS unit tests; live GitHub Actions evidence verification on the exact recorded commit.",
+      "limitations": [
+        "Does not run Android unit tests or build an APK.",
+        "Does not prove playback, audio output, UI rendering, accessibility, device compatibility or production readiness."
+      ],
+      "verifier": "GitHub Actions JMT Music EIRS workflow",
+      "evidence_ref": {
+        "kind": "github_actions_run",
+        "run_id": "51122004853",
+        "url": "https://github.com/hk1911369-eng/BitChord/actions/runs/51122004853"
+      },
+      "record_status": "active"
+    }
+  ]
 }
