@@ -1,62 +1,96 @@
 {
   "version": 1,
-  "task_id": "JMT-MUSIC-CI-GRADLE-TIMEOUTS-001",
-  "created_at": "2026-12-23T00:00:00Z",
-  "objective": "Bound Android and Android TV Gradle CI jobs with explicit job-level timeouts so stalled builds cannot occupy runners indefinitely, while preserving existing test/build and artifact behavior.",
+  "task_id": "JMT-MUSIC-LOCAL-SMART-MIX-001",
+  "created_at": "2026-12-22T17:43:20Z",
+  "objective": "Build the first testable foundation of a local-first Smart Mix composer that creates varied offline listening queues from tracks already available on the device, without network access or paid services.",
   "repository": {
     "full_name": "hk1911369-eng/JMT-Music",
-    "branch": "chore/gradle-ci-job-timeouts",
+    "branch": "feat/local-smart-mix-composer",
     "starting_commit": "ba15b2a0dddf0388d52ec65bf37c0d0034dfe057"
   },
   "scope": {
     "allowed_paths": [
       ".jmt/task-capsule.json",
-      ".jmt/problem-solving-log.md",
+      ".jmt/evidence-ledger.json",
+      "app/src/main/java/com/music/bitchord/data/LocalSmartMix.kt",
+      "app/src/test/java/com/music/bitchord/LocalSmartMixTest.kt",
       "docs/CURRENT_WORK_STATE.md",
-      ".github/workflows/check.yml",
-      ".github/workflows/tv.yml"
+      ".jmt/problem-solving-log.md"
     ],
     "prohibited_paths": [
-      "app/**",
+      "app/build.gradle.kts",
+      "settings.gradle.kts",
+      "gradle/**",
+      "app/src/main/java/com/music/bitchord/playback/**",
+      "app/src/main/java/com/music/bitchord/download/**",
       "shared/**",
       "sharedUi/**",
       "tv/**",
       "wearos/**",
       "backend/**",
-      "gradle/**",
-      "build.gradle.kts",
-      "settings.gradle.kts",
-      "app/build.gradle.kts",
       "local.properties",
       "keystore.properties",
       "*.jks",
-      "*.keystore",
-      "PR #1 Liquid Glass/rebrand work"
+      "*.keystore"
     ]
   },
-  "risk_level": "low",
+  "risk_level": "medium",
   "dependencies": [
-    "PR #11 — canonical EIRS repository identity repair"
+    "PR #11 — canonical EIRS identity repair",
+    "PR #5 — bounded Android and Android TV Gradle CI jobs"
   ],
   "acceptance_criteria": [
-    "The Android job in .github/workflows/check.yml has a finite, explicit job timeout.",
-    "The Android TV job in .github/workflows/tv.yml has a finite, explicit job timeout.",
-    "Existing test/build commands, artifact names, paths, permissions, secrets handling and concurrency behavior remain unchanged.",
-    "The task records the observed stalled jobs without asserting an unproven Gradle root cause.",
-    "The exact changed paths are limited to this capsule allowlist and committed files are read back."
+    "Composer only selects playable tracks with localUri and never attempts network access.",
+    "Videos, podcasts, excluded tracks, invalid-duration tracks and duplicate recordings are filtered out.",
+    "Comfort, Discover and Balanced intents rank tracks using explicit local signals only.",
+    "Selection respects target duration, maximum track count and per-artist diversity limits.",
+    "Selection is deterministic for identical input and request state.",
+    "The engine returns a truthful short reason for each selected track.",
+    "Unit tests cover eligibility, duplicate filtering, intent ranking, artist diversity, duration bounds, determinism and empty results.",
+    "No existing playback, download, library, provider, account, signing or dependency behavior is changed."
   ],
   "verification": [
-    "Inspect both workflow YAML files and verify timeout-minutes is set at the job level to 45.",
-    "Review the complete diff to confirm no existing CI steps, permissions, secrets or artifact configuration changed.",
-    "Run EIRS structural validation and unit tests in GitHub Actions.",
-    "Observe fresh Android and TV workflows on the exact candidate SHA; verify timeout enforcement only if a job exceeds its configured limit.",
-    "git diff --check"
+    "./gradlew :app:testDevDebugUnitTest",
+    "./gradlew :app:compileDevDebugKotlin",
+    "git diff --check",
+    "Review exact changed paths and read back committed files."
   ],
-  "recovery_plan": "Keep the change isolated on chore/gradle-ci-job-timeouts. If workflow parsing or CI behavior regresses, revert only the two timeout lines. Do not edit Smart Mix source, app modules, signing, release or deployment configuration.",
-  "resume_instruction": "Read the resume prompt and current work state, inspect this capsule and verified lessons, recover exact workflow runs and changed paths, then continue the CI timeout hardening task.",
+  "recovery_plan": "Keep changes isolated on feat/local-smart-mix-composer. If a test fails, inspect the failure and existing lesson index before changing the algorithm. Revert only this task's new files if the approach proves unsound; do not modify existing playback or download pipelines.",
+  "resume_instruction": "Read docs/JMT_MUSIC_EIRS_RESUME_PROMPT.md and docs/CURRENT_WORK_STATE.md, inspect this capsule, search relevant lessons, then continue from the latest exact branch SHA and workflow evidence.",
   "owner_decisions": [
-    "Do not merge, sign, publish, deploy or distribute without explicit owner authorization.",
-    "Keep CI reliability work separate from the active Smart Mix engine task and Liquid Glass/rebrand PR."
+    "JMT Music is additive and must preserve inherited functionality.",
+    "The first Smart Mix foundation must work fully offline and must not require paid APIs.",
+    "Do not claim a user-facing feature is complete until the composer is integrated into the UI and verified on device."
   ],
-  "last_checkpoint": "PR #5 now stacks on PR #11 so the 45-minute Android and Android TV job timeouts inherit the canonical EIRS checker. Existing timeout lines remain unchanged. Verification on the new merged candidate is pending; previous PR #5 candidate d0909611dfdd2ae43153788df1088cab708fe8fb had successful EIRS, Check and TV workflows, but the timeout itself was not exercised."
+  "completion_status": "ci-verified",
+  "completed_at": "2026-12-23",
+  "completion_summary": "The local-only Smart Mix engine task is complete at its defined engine scope. Exact-head EIRS, Android unit tests/dev APK build, Go build/vet/test, and Android TV dev APK build all passed on db8c0cf020fbc54c9e40f8dea549dbb8a940a482. Evidence is recorded in .jmt/evidence-ledger.json as EVD-SMART-MIX-ENGINE-EIRS-001, EVD-SMART-MIX-ENGINE-ANDROID-001 and EVD-SMART-MIX-ENGINE-TV-001.",
+  "verified_commit_sha": "db8c0cf020fbc54c9e40f8dea549dbb8a940a482",
+  "verified_workflows": [
+    {
+      "name": "JMT Music EIRS",
+      "run_id": "51135986818",
+      "conclusion": "success"
+    },
+    {
+      "name": "Check",
+      "run_id": "51135986775",
+      "conclusion": "success"
+    },
+    {
+      "name": "TV",
+      "run_id": "51135986918",
+      "conclusion": "success"
+    }
+  ],
+  "remaining_out_of_scope": [
+    "Compose Smart Mix UI and Home/Library entry points",
+    "Playback queue preview/replacement, edit, regenerate and undo behavior",
+    "Composer settings persistence and process recreation",
+    "Real phone and Android TV device validation",
+    "Rendered UI/accessibility inspection and actual listening journey",
+    "Physical audio-output validation"
+  ],
+  "release_status": "HOLD",
+  "release_limitation": "Engine CI verification is not user-facing feature completion or release sign-off. No merge, device verification, playback journey, signing, publishing, deployment or distribution has been performed."
 }
