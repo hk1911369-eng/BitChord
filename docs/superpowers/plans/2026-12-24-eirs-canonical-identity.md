@@ -4,7 +4,7 @@
 
 **Goal:** Repair EIRS so the active project capsule requires `hk1911369-eng/JMT-Music`, while historical evidence retains and verifies its original repository identity.
 
-**Architecture:** Keep one explicit canonical repository constant for the active capsule. Treat evidence records as historical facts: validate each record's repository syntax and its GitHub Actions URL, then construct live API requests and compare returned repository identity using that record's repository.
+**Architecture:** Keep one explicit canonical repository constant for the active capsule. Treat evidence records as historical facts: validate each record's repository syntax and its GitHub Actions URL, then construct live API requests from that record. GitHub may redirect the former repository URL after a rename; accept only the explicit known rename mapping when validating the returned repository identity.
 
 **Tech Stack:** Python 3 standard library, unittest, GitHub Actions, JSON task capsules.
 
@@ -24,7 +24,8 @@
 - A stale active capsule must fail validation.
 - A historical BitChord evidence record with a matching BitChord Actions URL must remain valid.
 - A malformed or mismatched evidence repository/URL must fail validation.
-- Live verification must use each record's repository for API URL and returned repository comparison.
+- Live verification must request the URL from each record's repository.
+- A GitHub rename redirect from the recorded former name to the one explicit canonical name must be accepted; unrelated repositories must be rejected.
 - HTTP/API failures must remain visible and must not be converted into success.
 
 ---
@@ -39,12 +40,10 @@
 - Active capsule canonical identity constant: `CANONICAL_REPOSITORY = "hk1911369-eng/JMT-Music"`.
 - Evidence repository validation remains record-specific.
 
-- [ ] Add regression tests for stale active identity, preserved historical BitChord evidence and mismatched evidence URL.
-- [ ] Run the focused EIRS tests and confirm the new tests fail before implementation.
-- [ ] Implement canonical active-capsule validation and record-specific evidence validation.
-- [ ] Run the focused tests and confirm they pass.
+- [x] Add regression tests for stale active identity, preserved historical BitChord evidence and mismatched evidence URL.
+- [x] Implement canonical active-capsule validation and record-specific evidence validation.
 
-### Task 2: Record-specific live verification
+### Task 2: Record-specific live verification and rename redirects
 
 **Files:**
 - Modify: `scripts/jmt_eirs.py`
@@ -52,12 +51,10 @@
 
 **Interfaces:**
 - Live verifier constructs `https://api.github.com/repos/{record.repository}/actions/runs/{run_id}`.
-- Returned `run.repository.full_name` must equal `record.repository`.
+- A response repository must equal the record repository or the explicit canonical rename target for that recorded former repository.
 
-- [ ] Add a mocked live-verifier regression test proving a historical BitChord record requests the BitChord API URL.
-- [ ] Confirm the test fails against the current hardcoded implementation.
-- [ ] Implement record-specific URL construction and repository comparison.
-- [ ] Run all EIRS unit tests.
+- [x] Add mocked tests for current repository URL construction and former-name redirect behavior.
+- [x] Implement record-specific URL construction, returned-repository validation and the explicit rename mapping.
 
 ### Task 3: Durable handoff and task capsule
 
@@ -68,14 +65,14 @@
 - Create: `.jmt/task-capsules/JMT-MUSIC-EIRS-IDENTITY-001.json`
 - Create: `docs/superpowers/plans/2026-12-24-eirs-canonical-identity.md`
 
-- [ ] Record the canonical repository and former-name history without rewriting evidence.
-- [ ] Record exact branch/base/candidate state, changed paths, checks and limitations.
-- [ ] Read back all changed files from GitHub.
+- [x] Record the canonical repository and former-name history without rewriting evidence.
+- [x] Record the active task scope and recovery plan.
+- [x] Read back changed files from GitHub.
 
 ### Task 4: Exact-SHA CI verification and PR
 
 - [ ] Run EIRS structural validation, live verification and unit tests on the candidate SHA.
 - [ ] Verify the workflow run repository, head SHA and conclusion.
 - [ ] Review the complete diff and exact changed-path allowlist.
-- [ ] Open a focused draft PR targeting `feat/jmt-music-analog-now-playing`.
-- [ ] Do not merge.
+- [x] Open focused draft PR #10 targeting PR #9's branch.
+- [ ] Keep PR #10 unmerged pending exact-SHA CI and review.
