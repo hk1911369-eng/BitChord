@@ -1,27 +1,27 @@
 {
   "version": 1,
-  "task_id": "JMT-MUSIC-EIRS-FOUNDATION-001",
-  "created_at": "2026-12-22T00:00:00Z",
-  "objective": "Introduce repository-backed continuity, task handoff, evidence discipline, problem-solving and GO/NO-GO release gates for JMT Music without changing runtime playback behavior.",
+  "task_id": "JMT-MUSIC-EIRS-IDENTITY-001",
+  "created_at": "2026-12-24T00:10:00+06:00",
+  "objective": "Repair EIRS canonical repository identity after the GitHub repository rename while preserving historical evidence repository identities and verifying live Actions runs against each record's repository.",
   "repository": {
-    "full_name": "hk1911369-eng/BitChord",
-    "branch": "feat/jmt-music-eirs-continuity",
-    "starting_commit": "7fea3d11b6e76d142ff78ce36fd24034c820cac0"
+    "full_name": "hk1911369-eng/JMT-Music",
+    "branch": "fix/eirs-canonical-identity-base",
+    "starting_commit": "ba15b2a0dddf0388d52ec65bf37c0d0034dfe057",
+    "stacked_on": "feat/jmt-music-eirs-continuity",
+    "stacked_pr": 2
   },
   "scope": {
     "allowed_paths": [
-      "docs/JMT_MUSIC_EIRS_RESUME_PROMPT.md",
-      "docs/JMT_MUSIC_PROBLEM_SOLVING_PROTOCOL.md",
-      "docs/JMT_MUSIC_GO_NO_GO_PROMPT.md",
-      "docs/CURRENT_WORK_STATE.md",
-      ".jmt/**",
       "scripts/jmt_eirs.py",
       "tests/test_jmt_eirs.py",
-      ".github/workflows/jmt-eirs.yml"
+      "docs/JMT_MUSIC_EIRS_RESUME_PROMPT.md",
+      "docs/CURRENT_WORK_STATE.md",
+      ".jmt/task-capsule.json",
+      ".jmt/task-capsules/JMT-MUSIC-EIRS-IDENTITY-001.json",
+      "docs/superpowers/plans/2026-12-24-eirs-canonical-identity.md"
     ],
     "prohibited_paths": [
       "app/**",
-      "shared/**",
       "sharedUi/**",
       "tv/**",
       "wearos/**",
@@ -29,37 +29,43 @@
       "gradle/**",
       "build.gradle.kts",
       "settings.gradle.kts",
-      "app/build.gradle.kts",
       "local.properties",
       "keystore.properties",
       "*.jks",
-      "*.keystore"
+      "*.keystore",
+      "launcher/adaptive-icon/notification assets",
+      "provider authentication, network/source integrations, playback engine and audio DSP",
+      ".jmt/evidence-ledger.json"
     ]
   },
-  "risk_level": "low",
+  "risk_level": "medium",
   "dependencies": [],
   "acceptance_criteria": [
-    "A resume prompt requires live repository recovery, capsule inspection, evidence review and a durable handoff.",
-    "A problem-solving protocol captures reproduction, hypotheses, regression tests, root cause, failed attempts and reusable lessons.",
-    "A GO/NO-GO gate is tailored to music playback, audio evidence, privacy, platform support, licensing and release continuity.",
-    "A machine-checkable task capsule, evidence ledger and structured lesson index exist.",
-    "A standard-library checker validates capsule, evidence and lesson records, retrieves lessons by symptom/component/tag and rejects malformed records.",
-    "Live evidence verification checks GitHub Actions run ID, repository, exact commit SHA and conclusion against GitHub's API.",
-    "Unit tests cover valid state and representative invalid states, including lesson retrieval.",
-    "A pull-request workflow runs EIRS validation, tests and live evidence verification without secrets.",
-    "No runtime app code, dependencies, secrets, signing, deployment or production behavior changes."
+    "The active task capsule must identify hk1911369-eng/JMT-Music.",
+    "A stale active capsule identifying hk1911369-eng/BitChord is rejected.",
+    "Historical evidence records retain their original hk1911369-eng/BitChord repository identity and remain structurally valid.",
+    "A GitHub Actions evidence URL must match the repository recorded in that evidence record.",
+    "Live verification constructs the API URL from the evidence record repository.",
+    "A historical API request using the former repository name may return the canonical repository after GitHub's rename redirect; only the explicit BitChord-to-JMT-Music mapping is accepted.",
+    "Unrelated returned repositories are rejected.",
+    "Regression tests cover stale active identity, historical evidence compatibility, evidence URL mismatch, current-repository URL construction, historical rename redirect handling and unrelated-repository rejection.",
+    "The historical evidence ledger is unchanged.",
+    "No runtime app code, dependencies, package IDs, signing, provider integrations, merge or release actions are changed."
   ],
   "verification": [
     "python3 scripts/jmt_eirs.py --check",
     "python3 scripts/jmt_eirs.py --verify-live",
     "python3 -m unittest discover -s tests -p 'test_jmt_eirs.py' -v",
-    "git diff --check",
-    "Review exact changed paths and read back committed files."
+    "Inspect the complete diff and exact changed-path allowlist.",
+    "Verify GitHub Actions workflow repository, exact head SHA and conclusion.",
+    "Fetch every changed file back from GitHub after writes."
   ],
-  "recovery_plan": "Keep changes isolated on feat/jmt-music-eirs-continuity. If checker or workflow fails, preserve failure output and repair only this task's allowed files. Do not modify the existing Liquid Glass PR or runtime application modules.",
-  "resume_instruction": "Read docs/JMT_MUSIC_EIRS_RESUME_PROMPT.md and docs/CURRENT_WORK_STATE.md, verify live GitHub state and capsule SHA, run EIRS structural and live checks, then continue from the recorded next action.",
+  "recovery_plan": "Keep the repair isolated on fix/eirs-canonical-identity stacked on PR #9. If validation or live verification regresses, revert only this branch. Preserve PR #9, PR #8 and main unchanged. Never rewrite historical ledger records to disguise their original repository.",
+  "resume_instruction": "Read the current EIRS resume prompt and handoff, recover the live PR #10 head and workflow state, inspect this capsule and exact diff, run the full EIRS test and live-verification suite, and update the handoff with verified results.",
   "owner_decisions": [
-    "JMT Music remains additive: preserve inherited features and platform behavior.",
-    "No runtime playback or UI changes are part of the EIRS foundation task."
+    "Canonical repository is hk1911369-eng/JMT-Music; former repository name was hk1911369-eng/BitChord.",
+    "Historical evidence must preserve the repository where its recorded workflow actually ran.",
+    "Do not modify main or merge PR #9 or PR #10 without separate authorization.",
+    "No merge, signing, publishing, deployment or distribution without separate explicit authorization."
   ]
 }

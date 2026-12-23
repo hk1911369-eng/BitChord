@@ -47,3 +47,15 @@ python3 scripts/jmt_eirs.py --search-lessons "GitHub API rate limit"
 
 ## Next action
 Refresh latest-head EIRS and Android/Go Check runs. If Android tests or dev APK build fail, inspect logs and classify root cause before modifying anything. Read back the final diff and keep PR #2 draft until all checks and review gates pass.
+
+
+## EIRS canonical identity bridge — 24 December 2026
+
+- New branch: `fix/eirs-canonical-identity-base`, based on PR #2 / `feat/jmt-music-eirs-continuity` at `ba15b2a0dddf0388d52ec65bf37c0d0034dfe057`. This is a focused EIRS repair stack intended to become the base dependency for Smart Mix PR #3 and PR #7.
+- Implementation and regression tests are ported from the independently verified PR #10 candidate `22203d97c63f2100460d28da8ba4598d47bde1d2`. That candidate's EIRS run `51407142101` and Check run `51407142099` both completed successfully; EIRS job `158841447876`, Android job `158841637650`, and Go job `158841638428` passed. This prior evidence is for PR #10's candidate/merge context, not this new branch.
+- EIRS changes: active capsule requires `hk1911369-eng/JMT-Music`; historical evidence validates each recorded owner/name and matching URL; live API calls use the repository stored in each evidence record; only the explicit BitChord-to-JMT-Music rename redirect is accepted. Historical ledger records remain unchanged.
+- Verified lesson index reviewed: `LESSON-CI-CONTRACT-ORDER-001` and `LESSON-GITHUB-API-TOKEN-001`; neither is a repository-rename lesson. Preserve implementation-before-workflow ordering and GH_TOKEN least-privilege behavior.
+- The Smart Mix EIRS failure on PR #7 head `d833df7118f8d7413aa614c116e2d2ad3c478e97` is confirmed in run `51410886972`, job `158854438639`: all five evidence lookups failed because the old checker compared renamed repository responses to the old fixed repository name. This bridge must be included in PR #3/#7's base before their EIRS runs can pass.
+- No app/runtime, package ID, signing, dependencies, evidence ledger, provider, DSP or playback files changed in this bridge. No tests have yet run on this new branch. PR #11 creation and PR #3 base retarget are pending.
+
+Next action: open PR #11 against PR #2's EIRS branch, retarget PR #3 to this branch, update Smart Mix active task capsule repository identities to `hk1911369-eng/JMT-Music`, then verify EIRS on the resulting PR #3/#7 candidate SHAs. Keep all PRs draft and unmerged; no release/deployment.
