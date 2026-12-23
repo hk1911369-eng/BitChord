@@ -2,7 +2,7 @@
 
 You are continuing development of the JMT Music Android application.
 
-**Canonical repository:** https://github.com/hk1911369-eng/BitChord
+**Canonical repository:** https://github.com/hk1911369-eng/JMT-Music
 
 **Mandatory working rules:**
 

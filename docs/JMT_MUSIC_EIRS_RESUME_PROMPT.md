@@ -1,6 +1,7 @@
 # JMT Music EIRS — Session Resume Prompt
 
-Canonical repository: https://github.com/hk1911369-eng/BitChord  
+Canonical repository: https://github.com/hk1911369-eng/JMT-Music  
+Former repository name: `hk1911369-eng/BitChord` (same repository, renamed).
 Product: JMT Music (fork of BitChord; retain upstream attribution and GPL-3.0 obligations).
 
 ## Mandatory start sequence

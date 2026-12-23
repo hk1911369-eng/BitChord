@@ -1,7 +1,7 @@
 # JMT Music — CURRENT WORK STATE
 
-Last refreshed: 23 December 2026 (Asia/Dhaka)  
-Canonical repository: https://github.com/hk1911369-eng/BitChord  
+Last refreshed: 24 December 2026 (Asia/Dhaka)  
+Canonical repository: https://github.com/hk1911369-eng/JMT-Music  
 Default branch: main  
 Active documentation branch: docs/jmt-music-product-expectations  
 Task: JMT-MUSIC-PRODUCT-EXPECTATIONS-001  
@@ -79,7 +79,7 @@ The Smart Mix and CI timeout work are separate tasks. Do not conflate their evid
 
 ## Live addendum — PR #6 opened, 23 December 2026
 
-- Draft PR #6: https://github.com/hk1911369-eng/BitChord/pull/6
+- Draft PR #6: https://github.com/hk1911369-eng/JMT-Music/pull/6
 - Title: docs: consolidate JMT Music product expectations and GO-ON continuity
 - Base: `feat/jmt-music-eirs-continuity` at `ba15b2a0dddf0388d52ec65bf37c0d0034dfe057`.
 - Branch: `docs/jmt-music-product-expectations`. PR head at creation: `6bd52e2091fcfe33845a8da0c9ee25379ce3859b`. The handoff update below will advance the branch; always recover the live head from GitHub before relying on a SHA.
@@ -90,3 +90,11 @@ The Smart Mix and CI timeout work are separate tasks. Do not conflate their evid
 - No merge or release action was taken.
 
 **Superseding next action:** recover PR #6's current live head after this handoff update; inspect its exact changed paths and run EIRS/Check workflows. If this documentation-only PR passes on its exact head and receives review, retain it as a draft until owner authorization. Continue monitoring PR #5 without moving its SHA. PR #3's EIRS, Android/Go Check and TV CI all passed on exact head `db8c0cf020fbc54c9e40f8dea549dbb8a940a482`; next, formally update its task capsule, evidence ledger and handoff, then close the engine task before opening a separate Smart Mix UI/queue integration task.
+
+
+## Canonical repository identity correction — 24 December 2026
+
+- PR #6 task capsule and product/continuation documents previously repeated the pre-rename BitChord repository as canonical. Corrected the active repository identity to `hk1911369-eng/JMT-Music`; the former `hk1911369-eng/BitChord` name is explicitly described as the same renamed repository.
+- Updated the task capsule's canonical repository field and owner decision. Updated canonical repository links in the product expectations, GO-ON prompt, resume prompt and current-state header/PR links.
+- Historical evidence references and historical BitChord run URLs are intentionally unchanged. No runtime source, workflow, dependency, signing or release files changed.
+- PR #6 remains a documentation-only draft stacked on PR #2; candidate before this identity-only correction: `5b7f782045f7d74b5212c0aae813cf6e753b8217`. Next action: verify EIRS and Check workflows on the new exact head, then review the updated diff and keep the PR draft/unmerged.

@@ -4,7 +4,7 @@
   "created_at": "2026-12-23T00:00:00Z",
   "objective": "Consolidate durable JMT Music owner expectations, product principles, inherited-feature preservation requirements, research-derived opportunities and continuation instructions without changing application/runtime behavior.",
   "repository": {
-    "full_name": "hk1911369-eng/BitChord",
+    "full_name": "hk1911369-eng/JMT-Music",
     "branch": "docs/jmt-music-product-expectations",
     "starting_commit": "ba15b2a0dddf0388d52ec65bf37c0d0034dfe057"
   },
@@ -55,7 +55,7 @@
   "recovery_plan": "Keep this task documentation-only on docs/jmt-music-product-expectations. If a file is incomplete, repair only the allowlisted docs/capsule paths. Do not modify application code or PR #1. Preserve all prior product decisions and mark ambiguous items as open decisions rather than inventing owner approval.",
   "resume_instruction": "Read the canonical resume prompt, current work state, product expectations, GO-ON prompt and GO/NO-GO gate. Recover live GitHub state, verify this capsule and read back all documentation changes before continuing.",
   "owner_decisions": [
-    "The canonical project remains hk1911369-eng/BitChord.",
+    "The canonical project is hk1911369-eng/JMT-Music; former repository name hk1911369-eng/BitChord refers to the same renamed repository.",
     "The app remains additive and preserves inherited functionality.",
     "Preserve com.music.bitchord, GPL-3.0 obligations and upstream attribution.",
     "Do not merge, sign, publish, deploy or distribute without explicit owner authorization.",

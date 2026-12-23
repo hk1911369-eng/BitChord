@@ -1,6 +1,6 @@
 # JMT Music — Product Expectations and Durable Requirements
 
-**Canonical repository:** https://github.com/hk1911369-eng/BitChord  
+**Canonical repository:** https://github.com/hk1911369-eng/JMT-Music  
 **Product:** JMT Music, an additive fork of BitChord  
 **Status:** Authoritative product-direction document; planned capabilities are not claims of implementation.
 
