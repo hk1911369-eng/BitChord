@@ -334,3 +334,34 @@ Next action: inspect fresh PR #7 EIRS, Check and TV workflows on the exact new m
 - The 45-minute timeout is a guardrail, not a diagnosis; no job has yet demonstrated timeout enforcement. No device, listening, process-recreation or accessibility validation is claimed.
 
 Next action: verify new exact-head EIRS, Android/Go Check and TV workflows. Confirm Android tests, dev APK artifact, Go checks and TV artifact complete. Then review the full PR #7 diff and perform real phone testing. Keep PR #7 draft and unmerged.
+
+
+## Final live handoff — 24 December 2026
+
+### Canonical stack and exact heads
+- Repository: hk1911369-eng/JMT-Music; default branch main; license GPL-3.0. Main remains unchanged at 7fea3d11b6e76d142ff78ce36fd24034c820cac0.
+- PR #11 EIRS identity repair: branch fix/eirs-canonical-identity-base, head d5613a8c0aca22aa678f49918f6f86d32c70d19f, base PR #2 branch feat/jmt-music-eirs-continuity at ba15b2a0dddf0388d52ec65bf37c0d0034dfe057.
+- PR #5 CI timeouts: branch chore/gradle-ci-job-timeouts, head bcf27b2ada147b3f6a53fd19cc467ca476f3015f, base PR #11 head d5613a8c0aca22aa678f49918f6f86d32c70d19f.
+- PR #3 Smart Mix engine: branch feat/local-smart-mix-composer, head 63b2638cb73a277407c62304a57c8fa7f8b58894, base PR #5 head bcf27b2ada147b3f6a53fd19cc467ca476f3015f.
+- PR #7 Smart Mix UI: branch feat/local-smart-mix-ui-queue, source/dependency head before this handoff-only commit a4251197a1fc24d8f56e47714ced23f04ac25964, base PR #3 head 63b2638cb73a277407c62304a57c8fa7f8b58894. The handoff commit is metadata-only; fetch the live branch ref for its exact resulting SHA.
+
+### Verification
+- PR #11: EIRS run 51412016872 passed (12 tests, two historical references); Check run 51412016938 passed Android tests/build and Go checks. Dev APK artifact 17696609880, SHA-256 10294ee12ae07286dd204e7d87ed9bc95b179213f1e1dcebb168a055b2700405.
+- PR #5 head bcf27b2: EIRS run 51415023190 passed (12 tests, two references); Check 51415023189 Go passed and Android tests were still running; TV 51415023181 build was still running. EIRS synthetic merge checkout afbc241.
+- PR #3 head 63b2638: EIRS run 51415146421 passed (12 tests, five references); Check 51415146425 Go passed and Android tests were still running; TV 51415146426 build was still running. EIRS synthetic merge checkout 2e4e659.
+- PR #7 source/dependency head a4251197: EIRS run 51415272633 passed (12 tests, five references); Check 51415272652 Go passed and Android tests were still running; TV 51415272699 build was still running. EIRS synthetic merge checkout a9aaa64.
+- PR #5 workflow files set job-level timeout-minutes: 45 for Android and Android TV. Timeout enforcement has not been observed; no root cause for long-running Gradle jobs is claimed.
+- The EIRS bridge preserves all five historical evidence records and their original BitChord repository identity/URLs. No evidence-ledger rewrite occurred.
+
+### Product work and limits
+- Smart Mix engine and UI/queue integration are implemented in PR #3/#7; PR #7 includes code-review fixes listed in its capsule. Tests were added for settings, local history mapping, duplicate queue identities and preview removal by local URI.
+- 39 Smart Mix default strings intentionally fall back to English (translatable=false) until reviewed translations are added; localization is incomplete.
+- No physical-device test, real listening journey, process-recreation test, accessibility sign-off, Android Auto/TV/Wear OS end-to-end validation or audio-output measurement is claimed.
+- PR #6's separate product-expectations branch still contains an outdated canonical BitChord URL and a task-capsule owner decision naming BitChord. Correct it in that documentation task; do not silently alter its scope here.
+- PR #10 remains an open parallel duplicate of the EIRS identity patch, stacked on PR #9; PR #11 is the active dependency for the Smart Mix chain. PRs #1–#11 remain open/draft/unmerged; no review approvals were found on PR #3/#7/#11 at last inspection.
+
+### Safety and rollback
+- No direct main changes, merges, signing, release, publishing, deployment or distribution. Package IDs remain untouched. No paid APIs/services/dependencies or billable compute introduced.
+- Roll back a feature-only change by reverting its focused commit on the feature branch; revert the two timeout lines only if they cause workflow regression. Do not force-reset or rewrite historical evidence.
+
+Next action: read the live PR #7 head after this handoff commit, inspect fresh EIRS/Check/TV runs triggered by it, and wait for Android tests, dev APK artifact and TV artifact to finish on that exact head. Then inspect artifacts and complete a real-phone test of permission, preview, queue, undo and process recreation. Keep all PRs draft; no merge or release without explicit authorization.
