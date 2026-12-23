@@ -57,7 +57,10 @@
   },
   "risk_level": "medium",
   "dependencies": [
-    "JMT-MUSIC-LOCAL-SMART-MIX-001 engine task, CI-verified on db8c0cf020fbc54e9c40f8dea549dbb8a940a482"
+    "JMT-MUSIC-LOCAL-SMART-MIX-001 engine task, CI-verified on db8c0cf020fbc54c9e40f8dea549dbb8a940a482",
+    "PR #11 — canonical EIRS repository identity repair",
+    "PR #5 — 45-minute Android and Android TV Gradle job timeouts",
+    "PR #3 — Smart Mix engine"
   ],
   "acceptance_criteria": [
     "Expose Smart Mix only from a relevant local-library context and identify it as local/offline.",
@@ -126,6 +129,6 @@
   "release_limitation": "Engine CI verification is not user-facing feature completion or release sign-off. No merge, device verification, playback journey, signing, publishing, deployment or distribution has been performed.",
   "status": "in_progress",
   "implementation_started_at": "2026-12-23",
-  "last_checkpoint": "PR #7 candidate 70369311a9bc2c07dab16fd9e16f3e0eba5c3f07 failed Android app and TV Kotlin compilation: missing ExperimentalMaterial3Api opt-in and Modifier.size import in LocalSmartMixSheet.kt. Incident INC-2026-12-23-SMART-MIX-UI-001 recorded. Minimal source correction committed as a4aa1bd2a3475cbe237296e2307ad34e58937ca1; verification pending on the final metadata-updated SHA. No APK artifact or device validation yet.",
+  "last_checkpoint": "Source/dependency candidate a4251197a1fc24d8f56e47714ced23f04ac25964: preview removal by local URI, duplicate queue occurrence accounting, cancellation-safe history load, exception-safe action busy cleanup, host-lock rechecks. EIRS 51415272633 passed 12 tests and five live evidence references. Check 51415272652 Go passed, Android tests were in progress; TV 51415272699 was building. 45-minute job timeouts inherited from PR #5. This is the last source/dependency candidate; current branch head includes metadata-only handoff commits. Fresh exact-head CI required.",
   "current_branch": "feat/local-smart-mix-ui-queue"
 }
