@@ -53,7 +53,7 @@
 - Live verifier constructs `https://api.github.com/repos/{record.repository}/actions/runs/{run_id}`.
 - A response repository must equal the record repository or the explicit canonical rename target for that recorded former repository.
 
-- [x] Add mocked tests for current repository URL construction and former-name redirect behavior.
+- [x] Add mocked tests for current-repository URL construction, former-name redirect acceptance and unrelated-repository rejection.
 - [x] Implement record-specific URL construction, returned-repository validation and the explicit rename mapping.
 
 ### Task 3: Durable handoff and task capsule
