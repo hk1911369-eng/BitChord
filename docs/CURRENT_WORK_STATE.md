@@ -322,3 +322,15 @@ Next action: finish exact-head Android tests/dev APK and TV APK checks for b6635
 - No new playback engine, queue coordinator, provider, download, auth, dependency, package ID, signing, evidence ledger or app-resource changes were made in this dependency merge. No physical-device, listening, process-recreation or accessibility verification is claimed.
 
 Next action: inspect fresh PR #7 EIRS, Check and TV workflows on the exact new merge head; confirm all five historical evidence records pass live verification, Android tests/dev APK and TV build finish, and artifacts are present. Then review the complete PR #7 diff and test on a real phone. Keep PR #7 draft and unmerged.
+
+
+## CI timeout guardrail integrated into Smart Mix stack — 24 December 2026
+
+- PR #7 now inherits PR #3's updated base commit `63b2638cb73a277407c62304a57c8fa7f8b58894`, which itself inherits PR #5's 45-minute Android and Android TV job-level timeouts and PR #11's canonical EIRS repair. Stack: PR #2 → PR #11 → PR #5 → PR #3 → PR #7.
+- The only workflow changes are the existing `timeout-minutes: 45` lines on Android and Android TV jobs. No Gradle commands, artifacts, permissions, secrets, app modules or dependencies were changed by this merge.
+- PR #7's active root and task-specific capsules both identify `hk1911369-eng/JMT-Music` and now record PR #11/PR #5 dependencies. Historical evidence records remain unchanged.
+- Source review fixes at prior head `daa17422f52848bf6db3f1b6f8ee7c40df2e24de`: remove-preview uses local file URI identity; queue identities count duplicate occurrences; coroutine cancellation is rethrown; queue/play/undo actions reset busy state in finally and surface exceptions; queue callbacks re-check host control locks. Two regression tests were added. EIRS run `51414203314` passed 12 tests and all five live evidence references on that prior head.
+- Prior Check run `51414203440`: Go passed; Android unit tests were still in progress. Prior TV run `51414203277`: TV APK build was still in progress. These runs do not verify this new merge head. New workflows are required.
+- The 45-minute timeout is a guardrail, not a diagnosis; no job has yet demonstrated timeout enforcement. No device, listening, process-recreation or accessibility validation is claimed.
+
+Next action: verify new exact-head EIRS, Android/Go Check and TV workflows. Confirm Android tests, dev APK artifact, Go checks and TV artifact complete. Then review the full PR #7 diff and perform real phone testing. Keep PR #7 draft and unmerged.
