@@ -45,8 +45,10 @@
     "A stale active capsule identifying hk1911369-eng/BitChord is rejected.",
     "Historical evidence records retain their original hk1911369-eng/BitChord repository identity and remain structurally valid.",
     "A GitHub Actions evidence URL must match the repository recorded in that evidence record.",
-    "Live verification constructs the GitHub API URL from the evidence record repository and compares the returned repository against that same record.",
-    "Regression tests cover stale active identity, historical evidence compatibility, evidence URL mismatch and record-specific live API URL construction.",
+    "Live verification constructs the API URL from the evidence record repository.",
+    "A historical API request using the former repository name may return the canonical repository after GitHub's rename redirect; only the explicit BitChord-to-JMT-Music mapping is accepted.",
+    "Unrelated returned repositories are rejected.",
+    "Regression tests cover stale active identity, historical evidence compatibility, evidence URL mismatch, current-repository URL construction and historical rename redirect handling.",
     "The historical evidence ledger is unchanged.",
     "No runtime app code, dependencies, package IDs, signing, provider integrations, merge or release actions are changed."
   ],
