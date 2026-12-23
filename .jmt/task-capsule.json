@@ -4,7 +4,7 @@
   "created_at": "2026-12-23T00:00:00Z",
   "objective": "Integrate the CI-verified local Smart Mix engine into the local-library UI with persisted settings, preview and safe queue actions.",
   "repository": {
-    "full_name": "hk1911369-eng/BitChord",
+    "full_name": "hk1911369-eng/JMT-Music",
     "branch": "feat/local-smart-mix-ui-queue",
     "starting_commit": "6504b41e2196d75cc737af0ab443613b72b597e4",
     "stacked_on": "feat/local-smart-mix-composer",
