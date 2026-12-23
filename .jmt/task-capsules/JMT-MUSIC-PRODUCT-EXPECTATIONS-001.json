@@ -64,5 +64,6 @@
     "Preserve com.music.bitchord, GPL-3.0 obligations and upstream attribution.",
     "Do not merge, sign, publish, deploy or distribute without explicit owner authorization.",
     "The supplied GO-ON prompt is a mandatory continuation contract."
-  ]
+  ],
+  "last_checkpoint": "Integrated candidate 62a491e5e6c08c91e4d196f0fa862bebdff8503f, based on PR #11 head d5613a8c0aca22aa678f49918f6f86d32c70d19f, passed EIRS run 51420870672/job 158888823681: metadata validation, 12 tests and two historical live evidence references. PR #6 diff relative to PR #11 is five allowlisted documentation/task files. Earlier pre-integration failure 51420429384 was due the old PR #2 verifier and is superseded, not erased. PR remains draft/unmerged."
 }

@@ -5,7 +5,7 @@ Canonical repository: https://github.com/hk1911369-eng/JMT-Music
 Default branch: main  
 Active documentation branch: docs/jmt-music-product-expectations  
 Task: JMT-MUSIC-PRODUCT-EXPECTATIONS-001  
-Task base: feat/jmt-music-eirs-continuity at ba15b2a0dddf0388d52ec65bf37c0d0034dfe057  
+Task base: fix/eirs-canonical-identity-base at d5613a8c0aca22aa678f49918f6f86d32c70d19f  
 Current task objective: consolidate durable owner expectations, product principles, preservation requirements and continuation instructions. Documentation-only; no app/runtime changes.
 
 ## Canonical durable project memory
@@ -108,3 +108,12 @@ The Smart Mix and CI timeout work are separate tasks. Do not conflate their evid
 - PR #6 was retargeted to PR #11 (fix/eirs-canonical-identity-base). Its branch is now integrated with PR #11 as the first parent and its own documentation changes as the second parent. The merged tree retains PR #11's canonical root capsule, repository-aware verifier and regression tests, while adding the product expectations and GO-ON docs.
 - The active resume prompt now requires reading the product expectations and GO-ON prompt. The product task capsule explicitly depends on PR #11.
 - Next action: verify EIRS and Check on the integrated exact head; inspect PR #6's diff relative to PR #11 and ensure only the five allowlisted documentation/task files are changed. Keep PR #6 draft and unmerged.
+
+
+## Integrated product-expectations candidate verification — 24 December 2026
+
+- PR #6 current integrated candidate: 62a491e5e6c08c91e4d196f0fa862bebdff8503f; base PR #11 head d5613a8c0aca22aa678f49918f6f86d32c70d19f. The merge commit has PR #11 as first parent and the product-doc branch candidate 7452773b13b46f5eda4c806f0ff3b27709f7a0a0 as second parent.
+- PR #6 changed paths relative to PR #11 are exactly five allowlisted files: task capsule, current work state, EIRS resume prompt, GO-ON prompt and product expectations.
+- EIRS run 51420870672, job 158888823681, passed on the integrated candidate: metadata validation passed, 12 unit tests passed and both historical evidence references passed live verification. The earlier EIRS failure 51420429384 belongs to the pre-integration PR #2-based candidate and remains recorded as a superseded failure.
+- Android/Go Check did not run for this documentation-only PR update; no runtime source or build configuration changed. PR #6 remains draft, unmerged and dependent on PR #11.
+- Next action: inspect PR #6's full diff relative to PR #11, confirm the five-file allowlist and maintain the dependency order. No app/device validation is relevant to this documentation-only task.
