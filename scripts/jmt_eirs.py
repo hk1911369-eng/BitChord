@@ -13,6 +13,7 @@ CAPSULE=ROOT/".jmt"/"task-capsule.json"
 LEDGER=ROOT/".jmt"/"evidence-ledger.json"
 LESSONS=ROOT/".jmt"/"lessons.json"
 CANONICAL_REPOSITORY="hk1911369-eng/JMT-Music"
+RENAMED_REPOSITORIES={"hk1911369-eng/BitChord":CANONICAL_REPOSITORY}
 SHA_RE=re.compile(r"^[0-9a-f]{40}$")
 REPOSITORY_RE=re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 REQUIRED_RECORD=("evidence_id","claim_id","claim_type","repository","commit_sha","branch","environment","environment_id","evidence_class","observed_at","result","scope","limitations","verifier","evidence_ref")
@@ -157,7 +158,10 @@ def verify_live_evidence() -> list[str]:
         except (HTTPError,URLError,TimeoutError,json.JSONDecodeError) as exc:
             failures.append(f"{record.get('evidence_id')}: could not verify run {run_id}: {exc}"); continue
         if run.get("head_sha")!=record.get("commit_sha"): failures.append(f"{record.get('evidence_id')}: run SHA does not match ledger commit_sha")
-        if run.get("repository",{}).get("full_name")!=repository: failures.append(f"{record.get('evidence_id')}: run belongs to a different repository")
+        returned_repository=run.get("repository",{}).get("full_name")
+        expected_repositories={repository,RENAMED_REPOSITORIES.get(repository,repository)}
+        if returned_repository not in expected_repositories:
+            failures.append(f"{record.get('evidence_id')}: run belongs to an unexpected repository")
         if run.get("conclusion")!=expected.get(record.get("result")): failures.append(f"{record.get('evidence_id')}: run conclusion conflicts with recorded result")
         recorded=parse_timestamp(record.get("observed_at")); actual=parse_timestamp(run.get("updated_at"))
         if recorded and actual and abs((recorded-actual).total_seconds())>86400: failures.append(f"{record.get('evidence_id')}: observed_at differs from workflow updated_at by more than 24 hours")
@@ -166,7 +170,7 @@ def verify_live_evidence() -> list[str]:
 
 def main() -> int:
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check",action="store_true",help="validate capsule, ledger and lesson index")
+    parser.add_argument("--check",action="store_true",help="validate capsule, evidence ledger and lesson index")
     parser.add_argument("--verify-live",action="store_true",help="verify GitHub Actions evidence against GitHub API")
     parser.add_argument("--search-lessons",metavar="QUERY",help="retrieve matching reusable lessons")
     args=parser.parse_args(); errors=validate()
