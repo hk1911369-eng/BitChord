@@ -10,7 +10,8 @@ Product: JMT Music (fork of BitChord; retain upstream attribution and GPL-3.0 ob
 - Evidence records describe the repository in which their referenced event actually occurred. Historical records may therefore retain `hk1911369-eng/BitChord`.
 - Never rewrite historical repository names, run URLs, SHAs or timestamps to make old events appear to have occurred in the renamed repository.
 - Validate that each evidence record has a syntactically valid `owner/name` repository and that a GitHub Actions URL names that same repository.
-- Live GitHub Actions verification must build the API URL from that record's repository and compare the returned `repository.full_name` against the same record.
+- Live GitHub Actions verification must build the API URL from that record's repository.
+- GitHub may redirect the former repository URL after a rename. Accept the returned canonical name only through the explicit `hk1911369-eng/BitChord` → `hk1911369-eng/JMT-Music` mapping; reject unrelated repository identities.
 
 ## Mandatory start sequence
 
@@ -40,4 +41,4 @@ App-visible stream metadata is not proof of decoder output, DSP format, AudioTra
 
 Refresh live GitHub state; run relevant tests and EIRS checks; update capsule, ledger, lesson index and handoff; read back changed files; record exact SHA, PR, workflow IDs, commands/results, limitations, blockers and one next action. Never merge or deploy without explicit authorization and passing gates.
 
-Hard rule: EIRS makes project context recoverable and lessons searchable from repository records. It does not retrain the model, guarantee perfect recall or make AI autonomously self-improving.
+Hard rule: EIRS makes project context recoverable and lessons searchable from repository records. It does not retrain model weights or guarantee perfect recall or autonomous learning.
