@@ -100,6 +100,6 @@
   ],
   "status": "in_progress",
   "implementation_started_at": "2026-12-23",
-  "last_checkpoint": "Source/dependency candidate a4251197a1fc24d8f56e47714ced23f04ac25964: preview removal by local URI, duplicate queue occurrence accounting, cancellation-safe history load, exception-safe action busy cleanup, host-lock rechecks. EIRS 51415272633 passed 12 tests and five live evidence references. Check 51415272652 Go passed, Android tests were in progress; TV 51415272699 was building. 45-minute job timeouts inherited from PR #5. This is the last source/dependency candidate; current branch head includes metadata-only handoff commits. Fresh exact-head CI required.",
+  "last_checkpoint": "Exact candidate head 7dfe0c57c1d527cb4fa6c52769c4fe9a32e24bab passed EIRS run 51416240767 (12 tests, five live evidence references), Check run 51416240789 (Go build/vet/test, Android unit tests, dev APK build/upload) and TV run 51416240608 (TV dev APK build/upload). Android artifact 17697534412 ZIP SHA-256 26f5d6e87e57d4d3a58ae369961620477744ecf926b0af00a8b9dd286d7870df; TV artifact 17698212666 ZIP SHA-256 143962d613d129982787e62b430ca046e8dc7996ae4d9d7ee98ef6d517ae666f. PR #7 remains draft/in progress pending physical-device, lifecycle, accessibility and listening validation; no release claim.",
   "current_branch": "feat/local-smart-mix-ui-queue"
 }
