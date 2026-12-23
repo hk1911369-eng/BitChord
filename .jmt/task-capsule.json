@@ -48,7 +48,7 @@
     "Live verification constructs the API URL from the evidence record repository.",
     "A historical API request using the former repository name may return the canonical repository after GitHub's rename redirect; only the explicit BitChord-to-JMT-Music mapping is accepted.",
     "Unrelated returned repositories are rejected.",
-    "Regression tests cover stale active identity, historical evidence compatibility, evidence URL mismatch, current-repository URL construction and historical rename redirect handling.",
+    "Regression tests cover stale active identity, historical evidence compatibility, evidence URL mismatch, current-repository URL construction, historical rename redirect handling and unrelated-repository rejection.",
     "The historical evidence ledger is unchanged.",
     "No runtime app code, dependencies, package IDs, signing, provider integrations, merge or release actions are changed."
   ],
