@@ -310,3 +310,15 @@ Next action: inspect the fresh Check, TV and EIRS workflows for exact source SHA
 - PR #7 remains open/draft/unmerged. PR #3, #5, #6, #8, #9, #10 remain separate open/draft PRs; #10 is not in the #3/#7 stack. Main unchanged. No merge/release/deploy/signing/distribution.
 
 Next action: finish exact-head Android tests/dev APK and TV APK checks for b66354386eb89916a404bdca72ed3a2c20ed69c0; then design a safe EIRS dependency bridge between PR #10's canonical identity repair and the PR #3/#7 Smart Mix stack without rewriting historical ledger records or widening the Smart Mix capsule. Do not close PR #7 or claim complete until the EIRS stack is reconciled and device verification is performed.
+
+
+## EIRS dependency integrated into Smart Mix UI — 24 December 2026
+
+- PR #7 branch `feat/local-smart-mix-ui-queue` now includes PR #3's updated base commit `ced0f6e60b967aefbcf2ec47a5fd38c28f4ad44f`, which carries the EIRS identity repair from PR #11. The integration is a two-parent merge commit; no existing UI commits were discarded.
+- PR #11 identity repair is now inherited through the stack: PR #2 EIRS foundation → PR #11 canonical identity repair → PR #3 Smart Mix engine → PR #7 Smart Mix UI. PR #3 targets `fix/eirs-canonical-identity-base`; PR #7 remains based on PR #3's branch.
+- PR #7 active root and task-specific capsules both identify `hk1911369-eng/JMT-Music`. The EIRS historical ledger entries still identify `hk1911369-eng/BitChord` with their original URLs and SHAs; no ledger records were rewritten.
+- Previous PR #7 EIRS run `51410886972` failed on old head `d833df7118f8d7413aa614c116e2d2ad3c478e97` because the old checker rejected the renamed repository response for five records. That result remains a failure for that old candidate; fresh workflows are required for this merge head.
+- PR #7's 39 Smart Mix default strings remain intentionally English fallback (`translatable="false"`) until reviewed translations are added. This is not completed localization.
+- No new playback engine, queue coordinator, provider, download, auth, dependency, package ID, signing, evidence ledger or app-resource changes were made in this dependency merge. No physical-device, listening, process-recreation or accessibility verification is claimed.
+
+Next action: inspect fresh PR #7 EIRS, Check and TV workflows on the exact new merge head; confirm all five historical evidence records pass live verification, Android tests/dev APK and TV build finish, and artifacts are present. Then review the complete PR #7 diff and test on a real phone. Keep PR #7 draft and unmerged.
