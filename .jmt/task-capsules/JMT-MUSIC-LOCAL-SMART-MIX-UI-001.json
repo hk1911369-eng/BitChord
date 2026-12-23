@@ -73,7 +73,8 @@
     "Keep core composer and local playback fully offline; no AI, provider, network or paid API dependency.",
     "Add unit/UI tests for settings persistence/serialization, stats-to-candidate mapping, preview states and queue undo semantics.",
     "No change to the playback service, queue planner/coordinator internals, downloads, providers, auth, signing or package identity unless a separately approved capsule is created.",
-    "Expose Smart Mix from the Local Music header even while the library is loading, empty or awaiting media permission; show a truthful permission/retry state."
+    "Expose Smart Mix from the Local Music header even while the library is loading, empty or awaiting media permission; show a truthful permission/retry state.",
+    "Until reviewed translations are supplied for all supported locales, each new Smart Mix default string is explicitly marked translatable=false so Android intentionally falls back to the English default rather than presenting an untranslated or misleading translation; locale parity tests continue to enforce every translatable key."
   ],
   "verification": [
     "./gradlew :app:testDevDebugUnitTest",
@@ -82,7 +83,8 @@
     "git diff --check",
     "EIRS structural validation, lesson retrieval and live evidence verification on exact final SHA",
     "Review exact changed paths and read back committed files",
-    "Real phone verification of permission, preview, add/play-next, undo and process-recreation journeys before claiming user-facing completion"
+    "Real phone verification of permission, preview, add/play-next, undo and process-recreation journeys before claiming user-facing completion",
+    "Run LocaleStringsTest on the exact candidate SHA and confirm all 19 supported non-English locale catalogs contain every translatable base key."
   ],
   "recovery_plan": "Keep the UI integration isolated on feat/local-smart-mix-ui-queue, stacked on PR #3. Preserve existing Media3 playback service and queue planner invariants. Use the existing identity-based queue removal API only to undo Smart Mix insertions; never replace the whole queue by default. Disable party queue insertion so device-local file metadata is not broadcast. If safe undo cannot be implemented without changing prohibited queue internals, stop and narrow the task to preview plus non-destructive queue insertion, document the blocker, and seek separate task approval.",
   "resume_instruction": "Read the mandatory resume prompt, current work state, consolidated product expectations, GO-ON prompt, GO/NO-GO gate, this capsule, evidence ledger, lesson index and problem log. Recover live PR #3 and this branch's exact head; inspect verified lessons and existing queue undo patterns before implementation.",
