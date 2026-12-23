@@ -80,3 +80,11 @@ The owner's black hand-drawn waveform on muted sage remains the required source.
 ## Next action
 
 Re-fetch PR #10's final exact head and workflow runs. Execute the 12-test EIRS suite, `python3 scripts/jmt_eirs.py --check` and `python3 scripts/jmt_eirs.py --verify-live` on that same SHA. Review the complete diff and read back all seven changed paths. Keep PR #10 draft and unmerged pending exact-SHA evidence and independent review.
+
+## Latest continuation attempt — 24 December 2026
+
+- Recovered live PR #10 head: `2d92c4dbec3b5c24e222f221b2e25bb3d98d8cdb`; base remains PR #9 SHA `f8f1643dbefc826c4dc3e8d73d64ec44bb4cb8ce`. PR #10 is still open, draft, unmerged and reported mergeable. Changed paths remain the seven paths listed above; no reviews, inline threads or comments were found.
+- The candidate has zero associated `pull_request` and `push` workflow runs, zero branch-filtered runs, and no commit status contexts. The EIRS workflow source exists on `fix/eirs-canonical-identity` and declares `workflow_dispatch`, but the GitHub Actions web UI did not expose Run workflow. The GitHub contents API also returned 404 for `.github/workflows/jmt-eirs.yml` on `main`; the workflow dispatch attempt therefore did not occur. The Actions workflow metadata endpoint reports the workflow as active, which is not evidence of a run on this candidate.
+- The browser automation reported that it clicked GitHub's re-enable-workflows confirmation during navigation. GitHub currently reports the workflow state as active. This was an unintended settings side effect of the dispatch attempt; no files, branches, PR state or merges were changed by that browser run.
+- No EIRS tests, `--check`, `--verify-live`, Android tests or builds were executed on this candidate. Do not infer success from historical PR #9 runs; they are for a different SHA.
+- Exact next action: obtain an authorized GitHub Actions `workflow_dispatch` path or a runner with Actions write access and dispatch `jmt-eirs.yml` for `fix/eirs-canonical-identity`; then verify the run's repository, exact head SHA, jobs and conclusion. Do not add the workflow to `main`, change the default branch, merge, or alter PR status merely to expose the UI control. If dispatch remains unavailable, leave PR #10 draft and report verification blocked.
