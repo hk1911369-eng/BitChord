@@ -12,7 +12,9 @@ ROOT=Path(__file__).resolve().parents[1]
 CAPSULE=ROOT/".jmt"/"task-capsule.json"
 LEDGER=ROOT/".jmt"/"evidence-ledger.json"
 LESSONS=ROOT/".jmt"/"lessons.json"
+CANONICAL_REPOSITORY="hk1911369-eng/JMT-Music"
 SHA_RE=re.compile(r"^[0-9a-f]{40}$")
+REPOSITORY_RE=re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 REQUIRED_RECORD=("evidence_id","claim_id","claim_type","repository","commit_sha","branch","environment","environment_id","evidence_class","observed_at","result","scope","limitations","verifier","evidence_ref")
 REQUIRED_LESSON=("lesson_id","title","components","tags","symptoms","root_cause","lesson","confidence","source_incident","evidence_refs","verified_at")
 
@@ -40,8 +42,10 @@ def validate() -> list[str]:
         if capsule.get("version")!=1: errors.append("unsupported task capsule version (expected 1)")
         if not isinstance(capsule.get("task_id"),str) or not capsule["task_id"].strip(): errors.append("task_id must be a non-empty string")
         repo=capsule.get("repository")
-        if not isinstance(repo,dict) or repo.get("full_name")!="hk1911369-eng/BitChord": errors.append("repository.full_name must be hk1911369-eng/BitChord")
-        if isinstance(repo,dict) and not SHA_RE.fullmatch(str(repo.get("starting_commit",""))): errors.append("repository.starting_commit must be a 40-character lowercase SHA")
+        if not isinstance(repo,dict) or repo.get("full_name")!=CANONICAL_REPOSITORY:
+            errors.append(f"repository.full_name must be {CANONICAL_REPOSITORY}")
+        if isinstance(repo,dict) and not SHA_RE.fullmatch(str(repo.get("starting_commit",""))):
+            errors.append("repository.starting_commit must be a 40-character lowercase SHA")
         scope=capsule.get("scope")
         if not isinstance(scope,dict): errors.append("scope must be an object")
         else:
@@ -64,7 +68,9 @@ def validate() -> list[str]:
             if not isinstance(eid,str) or not eid.strip(): errors.append(f"{p} evidence_id must be non-empty")
             elif eid in seen: errors.append(f"duplicate evidence_id: {eid}")
             else: seen.add(eid)
-            if record.get("repository")!="hk1911369-eng/BitChord": errors.append(f"{p} repository must be hk1911369-eng/BitChord")
+            repository=record.get("repository")
+            if not isinstance(repository,str) or not REPOSITORY_RE.fullmatch(repository):
+                errors.append(f"{p} repository must be an owner/name identifier")
             if not SHA_RE.fullmatch(str(record.get("commit_sha",""))): errors.append(f"{p} commit_sha must be a 40-character lowercase SHA")
             if not isinstance(record.get("limitations"),list): errors.append(f"{p} limitations must be an array")
             if record.get("environment") not in ("source","local","ci","test","browser","real-device","production","review"): errors.append(f"{p} has unsupported environment class")
@@ -75,8 +81,11 @@ def validate() -> list[str]:
             ref=record.get("evidence_ref")
             if not isinstance(ref,dict) or ref.get("kind") not in ("github_actions_run","url","local_artifact"): errors.append(f"{p} evidence_ref must identify github_actions_run, url or local_artifact")
             elif ref.get("kind")=="github_actions_run":
-                if not str(ref.get("run_id","")).isdigit(): errors.append(f"{p} GitHub Actions evidence requires numeric run_id")
-                if not isinstance(ref.get("url"),str) or not ref["url"].startswith("https://github.com/"): errors.append(f"{p} GitHub Actions evidence requires a GitHub URL")
+                run_id=str(ref.get("run_id",""))
+                if not run_id.isdigit(): errors.append(f"{p} GitHub Actions evidence requires numeric run_id")
+                expected_url=f"https://github.com/{repository}/actions/runs/{run_id}"
+                if ref.get("url")!=expected_url:
+                    errors.append(f"{p} repository does not match evidence URL")
                 if record.get("environment")!="ci": errors.append(f"{p} GitHub Actions evidence must use environment=ci")
             elif ref.get("kind")=="url" and not str(ref.get("url","")).startswith(("https://","http://")): errors.append(f"{p} URL evidence requires an HTTP(S) URL")
             elif ref.get("kind")=="local_artifact" and not isinstance(ref.get("path"),str): errors.append(f"{p} local_artifact evidence requires path")
@@ -137,15 +146,18 @@ def verify_live_evidence() -> list[str]:
     for record in ledger.get("records",[]):
         ref=record.get("evidence_ref",{})
         if ref.get("kind")!="github_actions_run": continue
-        checked+=1; run_id=ref["run_id"]
-        url=f"https://api.github.com/repos/hk1911369-eng/BitChord/actions/runs/{run_id}"
+        checked+=1; run_id=ref["run_id"]; repository=record["repository"]
+        if not isinstance(repository,str) or not REPOSITORY_RE.fullmatch(repository):
+            failures.append(f"{record.get('evidence_id')}: invalid repository identifier")
+            continue
+        url=f"https://api.github.com/repos/{repository}/actions/runs/{run_id}"
         req=Request(url,headers=github_api_headers())
         try:
             with urlopen(req,timeout=15) as response: run=json.loads(response.read().decode("utf-8"))
         except (HTTPError,URLError,TimeoutError,json.JSONDecodeError) as exc:
             failures.append(f"{record.get('evidence_id')}: could not verify run {run_id}: {exc}"); continue
         if run.get("head_sha")!=record.get("commit_sha"): failures.append(f"{record.get('evidence_id')}: run SHA does not match ledger commit_sha")
-        if run.get("repository",{}).get("full_name")!="hk1911369-eng/BitChord": failures.append(f"{record.get('evidence_id')}: run belongs to a different repository")
+        if run.get("repository",{}).get("full_name")!=repository: failures.append(f"{record.get('evidence_id')}: run belongs to a different repository")
         if run.get("conclusion")!=expected.get(record.get("result")): failures.append(f"{record.get('evidence_id')}: run conclusion conflicts with recorded result")
         recorded=parse_timestamp(record.get("observed_at")); actual=parse_timestamp(run.get("updated_at"))
         if recorded and actual and abs((recorded-actual).total_seconds())>86400: failures.append(f"{record.get('evidence_id')}: observed_at differs from workflow updated_at by more than 24 hours")
