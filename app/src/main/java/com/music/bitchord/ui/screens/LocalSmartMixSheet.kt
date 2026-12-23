@@ -55,6 +55,7 @@ import com.music.bitchord.data.settings.AppSettings
 import com.music.bitchord.data.settings.LocalSmartMixSettings
 import com.music.bitchord.data.stats.ListeningStats
 import com.music.bitchord.data.stats.LocalTrackSignal
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
@@ -103,9 +104,13 @@ fun LocalSmartMixSheet(
         }
         signals = null
         historyError = false
-        runCatching { ListeningStats.localTrackSignals() }
-            .onSuccess { signals = it }
-            .onFailure { historyError = true }
+        try {
+            signals = ListeningStats.localTrackSignals()
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            historyError = true
+        }
     }
 
     val candidates = remember(songs, signals, likedUris) {
@@ -130,6 +135,24 @@ fun LocalSmartMixSheet(
         )
         mix = LocalSmartMix.compose(candidates, request)
         message = null
+    }
+
+    suspend fun performAction(
+        action: suspend () -> Boolean,
+        successMessage: String,
+        failureMessage: String,
+    ) {
+        busy = true
+        message = null
+        try {
+            message = if (action()) successMessage else failureMessage
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            message = failureMessage
+        } finally {
+            busy = false
+        }
     }
 
     ModalBottomSheet(
@@ -303,12 +326,7 @@ fun LocalSmartMixSheet(
                                     }
                                     IconButton(
                                         onClick = {
-                                            mix = current.copy(
-                                                selections = current.selections.filterNot {
-                                                    it.song.videoId == selection.song.videoId
-                                                },
-                                                totalDurationMs = (current.totalDurationMs - selection.durationMs).coerceAtLeast(0L),
-                                            )
+                                            mix = removeLocalSmartMixSelection(current, selection)
                                         },
                                     ) {
                                         Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.smart_mix_remove_track))
@@ -325,9 +343,7 @@ fun LocalSmartMixSheet(
                                     Button(
                                         onClick = {
                                             scope.launch {
-                                                busy = true
-                                                message = if (onQueue(current.songs, false)) queueAdded else queueAddFailed
-                                                busy = false
+                                                performAction({ onQueue(current.songs, false) }, queueAdded, queueAddFailed)
                                             }
                                         },
                                         enabled = !busy,
@@ -336,9 +352,7 @@ fun LocalSmartMixSheet(
                                     OutlinedButton(
                                         onClick = {
                                             scope.launch {
-                                                busy = true
-                                                message = if (onQueue(current.songs, true)) queueAdded else queueAddFailed
-                                                busy = false
+                                                performAction({ onQueue(current.songs, true) }, queueAdded, queueAddFailed)
                                             }
                                         },
                                         enabled = !busy,
@@ -349,9 +363,7 @@ fun LocalSmartMixSheet(
                                 Button(
                                     onClick = {
                                         scope.launch {
-                                            busy = true
-                                            message = if (onPlayMix(current.songs)) playStarted else playFailed
-                                            busy = false
+                                            performAction({ onPlayMix(current.songs) }, playStarted, playFailed)
                                         }
                                     },
                                     enabled = !busy,
@@ -363,9 +375,7 @@ fun LocalSmartMixSheet(
                                 TextButton(
                                     onClick = {
                                         scope.launch {
-                                            busy = true
-                                            message = if (onUndo()) undoSuccess else undoFailed
-                                            busy = false
+                                            performAction(onUndo, undoSuccess, undoFailed)
                                         }
                                     },
                                     enabled = !busy,
@@ -399,8 +409,27 @@ internal fun buildLocalSmartMixCandidates(
 }
 
 /** The exact new queue occurrences, not a media-id-only guess, for safe undo. */
-internal fun smartMixQueueEntryIdentities(songs: List<Song>): List<QueueEntryIdentity> =
-    songs.map { song -> QueueEntryIdentity(song.videoId, song.queueEntryId, 0) }
+internal fun smartMixQueueEntryIdentities(songs: List<Song>): List<QueueEntryIdentity> {
+    val occurrences = mutableMapOf<Pair<String, String?>, Int>()
+    return songs.map { song ->
+        val key = song.videoId to song.queueEntryId
+        val occurrence = occurrences[key] ?: 0
+        occurrences[key] = occurrence + 1
+        QueueEntryIdentity(song.videoId, song.queueEntryId, occurrence)
+    }
+}
+
+/** Remove one preview row by local-file identity, not a possibly shared media ID. */
+internal fun removeLocalSmartMixSelection(
+    mix: LocalSmartMix.Mix,
+    selection: LocalSmartMix.Selection,
+): LocalSmartMix.Mix {
+    val localUri = selection.song.localUri ?: return mix
+    return mix.copy(
+        selections = mix.selections.filterNot { it.song.localUri == localUri },
+        totalDurationMs = (mix.totalDurationMs - selection.durationMs).coerceAtLeast(0L),
+    )
+}
 
 @Composable
 private fun localSmartMixReason(reason: String): String = stringResource(

@@ -1,5 +1,6 @@
 package com.music.bitchord.ui.screens
 
+import com.music.bitchord.data.LocalSmartMix
 import com.music.bitchord.data.model.QueueEntryIdentity
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.stats.LocalTrackSignal
@@ -62,4 +63,37 @@ class LocalSmartMixSheetTest {
         assertEquals(null, candidate.lastPlayedAtMs)
         assertEquals(false, candidate.liked)
     }
+    @Test
+    fun duplicateMediaIdsWithoutQueueEntryIdsUseDistinctOccurrences() {
+        val identities = smartMixQueueEntryIdentities(
+            listOf(
+                song("same-track", "content://music/copy-one"),
+                song("same-track", "content://music/copy-two"),
+            ),
+        )
+
+        assertEquals(0, identities[0].occurrence)
+        assertEquals(1, identities[1].occurrence)
+    }
+
+    @Test
+    fun removingPreviewTrackUsesLocalFileIdentityWhenMediaIdIsShared() {
+        val first = LocalSmartMix.Selection(
+            song("shared-media-id", "content://music/copy-one"),
+            reason = "first",
+            durationMs = 180_000L,
+        )
+        val second = LocalSmartMix.Selection(
+            song("shared-media-id", "content://music/copy-two"),
+            reason = "second",
+            durationMs = 240_000L,
+        )
+        val mix = LocalSmartMix.Mix(listOf(first, second), totalDurationMs = 420_000L)
+
+        val updated = removeLocalSmartMixSelection(mix, first)
+
+        assertEquals(listOf(second), updated.selections)
+        assertEquals(240_000L, updated.totalDurationMs)
+    }
+
 }

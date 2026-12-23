@@ -6284,7 +6284,7 @@ private fun BitChordApp(
                 onRetry = { viewModel.reloadLocalDetail("local:all") },
                 onQueue = { songs, playNext ->
                     val c = controller
-                    if (c == null || refusedByHost() || ListenTogether.state.value.inParty) {
+                    if (c == null || refusedByHost() || ListenTogether.state.value.inParty || controlsLocked) {
                         false
                     } else {
                         val timeline = player.queue.takeIf { it.size == c.mediaItemCount }
@@ -6310,7 +6310,7 @@ private fun BitChordApp(
                 },
                 onPlayMix = { songs ->
                     val c = controller
-                    if (c == null || refusedByHost() || ListenTogether.state.value.inParty) {
+                    if (c == null || refusedByHost() || ListenTogether.state.value.inParty || controlsLocked) {
                         false
                     } else {
                         c.playSongs(songs, 0)
@@ -6321,7 +6321,7 @@ private fun BitChordApp(
                 onUndo = {
                     val c = controller
                     val entries = smartMixUndoEntries
-                    if (c == null || entries.isEmpty() || refusedByHost() || ListenTogether.state.value.inParty) {
+                    if (c == null || entries.isEmpty() || refusedByHost() || ListenTogether.state.value.inParty || controlsLocked) {
                         false
                     } else {
                         val current = c.currentMediaItem?.toSong()
