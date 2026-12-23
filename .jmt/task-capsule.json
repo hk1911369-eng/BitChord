@@ -35,7 +35,10 @@
     ]
   },
   "risk_level": "medium",
-  "dependencies": [],
+  "dependencies": [
+    "PR #11 — canonical EIRS identity repair",
+    "PR #5 — bounded Android and Android TV Gradle CI jobs"
+  ],
   "acceptance_criteria": [
     "Composer only selects playable tracks with localUri and never attempts network access.",
     "Videos, podcasts, excluded tracks, invalid-duration tracks and duplicate recordings are filtered out.",

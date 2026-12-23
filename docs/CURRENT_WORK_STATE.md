@@ -247,3 +247,13 @@ Do not modify PR #1. Do not merge, sign, publish, deploy or distribute without e
 - No Smart Mix runtime source, playback internals, dependencies, package IDs, signing, evidence ledger or app resources changed in this merge bridge. No device testing is claimed.
 
 Next action: merge the updated PR #3 base into PR #7's branch while preserving the UI changes, then verify fresh EIRS, Android, Go and TV workflows on the resulting exact candidate SHAs. Keep PR #3/#7 draft and unmerged.
+
+
+## CI timeout dependency integrated — 24 December 2026
+
+- PR #3 now inherits PR #5's 45-minute job-level timeout for Android Check and Android TV builds. The dependency chain is PR #2 → PR #11 (EIRS identity) → PR #5 (CI timeouts) → PR #3 (Smart Mix engine) → PR #7 (Smart Mix UI).
+- PR #5 head `bcf27b2ada147b3f6a53fd19cc467ca476f3015f` is the second parent of this merge. The timeout lines are inherited from its dedicated workflow PR; no Gradle commands, artifacts, permissions, secrets or application code changed in this bridge.
+- Prior PR #3 head `ced0f6e60b967aefbcf2ec47a5fd38c28f4ad44f`: EIRS run `51412415526` passed 12 tests and verified all five live evidence records; TV run `51412415465` passed with artifact `17696647758` (SHA-256 `e147262694a107a85020577ca749da33781ac8676272272d06d431f440644fd3`); Check run `51412415554` Go passed and Android dev APK build remained in progress at last observation. These are prior-head results, not verification of this merge.
+- PR #5's previous candidate `d0909611dfdd2ae43153788df1088cab708fe8fb` had successful EIRS/Check/TV workflows, but the 45-minute timeout was not exercised. New exact-head workflows are required.
+
+Next action: merge this updated PR #3 base into PR #7, then inspect new EIRS, Check and TV runs on exact SHAs. Keep both Smart Mix PRs draft and unmerged.
