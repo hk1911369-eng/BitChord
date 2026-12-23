@@ -235,3 +235,15 @@ Before implementation, inspect the current Compose architecture and preserve the
 Required states: loading/scanning, permission/empty library, no eligible tracks, generated preview, failure/retry, and successful queue action. Verify process recreation for persisted settings and add tests for signal mapping, settings persistence, queue semantics and all important states. CI is not device sign-off; real phone verification remains required for final feature completion.
 
 Do not modify PR #1. Do not merge, sign, publish, deploy or distribute without explicit owner authorization.
+
+
+## EIRS dependency bridge — 24 December 2026
+
+- PR #11 `fix/eirs-canonical-identity-base` is the new EIRS identity-repair dependency for this Smart Mix stack, based on PR #2's EIRS foundation branch. PR #3 now targets that branch; this merge commit brings the verified EIRS implementation into the Smart Mix engine branch without copying the EIRS root capsule over the Smart Mix active capsule.
+- EIRS identity repair is now present in this branch: canonical active repository is `hk1911369-eng/JMT-Music`; each evidence record retains and validates its own historical repository and URL; live verification requests the repository named by the record and accepts only the explicit BitChord-to-JMT-Music rename redirect.
+- The Smart Mix engine task capsule remains active and now identifies the canonical repository. Its historical five evidence records remain unchanged.
+- PR #11 head `d5613a8c0aca22aa678f49918f6f86d32c70d19f` EIRS run `51412016872`, job `158858354327`, passed. PR #11 Check run `51412016938`: Go passed; Android tests were still in progress at last observation. This does not yet verify the merged Smart Mix candidate.
+- Prior PR #7 EIRS failure run `51410886972` on old head `d833df7118f8d7413aa614c116e2d2ad3c478e97` is explained by the old fixed-repository checker. It is superseded by the dependency bridge but is not retroactively changed into a pass.
+- No Smart Mix runtime source, playback internals, dependencies, package IDs, signing, evidence ledger or app resources changed in this merge bridge. No device testing is claimed.
+
+Next action: merge the updated PR #3 base into PR #7's branch while preserving the UI changes, then verify fresh EIRS, Android, Go and TV workflows on the resulting exact candidate SHAs. Keep PR #3/#7 draft and unmerged.
