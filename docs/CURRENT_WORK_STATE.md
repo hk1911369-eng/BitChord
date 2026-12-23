@@ -265,3 +265,19 @@ This addendum supersedes the previous PR #7 verification status and next action.
 - GO/NO-GO remains HOLD. No merge, signing, release, publishing, deployment or distribution.
 
 Next action: fetch the live PR #7 head and its EIRS, Check and TV runs; require EIRS validation, Android unit tests plus dev APK artifact, Go checks and TV dev APK artifact to pass on the same final head. If a new compile or test failure appears, inspect the exact job log and fix only the demonstrated issue. Then update and read back the evidence ledger and handoff. Device verification remains mandatory before calling this user-facing feature complete.
+
+
+### INC-2026-12-22-SMART-MIX-LOCALE-PARITY-001 — New Smart Mix strings absent from supported locale catalogs
+- Date (UTC): 2026-12-22
+- Related task / branch / commit / PR: JMT-MUSIC-LOCAL-SMART-MIX-UI-001; feat/local-smart-mix-ui-queue; failing candidate 819070e751ab88c0306e48eeef6472c41ea20bb2; PR #7.
+- Severity and user impact: Medium localization regression. The new feature's English defaults were not translated in 19 supported locale catalogs, causing the repository's locale completeness test to fail. No runtime crash or data loss is established.
+- Environment: GitHub Actions, Ubuntu runner, JDK 17, Android DevDebug unit tests.
+- Reproduction: Check run 51158012196, Android job 158007693827, step Tests; 1,751 tests completed, 19 failed, 1 skipped.
+- Expected: Every translatable default resource key exists in every supported locale catalog.
+- Actual: LocaleStringsTest.strings_containsAllBaseKeys failed for 19 supported locales; each lacked the same 39 Smart Mix keys. Backend Go build/vet/test passed; TV workflow and EIRS workflow passed on this head. Android APK build/upload were skipped after unit-test failure.
+- Root cause: Confirmed. Smart Mix UI added 39 default resource keys and Bangla resource entries, but did not add translations for the 19 languages listed in SUPPORTED_LANGUAGES. Bangla is not currently listed as a selectable app language.
+- Fix: Mark the 39 Smart Mix default strings translatable=false until reviewed locale translations are supplied. Android's normal resource fallback then deliberately uses the English default; the parity test excludes only these explicitly non-translatable entries. No test is weakened and no fake translations are inserted.
+- Verification: Pending CI on the new final candidate SHA. The failing exact-head evidence is Check run 51158012196 / Android job 158007693827. Test report artifact 17592410962, SHA-256 bac02ad7e09707221e9b091c563a823d2bab496ccaedc9681363ca4565de8dd7.
+- Remaining limitations: Smart Mix strings remain English for non-English app languages until actual translations are added and reviewed. This is an explicit temporary fallback, not completed localization. Bangla strings exist but Bangla is not currently in SUPPORTED_LANGUAGES.
+
+Next action: verify the latest PR #7 head after the localization fallback change. Require EIRS, locale parity and full Android unit tests, Android dev APK build/artifact, backend checks and TV APK artifact on the same exact head. Then inspect all diffs and update evidence only from completed runs. Real phone verification of permission, preview, queue, undo and process recreation remains outstanding. Keep PR #7 draft; no merge/release.
