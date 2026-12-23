@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "task_id": "JMT-MUSIC-EIRS-IDENTITY-001",
+  "created_at": "2026-12-24T00:10:00+06:00",
+  "objective": "Repair EIRS canonical repository identity after the GitHub repository rename while preserving historical evidence repository identities and verifying live Actions runs against each record's repository.",
+  "repository": {
+    "full_name": "hk1911369-eng/JMT-Music",
+    "branch": "fix/eirs-canonical-identity",
+    "starting_commit": "f8f1643dbefc826c4dc3e8d73d64ec44bb4cb8ce",
+    "stacked_on": "feat/jmt-music-analog-now-playing",
+    "stacked_pr": 9
+  },
+  "scope": {
+    "allowed_paths": [
+      "scripts/jmt_eirs.py",
+      "tests/test_jmt_eirs.py",
+      "docs/JMT_MUSIC_EIRS_RESUME_PROMPT.md",
+      "docs/CURRENT_WORK_STATE.md",
+      ".jmt/task-capsule.json",
+      ".jmt/task-capsules/JMT-MUSIC-EIRS-IDENTITY-001.json",
+      "docs/superpowers/plans/2026-12-24-eirs-canonical-identity.md"
+    ],
+    "prohibited_paths": [
+      "app/**",
+      "sharedUi/**",
+      "tv/**",
+      "wearos/**",
+      "backend/**",
+      "gradle/**",
+      "build.gradle.kts",
+      "settings.gradle.kts",
+      "local.properties",
+      "keystore.properties",
+      "*.jks",
+      "*.keystore",
+      "launcher/adaptive-icon/notification assets",
+      "provider authentication, network/source integrations, playback engine and audio DSP",
+      ".jmt/evidence-ledger.json"
+    ]
+  },
+  "risk_level": "medium",
+  "dependencies": [],
+  "acceptance_criteria": [
+    "The active task capsule must identify hk1911369-eng/JMT-Music.",
+    "A stale active capsule identifying hk1911369-eng/BitChord is rejected.",
+    "Historical evidence records retain their original hk1911369-eng/BitChord repository identity and remain structurally valid.",
+    "A GitHub Actions evidence URL must match the repository recorded in that evidence record.",
+    "Live verification constructs the GitHub API URL from the evidence record repository and compares the returned repository against that same record.",
+    "Regression tests cover stale active identity, historical evidence compatibility, evidence URL mismatch and record-specific live API URL construction.",
+    "The historical evidence ledger is unchanged.",
+    "No runtime app code, dependencies, package IDs, signing, provider integrations, merge or release actions are changed."
+  ],
+  "verification": [
+    "python3 scripts/jmt_eirs.py --check",
+    "python3 scripts/jmt_eirs.py --verify-live",
+    "python3 -m unittest discover -s tests -p 'test_jmt_eirs.py' -v",
+    "Inspect the complete diff and exact changed-path allowlist.",
+    "Verify GitHub Actions workflow repository, exact head SHA and conclusion.",
+    "Fetch every changed file back from GitHub after writes."
+  ],
+  "recovery_plan": "Keep the repair isolated on fix/eirs-canonical-identity stacked on PR #9. If validation or live verification regresses, revert only this branch. Preserve PR #9, PR #8 and main unchanged. Never rewrite historical ledger records to disguise their original repository.",
+  "resume_instruction": "Read the current EIRS resume prompt and handoff, recover the live PR #10 head and workflow state, inspect this capsule and exact diff, run the full EIRS test and live-verification suite, and update the handoff with verified results.",
+  "owner_decisions": [
+    "Canonical repository is hk1911369-eng/JMT-Music; former repository name was hk1911369-eng/BitChord.",
+    "Historical evidence must preserve the repository where its recorded workflow actually ran.",
+    "Do not modify main or merge PR #9 or PR #10 without separate authorization.",
+    "No merge, signing, publishing, deployment or distribution without separate explicit authorization."
+  ]
+}
