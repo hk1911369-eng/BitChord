@@ -3,10 +3,10 @@
 Last refreshed: 24 December 2026 (Asia/Dhaka)  
 Canonical repository: https://github.com/hk1911369-eng/JMT-Music  
 Default branch: main  
-Active documentation branch: docs/jmt-music-product-expectations  
-Task: JMT-MUSIC-PRODUCT-EXPECTATIONS-001  
-Task base: fix/eirs-canonical-identity-base at d5613a8c0aca22aa678f49918f6f86d32c70d19f  
-Current task objective: consolidate durable owner expectations, product principles, preservation requirements and continuation instructions. Documentation-only; no app/runtime changes.
+Active branch: feat/jmt-music-analog-heritage-brand-system  
+Task: JMT-MUSIC-ANALOG-HERITAGE-001  
+Task base: docs/jmt-music-product-expectations at f109cf31a7f9753144076d9999aed731a3b9f6d4  
+Current task objective: establish the Analog Heritage × Modern Hi-Fi design system while preserving the user-supplied waveform concept and equal representation. Documentation-only; no app/runtime changes.
 
 ## Canonical durable project memory
 
@@ -117,3 +117,12 @@ The Smart Mix and CI timeout work are separate tasks. Do not conflate their evid
 - EIRS run 51420870672, job 158888823681, passed on the integrated candidate: metadata validation passed, 12 unit tests passed and both historical evidence references passed live verification. The earlier EIRS failure 51420429384 belongs to the pre-integration PR #2-based candidate and remains recorded as a superseded failure.
 - Android/Go Check did not run for this documentation-only PR update; no runtime source or build configuration changed. PR #6 remains draft, unmerged and dependent on PR #11.
 - Next action: inspect PR #6's full diff relative to PR #11, confirm the five-file allowlist and maintain the dependency order. No app/device validation is relevant to this documentation-only task.
+
+
+## Analog Heritage design-system task — 24 December 2026
+
+- Active branch: feat/jmt-music-analog-heritage-brand-system; PR #8; integrated candidate before this handoff commit: 09e8bc503cfa7ec6a54217c6d73bae77f5e070ea; base PR #6 at f109cf31a7f9753144076d9999aed731a3b9f6d4. The branch integrates PR #6 and transitively PR #11; root/task capsules identify the canonical JMT-Music repository.
+- The design specification defines Analog Heritage × Modern Hi-Fi, brand line “Analog Soul. Digital Freedom.”, equal founder dignity in the supplied waveform concept, palette/material/type/motion/accessibility guidance and intended Home, Now Playing, Library, Sound Studio and Discovery experiences.
+- This task remains documentation-only. No app/runtime, launcher/logo asset, playback, dependency, package ID, signing, provider, Liquid Glass or release files are changed. The original owner-supplied logo image bytes are not present in this branch, so vectorization and platform icon generation are not claimed.
+- PR #8 changed paths relative to PR #6 are limited to the active root capsule, dedicated design task capsule, current handoff and design-system document. PR remains draft/unmerged.
+- Next action: verify EIRS on the current exact head, inspect the PR #8 diff relative to PR #6 and keep the PR draft. The next implementation task is the Now Playing prototype on top of this design specification.
