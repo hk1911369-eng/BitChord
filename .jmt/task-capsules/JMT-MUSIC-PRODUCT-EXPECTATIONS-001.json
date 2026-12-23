@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "task_id": "JMT-MUSIC-PRODUCT-EXPECTATIONS-001",
+  "created_at": "2026-12-23T00:00:00Z",
+  "objective": "Consolidate durable JMT Music owner expectations, product principles, inherited-feature preservation requirements, research-derived opportunities and continuation instructions without changing application/runtime behavior.",
+  "repository": {
+    "full_name": "hk1911369-eng/JMT-Music",
+    "branch": "docs/jmt-music-product-expectations",
+    "starting_commit": "ba15b2a0dddf0388d52ec65bf37c0d0034dfe057",
+    "stacked_on": "fix/eirs-canonical-identity-base",
+    "stacked_pr": 11
+  },
+  "scope": {
+    "allowed_paths": [
+      "docs/JMT_MUSIC_PRODUCT_EXPECTATIONS.md",
+      "docs/JMT_MUSIC_GO_ON_PROMPT.md",
+      "docs/JMT_MUSIC_EIRS_RESUME_PROMPT.md",
+      "docs/CURRENT_WORK_STATE.md",
+      ".jmt/task-capsules/JMT-MUSIC-PRODUCT-EXPECTATIONS-001.json"
+    ],
+    "prohibited_paths": [
+      "app/**",
+      "shared/**",
+      "sharedUi/**",
+      "tv/**",
+      "wearos/**",
+      "backend/**",
+      "gradle/**",
+      ".github/workflows/**",
+      "build.gradle.kts",
+      "settings.gradle.kts",
+      "app/build.gradle.kts",
+      "local.properties",
+      "keystore.properties",
+      "*.jks",
+      "*.keystore",
+      "PR #1 Liquid Glass/rebrand implementation"
+    ]
+  },
+  "risk_level": "low",
+  "dependencies": [
+    "PR #11 — canonical EIRS identity repair; required for repository-specific live verification of historical BitChord evidence after the GitHub rename."
+  ],
+  "acceptance_criteria": [
+    "A consolidated product expectations document records the mission, design, core listening, local/offline, online sources, audio integrity, Smart Mix, intelligence, privacy, licensing, platform and delivery expectations.",
+    "The document distinguishes owner-established requirements, research-derived opportunities, inherited-but-unverified capabilities and verified implementation.",
+    "A canonical copyable GO-ON prompt preserves the owner's supplied continuation rules and points to the consolidated requirements.",
+    "The mandatory resume prompt requires future sessions to read the consolidated product expectations and GO-ON prompt.",
+    "The current-work handoff records the live PR/workflow state and the next action.",
+    "No application/runtime source, dependencies, signing, release, deployment or PR #1 implementation files are changed.",
+    "All new and updated files are read back from GitHub and the final diff is restricted to the capsule allowlist."
+  ],
+  "verification": [
+    "Fetch each changed file from the documentation branch and compare its content with the intended text.",
+    "List changed paths and inspect the complete PR diff.",
+    "Run repository EIRS validation and tests in CI on the exact PR head SHA.",
+    "Confirm no app/runtime files, workflows, secrets or signing files changed."
+  ],
+  "recovery_plan": "Keep this task documentation-only on docs/jmt-music-product-expectations. If a file is incomplete, repair only the allowlisted docs/capsule paths. Do not modify application code or PR #1. Preserve all prior product decisions and mark ambiguous items as open decisions rather than inventing owner approval.",
+  "resume_instruction": "Read the canonical resume prompt, current work state, product expectations, GO-ON prompt and GO/NO-GO gate. Recover live GitHub state, verify this capsule and read back all documentation changes before continuing.",
+  "owner_decisions": [
+    "The canonical project is hk1911369-eng/JMT-Music; former repository name hk1911369-eng/BitChord refers to the same renamed repository.",
+    "The app remains additive and preserves inherited functionality.",
+    "Preserve com.music.bitchord, GPL-3.0 obligations and upstream attribution.",
+    "Do not merge, sign, publish, deploy or distribute without explicit owner authorization.",
+    "The supplied GO-ON prompt is a mandatory continuation contract."
+  ]
+}
