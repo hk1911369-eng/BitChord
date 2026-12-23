@@ -56,3 +56,13 @@ Append incidents; do not rewrite history. Never include secrets, tokens, private
 - Verification (exact commands, SHA, results): EIRS workflow run 51122827581 passed on SHA 2d6a4766975cc4c85b96d1aeea4bd9ccb7fec383; structural validation, unit tests and authenticated live verification of both ledger records completed successfully: https://github.com/hk1911369-eng/BitChord/actions/runs/51122827581.
 - Reusable lesson (scope + confidence): CI automation that calls GitHub REST endpoints should use the workflow's least-privilege GITHUB_TOKEN and only the required read permission; do not rely on anonymous rate limits. Scope: GitHub Actions integrations. Confidence: high.
 - Remaining limitations: Local execution without a token remains subject to anonymous public API rate limits.
+
+
+### INC-2026-12-24-ANALOG-SLIDER-TEST-IMPORT-001 — Shared UI test compile failure
+- Date (UTC): 2026-12-23
+- Task / branch / failing candidate / PR: JMT-MUSIC-ANALOG-NOW-PLAYING-001; feat/jmt-music-analog-now-playing; 2bc95413f43bdacd7e2b14eaa30557727d981a59; PR #9.
+- Evidence: Check run 51422444011, Android job 158894206560. The Shared UI JVM test step failed in :sharedUi:compileTestKotlinJvm with unresolved reference Color at AnalogHeritagePlayerStyleTest.kt lines 30 and 33.
+- Root cause: the new test assertions referenced androidx.compose.ui.graphics.Color without importing the type.
+- Fix: add the explicit Color import. Preserve the regression assertions; do not weaken or remove them.
+- Verification: failure observed on exact candidate 2bc95413f43bdacd7e2b14eaa30557727d981a59. Corrected candidate requires fresh EIRS, sharedUi JVM, Android and TV checks.
+- Reusable lesson: none promoted; this is a straightforward test-source import omission, not yet a generalizable failure pattern.

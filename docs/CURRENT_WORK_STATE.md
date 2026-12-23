@@ -101,3 +101,11 @@ Re-fetch PR #9's exact head and Actions runs. Inspect EIRS, `:sharedUi:jvmTest`,
 - Owner-supplied waveform source bytes are still unavailable in this branch. Do not vectorize from description or substitute upstream Logo.png.
 - Prior candidate f8f1643dbefc826c4dc3e8d73d64ec44bb4cb8ce had EIRS run 51168216264, Check 51168215875 and TV 51168215851 successful; these runs predate PR #8/PR #11 integration and do not verify the new merge head.
 - Next action: run EIRS, sharedUi JVM tests, Android unit tests/dev APK and TV build on the integrated candidate; inspect the complete diff. Then perform real-device visual, font-scale, TalkBack and transport regression checks. Keep PR #9 draft/unmerged.
+
+
+## PR #9 shared UI test compile incident — 24 December 2026
+
+- Exact candidate: 2bc95413f43bdacd7e2b14eaa30557727d981a59; Check run 51422444011, Android job 158894206560.
+- Failure: Shared UI JVM test compilation stopped at AnalogHeritagePlayerStyleTest.kt lines 30 and 33 with unresolved reference Color. No test assertions ran; this is a test-source import error, not a player runtime defect.
+- Fix: add the explicit androidx.compose.ui.graphics.Color import. Keep both new slider palette regression tests intact. Append the incident to .jmt/problem-solving-log.md and allowlist the log in the task capsule.
+- Next action: verify sharedUi:jvmTest, Android unit tests/build and TV build on the corrected exact head. No physical-device validation is claimed.

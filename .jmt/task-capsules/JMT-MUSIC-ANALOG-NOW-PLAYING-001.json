@@ -22,7 +22,8 @@
       ".jmt/task-capsule.json",
       ".jmt/task-capsules/JMT-MUSIC-ANALOG-NOW-PLAYING-001.json",
       ".jmt/evidence-ledger.json",
-      ".github/workflows/check.yml"
+      ".github/workflows/check.yml",
+      ".jmt/problem-solving-log.md"
     ],
     "prohibited_paths": [
       "app/**",
@@ -78,5 +79,6 @@
     "Preserve com.music.bitchord, GPL-3.0, upstream attribution, signing/update continuity and inherited playback behavior.",
     "Keep Liquid Glass/rebrand implementation isolated.",
     "No merge, signing, publishing, deployment or distribution without separate explicit authorization."
-  ]
+  ],
+  "last_checkpoint": "PR #9 exact-head EIRS passed (run 51422444043; 12 tests, two live evidence references). Check run 51422444011 failed in :sharedUi:compileTestKotlinJvm because AnalogHeritagePlayerStyleTest.kt omitted androidx.compose.ui.graphics.Color import. Corrected test import and recorded incident; fresh CI required."
 }
