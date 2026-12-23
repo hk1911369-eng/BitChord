@@ -296,3 +296,17 @@ Next action: verify the latest PR #7 head after the localization fallback change
 - Device testing remains absent: no real phone verification of permission, preview, queue, undo, process recreation, accessibility or listening journey.
 
 Next action: inspect the fresh Check, TV and EIRS workflows for exact source SHA `4efed429d9f8943050c99447af1858bf570d327b`. Require locale parity and full Android tests, Android dev APK artifact, Go checks and TV dev APK artifact to pass before recording evidence or closing the task. Keep PR #7 draft; no merge/release.
+
+
+## Latest verification refresh — 24 December 2026
+
+- Latest branch/PR #7 head before this handoff update: b66354386eb89916a404bdca72ed3a2c20ed69c0; base feat/local-smart-mix-composer at 6504b41e2196d75cc737af0ab443613b72b597e4. The actual resource correction is in ancestor 4efed429d9f8943050c99447af1858bf570d327b; handoff-only descendant does not alter app source.
+- Exact latest-head EIRS run 51410641133, job 158853589195: failed only at live evidence verification. Existing five ledger records from PR #3 still record hk1911369-eng/BitChord; the EIRS checker on this branch expects hk1911369-eng/JMT-Music and reports those five records as belonging to a different repository. The repository-rename repair is in separate PR #10, currently stacked on PR #9 and not included in PR #3's base. Do not rewrite historical evidence or mix the unrelated EIRS repair into this Smart Mix task. The PR-stack dependency must be reconciled before full EIRS can pass here.
+- Exact latest-head Check run 51410640906: Backend · Go job 158853598877 passed go build ./..., go vet ./..., go test ./.... Android job 158853599651 was still running Tests at last observation; dev APK build/upload had not started.
+- Exact latest-head TV run 51410640715: Android TV job 158853595255 was still running Build the TV dev APK; upload had not started.
+- The source-fix ancestor 4efed429... had a prior EIRS failure for the same five historical records. Its Check/TV runs were cancelled when the latest handoff commit triggered newer workflows; do not use cancelled runs as evidence.
+- Locale fallback source readback: 39 Smart Mix base strings carry translatable="false". This preserves the strict parity test for every translatable key and intentionally uses Android's English fallback until reviewed translations exist. It does not count as completed localization.
+- PR #7 review submissions and inline review threads remain empty at last inspection. No physical-device testing, real playback/listening journey, accessibility sign-off, process-recreation verification or user-visible quality review is claimed.
+- PR #7 remains open/draft/unmerged. PR #3, #5, #6, #8, #9, #10 remain separate open/draft PRs; #10 is not in the #3/#7 stack. Main unchanged. No merge/release/deploy/signing/distribution.
+
+Next action: finish exact-head Android tests/dev APK and TV APK checks for b66354386eb89916a404bdca72ed3a2c20ed69c0; then design a safe EIRS dependency bridge between PR #10's canonical identity repair and the PR #3/#7 Smart Mix stack without rewriting historical ledger records or widening the Smart Mix capsule. Do not close PR #7 or claim complete until the EIRS stack is reconciled and device verification is performed.
