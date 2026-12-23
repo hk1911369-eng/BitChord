@@ -127,6 +127,38 @@ class EirsValidationTests(unittest.TestCase):
             ["https://api.github.com/repos/hk1911369-eng/BitChord/actions/runs/12346"]
         )
 
+    def test_live_verifier_rejects_unrelated_repository_after_redirect(self):
+        observed_at = "2026-12-20T10:00:00Z"
+        record = {
+            "evidence_id": "EVD-UNRELATED-REPO",
+            "repository": "hk1911369-eng/BitChord",
+            "commit_sha": "e" * 40,
+            "observed_at": observed_at,
+            "result": "passed",
+            "evidence_ref": {
+                "kind": "github_actions_run",
+                "run_id": "12347",
+                "url": "https://github.com/hk1911369-eng/BitChord/actions/runs/12347"
+            }
+        }
+        payload = {
+            "head_sha": "e" * 40,
+            "repository": {"full_name": "unrelated-owner/UnrelatedProject"},
+            "conclusion": "success",
+            "updated_at": observed_at
+        }
+
+        def fake_urlopen(request, timeout):
+            return io.BytesIO(json.dumps(payload).encode("utf-8"))
+
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "ledger.json"
+            path.write_text(json.dumps({"version": 1, "records": [record]}), encoding="utf-8")
+            with patch.object(jmt_eirs, "LEDGER", path), patch.object(jmt_eirs, "urlopen", side_effect=fake_urlopen):
+                failures = jmt_eirs.verify_live_evidence()
+
+        self.assertTrue(any("run belongs to an unexpected repository" in failure for failure in failures))
+
     def test_duplicate_evidence_ids_are_rejected(self):
         original = jmt_eirs.LEDGER
         with tempfile.TemporaryDirectory() as directory:
