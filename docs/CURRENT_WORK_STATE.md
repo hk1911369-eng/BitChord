@@ -65,3 +65,13 @@ Create/inspect the focused PR for chore/gradle-ci-job-timeouts. Verify the exact
 - PR #1 Liquid Glass/rebrand remains untouched. No merge, signing, release, deployment or distribution was performed.
 
 Next action: continue polling the exact PR #5 and PR #3 workflows without moving either candidate SHA. Require PR #5 Android tests/dev APK and TV APK build to finish before evaluating the timeout task; if they finish before 45 minutes, record the timeout as configured but unexercised. For PR #3, require the Android dev APK build/upload to finish on exact SHA `db8c0cf020fbc54c9e40f8dea549dbb8a940a482`. Only after the complete required checks pass on that exact SHA may the evidence ledger be updated and the Smart Mix engine task be closed. Then open a separate task capsule for Compose Smart Mix UI and playback-queue integration. Keep GO/NO-GO on HOLD; do not merge or release.
+
+
+## EIRS + CI timeout dependency bridge — 24 December 2026
+
+- PR #5 is now stacked on PR #11's canonical EIRS repair branch. The merge preserves the existing 45-minute job-level timeouts in `.github/workflows/check.yml` and `.github/workflows/tv.yml`; no test/build commands, artifact names, permissions or secrets handling changed.
+- PR #11 head `d5613a8c0aca22aa678f49918f6f86d32c70d19f` is the second parent of this merge. The EIRS script/tests, canonical resume prompt, identity task capsule and plan are inherited from PR #11. PR #5's active root capsule remains the CI-timeout task and now uses `hk1911369-eng/JMT-Music`.
+- Earlier PR #5 candidate `d0909611dfdd2ae43153788df1088cab708fe8fb` had EIRS run `51138105033`, Check run `51138105060` and TV run `51138104893` all successful; these are prior-candidate evidence, not verification of this merged head. The 45-minute timeout has not been observed firing.
+- Intended downstream stack is now PR #2 → PR #11 (EIRS) → PR #5 (CI timeouts) → PR #3 (Smart Mix engine) → PR #7 (Smart Mix UI). No main changes or merges.
+
+Next action: retarget PR #5 to PR #11, retarget PR #3 to PR #5, and merge this base into PR #3 and PR #7 while preserving their task capsules and source diffs. Verify fresh workflows on exact heads.

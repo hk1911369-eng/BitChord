@@ -4,7 +4,7 @@
   "created_at": "2026-12-23T00:00:00Z",
   "objective": "Bound Android and Android TV Gradle CI jobs with explicit job-level timeouts so stalled builds cannot occupy runners indefinitely, while preserving existing test/build and artifact behavior.",
   "repository": {
-    "full_name": "hk1911369-eng/BitChord",
+    "full_name": "hk1911369-eng/JMT-Music",
     "branch": "chore/gradle-ci-job-timeouts",
     "starting_commit": "ba15b2a0dddf0388d52ec65bf37c0d0034dfe057"
   },
@@ -35,7 +35,9 @@
     ]
   },
   "risk_level": "low",
-  "dependencies": [],
+  "dependencies": [
+    "PR #11 — canonical EIRS repository identity repair"
+  ],
   "acceptance_criteria": [
     "The Android job in .github/workflows/check.yml has a finite, explicit job timeout.",
     "The Android TV job in .github/workflows/tv.yml has a finite, explicit job timeout.",
@@ -55,5 +57,6 @@
   "owner_decisions": [
     "Do not merge, sign, publish, deploy or distribute without explicit owner authorization.",
     "Keep CI reliability work separate from the active Smart Mix engine task and Liquid Glass/rebrand PR."
-  ]
+  ],
+  "last_checkpoint": "PR #5 now stacks on PR #11 so the 45-minute Android and Android TV job timeouts inherit the canonical EIRS checker. Existing timeout lines remain unchanged. Verification on the new merged candidate is pending; previous PR #5 candidate d0909611dfdd2ae43153788df1088cab708fe8fb had successful EIRS, Check and TV workflows, but the timeout itself was not exercised."
 }
