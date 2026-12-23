@@ -451,6 +451,17 @@ object ListeningStats {
     fun allMonths(): List<YearMonth> = (months() + PeerListening.months()).distinct().sorted()
 
     /**
+     * Per-track history recorded on this device only. Smart Mix deliberately
+     * does not read PeerListening: a local mix must not infer this device's
+     * taste from another device or transmit its file library anywhere.
+     */
+    suspend fun localTrackSignals(): Map<String, LocalTrackSignal> = withContext(Dispatchers.IO) {
+        if (!ready) return@withContext emptyMap()
+        flushAndAwait()
+        mergeLocalTrackSignals(months().mapNotNull { read(it.toString()) })
+    }
+
+    /**
      * Another device's months have been downloaded or dropped: the summary
      * held is no longer the answer. See [PeerListening].
      */
@@ -1120,6 +1131,12 @@ data class NameEntry(
     }
 }
 
+/** Local playback aggregates used as optional Smart Mix ranking signals. */
+data class LocalTrackSignal(
+    val playCount: Int,
+    val lastPlayedAtMs: Long?,
+)
+
 /** One calendar month on disk. */
 @Serializable
 data class StoredBucket(
@@ -1139,6 +1156,25 @@ data class StoredBucket(
     /** Per-day sub-buckets for albums. Key: "YYYY-MM-DD". */
     val albumDays: Map<String, DayStats>? = null,
 )
+
+/**
+ * Merges only the device-owned monthly buckets. Peer buckets are never passed
+ * here, which keeps the source boundary explicit and independently testable.
+ */
+internal fun mergeLocalTrackSignals(buckets: Iterable<StoredBucket>): Map<String, LocalTrackSignal> {
+    val merged = LinkedHashMap<String, LocalTrackSignal>()
+    buckets.forEach { bucket ->
+        bucket.tracks.forEach { track ->
+            val previous = merged[track.id]
+            val lastPlayed = maxOf(previous?.lastPlayedAtMs ?: 0L, track.last)
+            merged[track.id] = LocalTrackSignal(
+                playCount = ((previous?.playCount ?: 0) + track.plays).coerceAtLeast(0),
+                lastPlayedAtMs = lastPlayed.takeIf { it > 0L },
+            )
+        }
+    }
+    return merged
+}
 
 /** A row on one of the four charts. */
 data class RankedEntry(

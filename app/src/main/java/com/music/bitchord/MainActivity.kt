@@ -193,6 +193,8 @@ import com.music.bitchord.ui.screens.DiscordDialog
 import com.music.bitchord.ui.screens.DiscordDialogHost
 import com.music.bitchord.ui.screens.DiscordScreen
 import com.music.bitchord.ui.screens.EqualizerScreen
+import com.music.bitchord.ui.screens.LocalSmartMixSheet
+import com.music.bitchord.ui.screens.smartMixQueueEntryIdentities
 import com.music.bitchord.ui.screens.HistoryScreen
 import com.music.bitchord.ui.screens.LibraryReplayEntry
 import com.music.bitchord.ui.screens.libraryDeviceItems
@@ -224,6 +226,7 @@ import com.music.bitchord.ui.screens.isSpeedDialSource
 import com.music.bitchord.playback.QueueSource
 import com.music.bitchord.playback.cast.CastController
 import com.music.bitchord.data.model.QueueTier
+import com.music.bitchord.data.model.QueueEntryIdentity
 import com.music.bitchord.playback.autoplayEnabledFor
 import com.music.bitchord.playback.autoplaySectionStart
 import com.music.bitchord.playback.beginRadioQueue
@@ -1192,6 +1195,11 @@ private fun BitChordApp(
     var queueNotice by remember { mutableStateOf<QueueActionNotice?>(null) }
     var queueNoticeId by remember { mutableIntStateOf(0) }
     var queueUndoNotice by remember { mutableStateOf<QueueActionNotice?>(null) }
+    var localSmartMixOpen by rememberSaveable { mutableStateOf(false) }
+    var smartMixUndoEntries by remember { mutableStateOf<List<QueueEntryIdentity>>(emptyList()) }
+    LaunchedEffect(topDetail?.browseId) {
+        if (topDetail?.browseId != "local:all") localSmartMixOpen = false
+    }
     LaunchedEffect(queueUndo) {
         queueUndoNotice = queueUndo?.let { notice ->
             queueNoticeId += 1
@@ -3608,6 +3616,7 @@ private fun BitChordApp(
                                     },
                                     songSort = songSort,
                                     folder = folder,
+                                    onSmartMix = if (page.browseId == "local:all") ({ localSmartMixOpen = true }) else null,
                                     contentPadding = listPadding,
                                     reorder = if (reordering != null) {
                                         { palette ->
@@ -6260,6 +6269,79 @@ private fun BitChordApp(
                 which = which,
                 hazeState = hazeState,
                 onDismiss = { discordDialog = null },
+            )
+        }
+
+        if (localSmartMixOpen && topDetail?.browseId == "local:all") {
+            LocalSmartMixSheet(
+                pageState = topDetail.songs,
+                permissionGranted = LocalMediaRepository.hasStoragePermission(context),
+                queueAvailable = (controller?.mediaItemCount ?: 0) > 0,
+                queueAllowed = !ListenTogether.state.value.inParty && !controlsLocked,
+                undoAvailable = smartMixUndoEntries.isNotEmpty(),
+                onDismiss = { localSmartMixOpen = false },
+                onRequestPermission = { mediaPermissionLauncher.launch(mediaPermission) },
+                onRetry = { viewModel.reloadLocalDetail("local:all") },
+                onQueue = { songs, playNext ->
+                    val c = controller
+                    if (c == null || refusedByHost() || ListenTogether.state.value.inParty || controlsLocked) {
+                        false
+                    } else {
+                        val timeline = player.queue.takeIf { it.size == c.mediaItemCount }
+                            ?: (0 until c.mediaItemCount).map { index -> c.getMediaItemAt(index).toSong() }
+                        val insertionIndex = QueueCoordinator.findUserQueueInsertionIndex(
+                            timeline = timeline,
+                            currentIndex = c.currentMediaItemIndex,
+                            isNext = playNext,
+                        )
+                        val current = c.currentMediaItem?.toSong()
+                        val queued = songs.map { song ->
+                            song.copy(
+                                radioName = current?.radioName,
+                                playbackSource = current?.playbackSource ?: queueLabel,
+                                playbackSourceType = current?.playbackSourceType ?: PlaybackSourceType.QUEUE,
+                                playbackSourceId = current?.playbackSourceId,
+                            ).asQueueEntry(QueueTier.USER_QUEUE)
+                        }
+                        c.addMediaItems(insertionIndex, queued.map { it.toMediaItem() })
+                        smartMixUndoEntries = smartMixQueueEntryIdentities(queued)
+                        true
+                    }
+                },
+                onPlayMix = { songs ->
+                    val c = controller
+                    if (c == null || refusedByHost() || ListenTogether.state.value.inParty || controlsLocked) {
+                        false
+                    } else {
+                        c.playSongs(songs, 0)
+                        smartMixUndoEntries = emptyList()
+                        true
+                    }
+                },
+                onUndo = {
+                    val c = controller
+                    val entries = smartMixUndoEntries
+                    if (c == null || entries.isEmpty() || refusedByHost() || ListenTogether.state.value.inParty || controlsLocked) {
+                        false
+                    } else {
+                        val current = c.currentMediaItem?.toSong()
+                        val currentIsMix = entries.any {
+                            it.mediaId == current?.videoId && it.queueEntryId == current?.queueEntryId
+                        }
+                        if (currentIsMix) {
+                            false
+                        } else {
+                            val removed = c.removeQueueEntriesWithUndo(entries)
+                            if (removed) {
+                                // The service's undo token restores removed rows; this action is
+                                // the inverse of our insertion, so hide that unrelated notice.
+                                QueueScreenUndo.clear()
+                                smartMixUndoEntries = emptyList()
+                            }
+                            removed
+                        }
+                    }
+                },
             )
         }
 

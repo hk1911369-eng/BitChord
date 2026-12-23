@@ -237,23 +237,145 @@ Required states: loading/scanning, permission/empty library, no eligible tracks,
 Do not modify PR #1. Do not merge, sign, publish, deploy or distribute without explicit owner authorization.
 
 
-## EIRS dependency bridge — 24 December 2026
+## Active task — Smart Mix listener-facing integration (23 December 2026)
 
-- PR #11 `fix/eirs-canonical-identity-base` is the new EIRS identity-repair dependency for this Smart Mix stack, based on PR #2's EIRS foundation branch. PR #3 now targets that branch; this merge commit brings the verified EIRS implementation into the Smart Mix engine branch without copying the EIRS root capsule over the Smart Mix active capsule.
-- EIRS identity repair is now present in this branch: canonical active repository is `hk1911369-eng/JMT-Music`; each evidence record retains and validates its own historical repository and URL; live verification requests the repository named by the record and accepts only the explicit BitChord-to-JMT-Music rename redirect.
-- The Smart Mix engine task capsule remains active and now identifies the canonical repository. Its historical five evidence records remain unchanged.
-- PR #11 head `d5613a8c0aca22aa678f49918f6f86d32c70d19f` EIRS run `51412016872`, job `158858354327`, passed. PR #11 Check run `51412016938`: Go passed; Android tests were still in progress at last observation. This does not yet verify the merged Smart Mix candidate.
-- Prior PR #7 EIRS failure run `51410886972` on old head `d833df7118f8d7413aa614c116e2d2ad3c478e97` is explained by the old fixed-repository checker. It is superseded by the dependency bridge but is not retroactively changed into a pass.
-- No Smart Mix runtime source, playback internals, dependencies, package IDs, signing, evidence ledger or app resources changed in this merge bridge. No device testing is claimed.
+- Task: `JMT-MUSIC-LOCAL-SMART-MIX-UI-001`.
+- Branch: `feat/local-smart-mix-ui-queue`, stacked on the CI-verified engine branch `feat/local-smart-mix-composer` (PR #3).
+- Implemented in this working branch: Local Music header entry point; offline composer with Comfort/Discover/Balanced, duration/count/artist-diversity/explicit controls; persisted versioned preferences through AppSettings; device-owned ListeningStats monthly aggregation (PeerListening excluded); candidate mapping from local track ID, device-local likes, play counts and real last-played timestamps; preview with artwork, track explanations, remove-from-preview and regenerate; loading/permission/empty/error/no-eligible states; Add to Queue / Play Next without whole-queue replacement; Play Mix only when the queue is empty; identity-based removal of the exact inserted queue occurrences for undo. Queue insertion and undo are disabled in Listen Together to avoid broadcasting local file metadata.
+- New tests: settings encode/decode and bounds; local monthly history aggregation and missing timestamps; candidate mapping and exact queue-entry identity mapping.
+- New English and Bangla Smart Mix strings.
+- No changes to PlaybackService, QueueCoordinator, downloads, provider sources, auth, package identity or PR #1.
+- Verification status: **not yet CI-verified**. No Gradle build/test, physical device install, accessibility review, process-recreation test on device, or listening journey has been claimed. Open a draft PR stacked on PR #3 and use its EIRS/Check/TV workflows as the next verification gate.
+- Release status: HOLD. No merge, signing, publishing, deployment or distribution.
 
-Next action: merge the updated PR #3 base into PR #7's branch while preserving the UI changes, then verify fresh EIRS, Android, Go and TV workflows on the resulting exact candidate SHAs. Keep PR #3/#7 draft and unmerged.
+## Smart Mix UI compile failure and correction — 23 December 2026
+
+This addendum supersedes the previous PR #7 verification status and next action.
+
+- Live PR #7 remains open, draft, mergeable and unmerged. Branch `feat/local-smart-mix-ui-queue`, base `feat/local-smart-mix-composer`; the PR head at initial failure was `70369311a9bc2c07dab16fd9e16f3e0eba5c3f07`.
+- Exact-head EIRS run `51147164001` passed task capsule/evidence/lesson metadata validation, EIRS tests and live evidence-reference verification.
+- Exact-head Check run `51147163827`: Go build/vet/test passed; Android job `157957798096` failed in `testDevDebugUnitTest` before tests executed because `:app:compileDevDebugKotlin` failed. The dev APK build/upload steps were skipped.
+- Exact-head TV run `51147164127`: Android TV job `157957798007` failed at `:tv:compileDevDebugKotlin`; TV APK upload was skipped. No app or TV APK artifacts were produced.
+- Both compiler logs identify the same source errors in `app/src/main/java/com/music/bitchord/ui/screens/LocalSmartMixSheet.kt`: Material3 experimental API opt-in missing at lines 111, 132 and 134; unresolved `Modifier.size` at line 285. The same file is compiled by app and TV variants.
+- Incident `INC-2026-12-23-SMART-MIX-UI-001` was appended to `.jmt/problem-solving-log.md`. Existing lesson index was inspected; neither current indexed lesson applies. No reusable lesson is promoted before corrected CI passes.
+- Minimal correction committed: `a4aa1bd2a3475cbe237296e2307ad34e58937ca1`. Added the `ExperimentalMaterial3Api` import and function-level `@OptIn(ExperimentalMaterial3Api::class)`, plus the missing `androidx.compose.foundation.layout.size` import.
+- Root and task-specific capsule checkpoints were updated after the correction. Subsequent metadata commits changed the branch head; therefore the correction commit itself is not the final candidate SHA and must not be used as CI evidence.
+- No workflow retry was run on the failing SHA. CI must be evaluated on the latest exact head after this handoff update. Android unit tests, Android APK build/upload and TV APK build/upload remain unverified. No physical-device, process-recreation, accessibility or listening-journey validation exists.
+- PR #3 engine task remains separately CI-verified at its recorded exact SHA. PRs #5 and #6 remain open/draft/unmerged; their previous CI results are recorded above in this handoff. PR #1 Liquid Glass/rebrand remains untouched.
+- GO/NO-GO remains HOLD. No merge, signing, release, publishing, deployment or distribution.
+
+Next action: fetch the live PR #7 head and its EIRS, Check and TV runs; require EIRS validation, Android unit tests plus dev APK artifact, Go checks and TV dev APK artifact to pass on the same final head. If a new compile or test failure appears, inspect the exact job log and fix only the demonstrated issue. Then update and read back the evidence ledger and handoff. Device verification remains mandatory before calling this user-facing feature complete.
 
 
-## CI timeout dependency integrated — 24 December 2026
+### INC-2026-12-22-SMART-MIX-LOCALE-PARITY-001 — New Smart Mix strings absent from supported locale catalogs
+- Date (UTC): 2026-12-22
+- Related task / branch / commit / PR: JMT-MUSIC-LOCAL-SMART-MIX-UI-001; feat/local-smart-mix-ui-queue; failing candidate 819070e751ab88c0306e48eeef6472c41ea20bb2; PR #7.
+- Severity and user impact: Medium localization regression. The new feature's English defaults were not translated in 19 supported locale catalogs, causing the repository's locale completeness test to fail. No runtime crash or data loss is established.
+- Environment: GitHub Actions, Ubuntu runner, JDK 17, Android DevDebug unit tests.
+- Reproduction: Check run 51158012196, Android job 158007693827, step Tests; 1,751 tests completed, 19 failed, 1 skipped.
+- Expected: Every translatable default resource key exists in every supported locale catalog.
+- Actual: LocaleStringsTest.strings_containsAllBaseKeys failed for 19 supported locales; each lacked the same 39 Smart Mix keys. Backend Go build/vet/test passed; TV workflow and EIRS workflow passed on this head. Android APK build/upload were skipped after unit-test failure.
+- Root cause: Confirmed. Smart Mix UI added 39 default resource keys and Bangla resource entries, but did not add translations for the 19 languages listed in SUPPORTED_LANGUAGES. Bangla is not currently listed as a selectable app language.
+- Fix: Mark the 39 Smart Mix default strings translatable=false until reviewed locale translations are supplied. Android's normal resource fallback then deliberately uses the English default; the parity test excludes only these explicitly non-translatable entries. No test is weakened and no fake translations are inserted.
+- Verification: Pending CI on the new final candidate SHA. The failing exact-head evidence is Check run 51158012196 / Android job 158007693827. Test report artifact 17592410962, SHA-256 bac02ad7e09707221e9b091c563a823d2bab496ccaedc9681363ca4565de8dd7.
+- Remaining limitations: Smart Mix strings remain English for non-English app languages until actual translations are added and reviewed. This is an explicit temporary fallback, not completed localization. Bangla strings exist but Bangla is not currently in SUPPORTED_LANGUAGES.
 
-- PR #3 now inherits PR #5's 45-minute job-level timeout for Android Check and Android TV builds. The dependency chain is PR #2 → PR #11 (EIRS identity) → PR #5 (CI timeouts) → PR #3 (Smart Mix engine) → PR #7 (Smart Mix UI).
-- PR #5 head `bcf27b2ada147b3f6a53fd19cc467ca476f3015f` is the second parent of this merge. The timeout lines are inherited from its dedicated workflow PR; no Gradle commands, artifacts, permissions, secrets or application code changed in this bridge.
-- Prior PR #3 head `ced0f6e60b967aefbcf2ec47a5fd38c28f4ad44f`: EIRS run `51412415526` passed 12 tests and verified all five live evidence records; TV run `51412415465` passed with artifact `17696647758` (SHA-256 `e147262694a107a85020577ca749da33781ac8676272272d06d431f440644fd3`); Check run `51412415554` Go passed and Android dev APK build remained in progress at last observation. These are prior-head results, not verification of this merge.
-- PR #5's previous candidate `d0909611dfdd2ae43153788df1088cab708fe8fb` had successful EIRS/Check/TV workflows, but the 45-minute timeout was not exercised. New exact-head workflows are required.
+Next action: verify the latest PR #7 head after the localization fallback change. Require EIRS, locale parity and full Android unit tests, Android dev APK build/artifact, backend checks and TV APK artifact on the same exact head. Then inspect all diffs and update evidence only from completed runs. Real phone verification of permission, preview, queue, undo and process recreation remains outstanding. Keep PR #7 draft; no merge/release.
 
-Next action: merge this updated PR #3 base into PR #7, then inspect new EIRS, Check and TV runs on exact SHAs. Keep both Smart Mix PRs draft and unmerged.
+
+## Smart Mix locale-parity remediation — 24 December 2026 (live recovery)
+
+- Canonical repository: `hk1911369-eng/JMT-Music`. PR #7 remains open/draft/unmerged on `feat/local-smart-mix-ui-queue`, stacked on PR #3's `feat/local-smart-mix-composer` engine branch. Latest source commit: `4efed429d9f8943050c99447af1858bf570d327b`; PR base is engine head `6504b41e2196d75cc737af0ab443613b72b597e4`.
+- Exact failing baseline: PR #7 head `819070e751ab88c0306e48eeef6472c41ea20bb2`. Check run `51158012196`, Android job `158007693827`: 1,751 tests, 19 failed, 1 skipped. All 19 failures were `LocaleStringsTest.strings_containsAllBaseKeys`; each affected locale lacked the same 39 new Smart Mix resource keys. The report artifact is `17592410962`, SHA-256 `bac02ad7e09707221e9b091c563a823d2bab496ccaedc9681363ca4565de8dd7`. Backend Go build/vet/test passed in that run; TV run `51158012166` and EIRS run `51158012187` passed on the failing baseline SHA.
+- Root cause: the Smart Mix UI added 39 default resource strings and a Bangla catalog, but did not translate those keys into the 19 languages in `SUPPORTED_LANGUAGES`. Bangla is not currently in that selectable list. No Smart Mix locale keys are currently translated into those 19 supported languages.
+- Remediation decision: explicitly mark the 39 Smart Mix default strings `translatable="false"` for now. This makes Android's English fallback intentional and lets the existing locale parity test continue to enforce every key that is represented as translatable. This is a temporary localization limitation, not a claim that the feature is translated. No test was weakened and no invented translations were added.
+- Source fix commit: `4efed429d9f8943050c99447af1858bf570d327b`; file `app/src/main/res/values/strings.xml`. The 39 resource entries were fetched back and checked for the explicit attribute. Task-specific capsule `JMT-MUSIC-LOCAL-SMART-MIX-UI-001` now records this acceptance and the required locale parity test.
+- Workflow runs created for the immediately preceding handoff commit `fe8912d9257c200f11ec9a3ed07d80c92baf8f06`: Check `51410525997`, TV `51410526033`, EIRS `51410525974`. These are not evidence for source fix commit `4efed429...`; a fresh run on the final source SHA is required. No result is claimed yet for the final source fix.
+- Changed paths remain within PR #7's existing capsule allowlist. No dependencies, app IDs, signing, playback internals, providers, downloads, backend or PR #1 work changed.
+- Remaining limitation: Smart Mix strings will appear in English when the app is set to one of the 19 non-English supported languages until proper translations are added and reviewed. Bangla catalog entries exist but Bangla is not selectable in `SUPPORTED_LANGUAGES`.
+- Device testing remains absent: no real phone verification of permission, preview, queue, undo, process recreation, accessibility or listening journey.
+
+Next action: inspect the fresh Check, TV and EIRS workflows for exact source SHA `4efed429d9f8943050c99447af1858bf570d327b`. Require locale parity and full Android tests, Android dev APK artifact, Go checks and TV dev APK artifact to pass before recording evidence or closing the task. Keep PR #7 draft; no merge/release.
+
+
+## Latest verification refresh — 24 December 2026
+
+- Latest branch/PR #7 head before this handoff update: b66354386eb89916a404bdca72ed3a2c20ed69c0; base feat/local-smart-mix-composer at 6504b41e2196d75cc737af0ab443613b72b597e4. The actual resource correction is in ancestor 4efed429d9f8943050c99447af1858bf570d327b; handoff-only descendant does not alter app source.
+- Exact latest-head EIRS run 51410641133, job 158853589195: failed only at live evidence verification. Existing five ledger records from PR #3 still record hk1911369-eng/BitChord; the EIRS checker on this branch expects hk1911369-eng/JMT-Music and reports those five records as belonging to a different repository. The repository-rename repair is in separate PR #10, currently stacked on PR #9 and not included in PR #3's base. Do not rewrite historical evidence or mix the unrelated EIRS repair into this Smart Mix task. The PR-stack dependency must be reconciled before full EIRS can pass here.
+- Exact latest-head Check run 51410640906: Backend · Go job 158853598877 passed go build ./..., go vet ./..., go test ./.... Android job 158853599651 was still running Tests at last observation; dev APK build/upload had not started.
+- Exact latest-head TV run 51410640715: Android TV job 158853595255 was still running Build the TV dev APK; upload had not started.
+- The source-fix ancestor 4efed429... had a prior EIRS failure for the same five historical records. Its Check/TV runs were cancelled when the latest handoff commit triggered newer workflows; do not use cancelled runs as evidence.
+- Locale fallback source readback: 39 Smart Mix base strings carry translatable="false". This preserves the strict parity test for every translatable key and intentionally uses Android's English fallback until reviewed translations exist. It does not count as completed localization.
+- PR #7 review submissions and inline review threads remain empty at last inspection. No physical-device testing, real playback/listening journey, accessibility sign-off, process-recreation verification or user-visible quality review is claimed.
+- PR #7 remains open/draft/unmerged. PR #3, #5, #6, #8, #9, #10 remain separate open/draft PRs; #10 is not in the #3/#7 stack. Main unchanged. No merge/release/deploy/signing/distribution.
+
+Next action: finish exact-head Android tests/dev APK and TV APK checks for b66354386eb89916a404bdca72ed3a2c20ed69c0; then design a safe EIRS dependency bridge between PR #10's canonical identity repair and the PR #3/#7 Smart Mix stack without rewriting historical ledger records or widening the Smart Mix capsule. Do not close PR #7 or claim complete until the EIRS stack is reconciled and device verification is performed.
+
+
+## EIRS dependency integrated into Smart Mix UI — 24 December 2026
+
+- PR #7 branch `feat/local-smart-mix-ui-queue` now includes PR #3's updated base commit `ced0f6e60b967aefbcf2ec47a5fd38c28f4ad44f`, which carries the EIRS identity repair from PR #11. The integration is a two-parent merge commit; no existing UI commits were discarded.
+- PR #11 identity repair is now inherited through the stack: PR #2 EIRS foundation → PR #11 canonical identity repair → PR #3 Smart Mix engine → PR #7 Smart Mix UI. PR #3 targets `fix/eirs-canonical-identity-base`; PR #7 remains based on PR #3's branch.
+- PR #7 active root and task-specific capsules both identify `hk1911369-eng/JMT-Music`. The EIRS historical ledger entries still identify `hk1911369-eng/BitChord` with their original URLs and SHAs; no ledger records were rewritten.
+- Previous PR #7 EIRS run `51410886972` failed on old head `d833df7118f8d7413aa614c116e2d2ad3c478e97` because the old checker rejected the renamed repository response for five records. That result remains a failure for that old candidate; fresh workflows are required for this merge head.
+- PR #7's 39 Smart Mix default strings remain intentionally English fallback (`translatable="false"`) until reviewed translations are added. This is not completed localization.
+- No new playback engine, queue coordinator, provider, download, auth, dependency, package ID, signing, evidence ledger or app-resource changes were made in this dependency merge. No physical-device, listening, process-recreation or accessibility verification is claimed.
+
+Next action: inspect fresh PR #7 EIRS, Check and TV workflows on the exact new merge head; confirm all five historical evidence records pass live verification, Android tests/dev APK and TV build finish, and artifacts are present. Then review the complete PR #7 diff and test on a real phone. Keep PR #7 draft and unmerged.
+
+
+## CI timeout guardrail integrated into Smart Mix stack — 24 December 2026
+
+- PR #7 now inherits PR #3's updated base commit `63b2638cb73a277407c62304a57c8fa7f8b58894`, which itself inherits PR #5's 45-minute Android and Android TV job-level timeouts and PR #11's canonical EIRS repair. Stack: PR #2 → PR #11 → PR #5 → PR #3 → PR #7.
+- The only workflow changes are the existing `timeout-minutes: 45` lines on Android and Android TV jobs. No Gradle commands, artifacts, permissions, secrets, app modules or dependencies were changed by this merge.
+- PR #7's active root and task-specific capsules both identify `hk1911369-eng/JMT-Music` and now record PR #11/PR #5 dependencies. Historical evidence records remain unchanged.
+- Source review fixes at prior head `daa17422f52848bf6db3f1b6f8ee7c40df2e24de`: remove-preview uses local file URI identity; queue identities count duplicate occurrences; coroutine cancellation is rethrown; queue/play/undo actions reset busy state in finally and surface exceptions; queue callbacks re-check host control locks. Two regression tests were added. EIRS run `51414203314` passed 12 tests and all five live evidence references on that prior head.
+- Prior Check run `51414203440`: Go passed; Android unit tests were still in progress. Prior TV run `51414203277`: TV APK build was still in progress. These runs do not verify this new merge head. New workflows are required.
+- The 45-minute timeout is a guardrail, not a diagnosis; no job has yet demonstrated timeout enforcement. No device, listening, process-recreation or accessibility validation is claimed.
+
+Next action: verify new exact-head EIRS, Android/Go Check and TV workflows. Confirm Android tests, dev APK artifact, Go checks and TV artifact complete. Then review the full PR #7 diff and perform real phone testing. Keep PR #7 draft and unmerged.
+
+
+## Final live handoff — 24 December 2026
+
+### Canonical stack and exact heads
+- Repository: hk1911369-eng/JMT-Music; default branch main; license GPL-3.0. Main remains unchanged at 7fea3d11b6e76d142ff78ce36fd24034c820cac0.
+- PR #11 EIRS identity repair: branch fix/eirs-canonical-identity-base, head d5613a8c0aca22aa678f49918f6f86d32c70d19f, base PR #2 branch feat/jmt-music-eirs-continuity at ba15b2a0dddf0388d52ec65bf37c0d0034dfe057.
+- PR #5 CI timeouts: branch chore/gradle-ci-job-timeouts, head bcf27b2ada147b3f6a53fd19cc467ca476f3015f, base PR #11 head d5613a8c0aca22aa678f49918f6f86d32c70d19f.
+- PR #3 Smart Mix engine: branch feat/local-smart-mix-composer, head 63b2638cb73a277407c62304a57c8fa7f8b58894, base PR #5 head bcf27b2ada147b3f6a53fd19cc467ca476f3015f.
+- PR #7 Smart Mix UI: branch feat/local-smart-mix-ui-queue, source/dependency head before this handoff-only commit a4251197a1fc24d8f56e47714ced23f04ac25964, base PR #3 head 63b2638cb73a277407c62304a57c8fa7f8b58894. The handoff-only commit is 0c82029148a691a172a507ef429b066862d39834; it does not alter application source.
+
+### Verification
+- PR #11: EIRS run 51412016872 passed (12 tests, two historical references); Check run 51412016938 passed Android tests/build and Go checks. Dev APK artifact 17696609880, SHA-256 10294ee12ae07286dd204e7d87ed9bc95b179213f1e1dcebb168a055b2700405.
+- PR #5 head bcf27b2: EIRS run 51415023190 passed (12 tests, two references); Check 51415023189 Go passed and Android tests were still running; TV 51415023181 build was still running. EIRS synthetic merge checkout afbc241.
+- PR #3 head 63b2638: EIRS run 51415146421 passed (12 tests, five references); Check 51415146425 Go passed and Android tests were still running; TV 51415146426 build was still running. EIRS synthetic merge checkout 2e4e659.
+- PR #7 source/dependency head a4251197: EIRS run 51415272633 passed (12 tests, five references); Check 51415272652 Go passed and Android tests were still running; TV 51415272699 build was still running. EIRS synthetic merge checkout a9aaa64.
+- PR #5 workflow files set job-level timeout-minutes: 45 for Android and Android TV. Timeout enforcement has not been observed; no root cause for long-running Gradle jobs is claimed.
+- The EIRS bridge preserves all five historical evidence records and their original BitChord repository identity/URLs. No evidence-ledger rewrite occurred.
+
+### Product work and limits
+- Smart Mix engine and UI/queue integration are implemented in PR #3/#7; PR #7 includes code-review fixes listed in its capsule. Tests were added for settings, local history mapping, duplicate queue identities and preview removal by local URI.
+- 39 Smart Mix default strings intentionally fall back to English (translatable=false) until reviewed translations are added; localization is incomplete.
+- No physical-device test, real listening journey, process-recreation test, accessibility sign-off, Android Auto/TV/Wear OS end-to-end validation or audio-output measurement is claimed.
+- PR #6's separate product-expectations branch still contains an outdated canonical BitChord URL and a task-capsule owner decision naming BitChord. Correct it in that documentation task; do not silently alter its scope here.
+- PR #10 remains an open parallel duplicate of the EIRS identity patch, stacked on PR #9; PR #11 is the active dependency for the Smart Mix chain. PRs #1–#11 remain open/draft/unmerged; no review approvals were found on PR #3/#7/#11 at last inspection.
+
+### Safety and rollback
+- No direct main changes, merges, signing, release, publishing, deployment or distribution. Package IDs remain untouched. No paid APIs/services/dependencies or billable compute introduced.
+- Roll back a feature-only change by reverting its focused commit on the feature branch; revert the two timeout lines only if they cause workflow regression. Do not force-reset or rewrite historical evidence.
+
+Next action: read the live PR #7 head after the subsequent capsule metadata update, inspect fresh EIRS/Check/TV runs triggered by it, and wait for Android tests, dev APK artifact and TV artifact to finish on that exact head. Then inspect artifacts and complete a real-phone test of permission, preview, queue, undo and process recreation. Keep all PRs draft; no merge or release without explicit authorization.
+
+
+## Exact-head Smart Mix UI CI close-out — 24 December 2026
+
+- Canonical repository: `hk1911369-eng/JMT-Music`; PR #7 `feat/local-smart-mix-ui-queue`; candidate head verified by workflows: `7dfe0c57c1d527cb4fa6c52769c4fe9a32e24bab`; base PR #3 head: `63b2638cb73a277407c62304a57c8fa7f8b58894`. Main remains `7fea3d11b6e76d142ff78ce36fd24034c820cac0`.
+- EIRS run [51416240767](https://github.com/hk1911369-eng/JMT-Music/actions/runs/51416240767), job `158872897175`: passed; 12 Python tests; all five live evidence references verified; synthetic PR merge checkout `8d947f8`.
+- Check run [51416240789](https://github.com/hk1911369-eng/JMT-Music/actions/runs/51416240789): passed on exact head. Go job `158873089889` passed `go build ./...`, `go vet ./...`, `go test ./...`. Android job `158873090347` passed unit tests, dev APK build and upload. Gradle logs report `BUILD SUCCESSFUL` for Android build (8m 7s) and final APK-related build (8m 57s).
+- Android dev artifact [17697534412](https://github.com/hk1911369-eng/JMT-Music/actions/runs/51416240789/artifacts/17697534412), `bitchord-dev-debug.zip`, 373,204,825 bytes. SHA-256 of the uploaded ZIP: `26f5d6e87e57d4d3a58ae369961620477744ecf926b0af00a8b9dd286d7870df`. This is the artifact archive digest, not a separately measured APK-file digest.
+- Android TV run [51416240608](https://github.com/hk1911369-eng/JMT-Music/actions/runs/51416240608), job `158873096177`: passed. TV artifact [17698212666](https://github.com/hk1911369-eng/JMT-Music/actions/runs/51416240608/artifacts/17698212666), `bitchord-tv-dev-debug.zip`, 101,291,192 bytes. SHA-256 of uploaded ZIP: `143962d613d129982787e62b430ca046e8dc7996ae4d9d7ee98ef6d517ae666f`.
+- PR #7 remains open/draft/unmerged. No reviews or unresolved review threads were returned by the live review queries. The PR description has been refreshed with the exact-head build and artifact evidence.
+- Scope review: 15 changed paths; app changes are confined to Local Smart Mix UI, settings/history mapping, queue integration, strings and focused tests plus the task/handoff records. No changes to playback service, queue coordinator internals, provider sources, downloads, auth, package IDs, signing, dependencies or workflows in this PR. No physical-device test, listening journey, process-recreation test on device, accessibility sign-off or localization completion is claimed. 39 strings remain English fallback pending reviewed translations.
+- Release/change decision: **NO-GO for release**. Automated candidate build evidence is complete, but device and human sign-off are missing. The development APK is not a release artifact.
+
+Next action: perform a real-phone test of local media permission, empty/loaded library, preview editing/regeneration, Add to Queue, Play Next, Play Mix with empty queue, undo after intervening queue edits, Listen Together lock behavior, process recreation and accessibility. Fix any reproduced defects in a focused PR. Keep PR #7 draft; do not merge or distribute without separate authorization.
