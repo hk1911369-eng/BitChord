@@ -10,7 +10,7 @@ Default branch: `main`; latest recovered main SHA: `7fea3d11b6e76d142ff78ce36fd2
 - PR #2 — EIRS foundation: open, draft, unmerged; branch `feat/jmt-music-eirs-continuity`; head `ba15b2a0dddf0388d52ec65bf37c0d0034dfe057`; base `main`.
 - PR #8 — Analog Heritage design system: open, draft, unmerged; branch `feat/jmt-music-analog-heritage-brand-system`; head `5e6b9c25ef538bb8f13312b2f709906ad78ae49c`; base PR #2 branch.
 - PR #9 — Analog Heritage Now Playing prototype: open, draft, unmerged; branch `feat/jmt-music-analog-now-playing`; head `f8f1643dbefc826c4dc3e8d73d64ec44bb4cb8ce`; base PR #8 branch.
-- PR #10 — EIRS canonical repository identity repair: open, draft, unmerged; branch `fix/eirs-canonical-identity`; base PR #9 at `f8f1643dbefc826c4dc3e8d73d64ec44bb4cb8ce`. Its head before this handoff update was `1f4cc8ffd30bbb3c56369cebdf9fc6bc391dc952`. Re-fetch the live PR head on every resume because this handoff itself is committed to the branch.
+- PR #10 — EIRS canonical repository identity repair: open, draft, unmerged; branch `fix/eirs-canonical-identity`; base PR #9 at `f8f1643dbefc826c4dc3e8d73d64ec44bb4cb8ce`. Last known branch tip before this handoff update: `1011f3cb52ded154e7d88cc7f6b9860f32b37d82`. Re-fetch the live PR head on every resume because this handoff itself is committed to the branch.
 
 PR #1 Liquid Glass work remains separate. Do not merge any stacked PR independently of its prerequisites. `main`, PR #8 and PR #9 were not modified by this identity repair.
 
@@ -32,13 +32,14 @@ The repository was renamed from `hk1911369-eng/BitChord` to `hk1911369-eng/JMT-M
 
 This made the green EIRS workflow misleading for the renamed repository.
 
-### Implementation in progress
+### Implementation completed; CI pending
 
-- Added regression tests for rejecting a stale active capsule, preserving historical BitChord evidence, rejecting a GitHub Actions URL/repository mismatch, and constructing live API URLs from each evidence record's repository.
-- Updated `scripts/jmt_eirs.py` to require `hk1911369-eng/JMT-Music` for the active capsule, validate historical evidence using its own `owner/name` and URL, and query/compare live runs against the record-specific repository.
-- Added a focused task capsule and set the root task pointer to this identity-repair task.
-- Corrected the EIRS resume prompt to distinguish the canonical repository from the former name.
-- Added the implementation plan.
+- Added regression tests for rejecting a stale active capsule, preserving historical BitChord evidence, rejecting a GitHub Actions URL/repository mismatch, constructing current-repository API URLs from the record and accepting the known GitHub rename redirect.
+- Updated `scripts/jmt_eirs.py` to require `hk1911369-eng/JMT-Music` for the active capsule.
+- Evidence records now retain their own repository identity. GitHub Actions URLs must match that repository.
+- Live verification constructs the API URL from each evidence record. It accepts the recorded repository name or the one explicit known rename destination (`hk1911369-eng/BitChord` → `hk1911369-eng/JMT-Music`); unrelated returned repositories remain rejected.
+- The known redirect rule is based on the observed GitHub repository rename: historical run IDs are still accessible through the canonical repository path, while the historical ledger retains its old URL and repository.
+- Added a focused task capsule, updated the root task pointer, corrected the resume prompt and added an implementation plan.
 - The historical `.jmt/evidence-ledger.json` has not been edited.
 
 ### Changed paths in this task
@@ -56,7 +57,8 @@ All are within the active capsule allowlist. No app runtime, backend, dependenci
 ### Verification status
 
 - The verified lesson index was inspected. The CI contract-order and GitHub Actions token lessons were reviewed; neither changes the repository-identity fix. The token lesson remains relevant to keeping the verifier's existing `GH_TOKEN` behavior and least-privilege workflow permissions.
-- The test-first commit was pushed before the implementation commit. A workflow query immediately after opening PR #10 returned no runs for that initial test-only head; the branch has since advanced. Re-fetch Actions for the final live head.
+- The test-first commit preceded the implementation commit. The branch has since advanced with implementation, task-capsule and handoff changes.
+- GitHub Actions lookup immediately after PR creation returned no runs for the test-only head. A later lookup for the current branch tip is still required; no successful or failed test result is claimed.
 - No local Python or Gradle execution is claimed.
 - The new tests and implementation have not yet been confirmed by a completed workflow on the final candidate SHA.
 - No device, playback, audio-output, accessibility or release verification is part of this EIRS-only repair.
@@ -83,4 +85,4 @@ The owner's black hand-drawn waveform on muted sage remains the required source.
 
 ## Next action
 
-Re-fetch PR #10's final exact head and workflow runs. Confirm the EIRS tests first, then `--check` and `--verify-live` pass on that same SHA. Review the complete diff and read back all seven changed paths. Keep PR #10 draft and unmerged pending independent review.
+Re-fetch PR #10's final exact head and workflow runs. Confirm the EIRS regression tests, then `--check` and `--verify-live` pass on that same SHA. Review the complete diff and read back all seven changed paths. Keep PR #10 draft and unmerged pending independent review.
