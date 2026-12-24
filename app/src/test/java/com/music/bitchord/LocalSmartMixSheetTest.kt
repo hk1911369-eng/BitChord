@@ -5,6 +5,7 @@ import com.music.bitchord.data.model.QueueEntryIdentity
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.stats.LocalTrackSignal
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -63,6 +64,7 @@ class LocalSmartMixSheetTest {
         assertEquals(null, candidate.lastPlayedAtMs)
         assertEquals(false, candidate.liked)
     }
+
     @Test
     fun duplicateMediaIdsWithoutQueueEntryIdsUseDistinctOccurrences() {
         val identities = smartMixQueueEntryIdentities(
@@ -96,4 +98,27 @@ class LocalSmartMixSheetTest {
         assertEquals(240_000L, updated.totalDurationMs)
     }
 
+    @Test
+    fun previewSnapshotBecomesStaleWhenLibraryOrLocalSignalsChange() {
+        val local = song("local-id", "content://music/local-id")
+        val original = buildLocalSmartMixCandidates(
+            songs = listOf(local),
+            signals = mapOf("local-id" to LocalTrackSignal(playCount = 2, lastPlayedAtMs = 100L)),
+            likedUris = emptySet(),
+        )
+        val unchanged = buildLocalSmartMixCandidates(
+            songs = listOf(local),
+            signals = mapOf("local-id" to LocalTrackSignal(playCount = 2, lastPlayedAtMs = 100L)),
+            likedUris = emptySet(),
+        )
+        val changedHistory = buildLocalSmartMixCandidates(
+            songs = listOf(local),
+            signals = mapOf("local-id" to LocalTrackSignal(playCount = 3, lastPlayedAtMs = 200L)),
+            likedUris = emptySet(),
+        )
+
+        assertTrue(isLocalSmartMixPreviewCurrent(original, unchanged, previewRevision = 4, currentRevision = 4))
+        assertFalse(isLocalSmartMixPreviewCurrent(original, changedHistory, previewRevision = 4, currentRevision = 4))
+        assertFalse(isLocalSmartMixPreviewCurrent(original, unchanged, previewRevision = 4, currentRevision = 5))
+    }
 }

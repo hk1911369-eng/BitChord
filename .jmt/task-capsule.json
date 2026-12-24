@@ -1,46 +1,28 @@
 {
   "version": 1,
-  "task_id": "JMT-MUSIC-LOCAL-SMART-MIX-UI-001",
-  "created_at": "2026-12-23T00:00:00Z",
-  "objective": "Integrate the CI-verified local Smart Mix engine into the local-library UI with persisted settings, preview and safe queue actions.",
+  "task_id": "JMT-MUSIC-SMART-MIX-PREVIEW-FRESHNESS-001",
+  "created_at": "2026-12-24T12:00:00+06:00",
+  "objective": "Prevent stale Smart Mix previews from being queued after local library or listening signals change.",
   "repository": {
     "full_name": "hk1911369-eng/JMT-Music",
-    "branch": "feat/local-smart-mix-ui-queue",
-    "starting_commit": "6504b41e2196d75cc737af0ab443613b72b597e4",
-    "stacked_on": "feat/local-smart-mix-composer",
-    "stacked_pr": 3
+    "branch": "fix/smart-mix-stale-preview",
+    "starting_commit": "01034791372d4df2d4defd72cb723b3deaa0be54",
+    "stacked_on": "feat/local-smart-mix-ui-queue",
+    "stacked_pr": 7
   },
   "scope": {
     "allowed_paths": [
       ".jmt/task-capsule.json",
-      ".jmt/task-capsules/JMT-MUSIC-LOCAL-SMART-MIX-UI-001.json",
-      ".jmt/evidence-ledger.json",
-      ".jmt/problem-solving-log.md",
-      "docs/CURRENT_WORK_STATE.md",
-      "app/src/main/java/com/music/bitchord/MainActivity.kt",
-      "app/src/main/java/com/music/bitchord/ui/screens/LocalFolder.kt",
+      ".jmt/task-capsules/JMT-MUSIC-SMART-MIX-PREVIEW-FRESHNESS-001.json",
       "app/src/main/java/com/music/bitchord/ui/screens/LocalSmartMixSheet.kt",
-      "app/src/main/java/com/music/bitchord/data/settings/AppSettings.kt",
-      "app/src/main/java/com/music/bitchord/data/settings/LocalSmartMixSettings.kt",
-      "app/src/main/java/com/music/bitchord/data/stats/ListeningStats.kt",
-      "app/src/main/java/com/music/bitchord/playback/PlayerConnection.kt",
-      "app/src/main/java/com/music/bitchord/playback/QueueScreenUndo.kt",
-      "app/src/main/res/values/strings.xml",
-      "app/src/main/res/values-bn/strings.xml",
-      "app/src/test/java/com/music/bitchord/LocalSmartMixSettingsTest.kt",
       "app/src/test/java/com/music/bitchord/LocalSmartMixSheetTest.kt",
-      "app/src/test/java/com/music/bitchord/data/stats/ListeningStatsSmartMixTest.kt",
-      "app/src/test/java/com/music/bitchord/LocalSmartMixTest.kt",
-      "app/src/main/java/com/music/bitchord/ui/screens/DetailScreen.kt"
+      "docs/CURRENT_WORK_STATE.md"
     ],
     "prohibited_paths": [
+      "app/src/main/java/com/music/bitchord/playback/**",
       "app/src/main/java/com/music/bitchord/download/**",
       "app/src/main/java/com/music/bitchord/data/sources/**",
       "app/src/main/java/com/music/bitchord/auth/**",
-      "app/src/main/java/com/music/bitchord/playback/PlaybackService.kt",
-      "app/src/main/java/com/music/bitchord/playback/QueueCoordinator.kt",
-      "app/src/main/java/com/music/bitchord/playback/QueueTimeline.kt",
-      "app/src/main/java/com/music/bitchord/playback/BoundedQueuePlanner.kt",
       "shared/**",
       "sharedUi/**",
       "tv/**",
@@ -52,83 +34,25 @@
       "keystore.properties",
       "*.jks",
       "*.keystore",
-      "PR #1 Liquid Glass/rebrand implementation"
+      ".jmt/evidence-ledger.json"
     ]
   },
-  "risk_level": "medium",
-  "dependencies": [
-    "JMT-MUSIC-LOCAL-SMART-MIX-001 engine task, CI-verified on db8c0cf020fbc54c9e40f8dea549dbb8a940a482",
-    "PR #11 — canonical EIRS repository identity repair",
-    "PR #5 — 45-minute Android and Android TV Gradle job timeouts",
-    "PR #3 — Smart Mix engine"
-  ],
+  "risk_level": "low",
   "acceptance_criteria": [
-    "Expose Smart Mix only from a relevant local-library context and identify it as local/offline.",
-    "Support Comfort, Discover and Balanced intents with duration, max-track, artist-diversity and explicit-content controls.",
-    "Build candidate signals only from local listening data and device-local liked state; never send library metadata or history to providers.",
-    "Use truthful play counts and last-played timestamps. If recency is unavailable in the summary model, extend it with a defaulted field and tests; never invent timestamps.",
-    "Provide preview with artwork/title/artist, truthful reason, selected count and total duration before queue action.",
-    "Support regenerate and editing without unexpectedly discarding the current preview.",
-    "Provide explicit queue actions that preserve the current queue by default and respect existing party/queue semantics.",
-    "Provide safe identity-based undo for the Smart Mix queue action; never restore an old whole queue over intervening user edits.",
-    "Persist composer preferences using existing AppSettings SharedPreferences conventions and restore after process recreation.",
-    "Render loading/scanning, permission-required, empty-library, no-eligible-track, generated-preview, failure/retry and queue-success states.",
-    "Keep core composer and local playback offline; no AI, provider, network or paid API dependency.",
-    "Add tests for settings persistence/serialization, stats-to-candidate mapping, preview states and queue undo semantics.",
-    "No changes to PlaybackService, queue planner/coordinator internals, downloads, providers, auth, signing or package identity.",
-    "Expose Smart Mix from the Local Music header even while the library is loading, empty or awaiting media permission; show a truthful permission/retry state."
+    "Preview freshness is bound to the exact candidate snapshot used to generate it.",
+    "A changed local library or local listening signal invalidates stale preview actions.",
+    "Unchanged candidate snapshots retain the preview.",
+    "No changes to queue internals, playback, provider, network, dependencies, package IDs or signing.",
+    "Regression tests cover current and stale snapshots."
   ],
   "verification": [
     "./gradlew :app:testDevDebugUnitTest",
-    "./gradlew :app:compileDevDebugKotlin",
     "./gradlew :app:assembleDevDebug",
-    "git diff --check",
-    "EIRS structural validation, lesson retrieval and live evidence verification on exact final SHA",
-    "Review exact changed paths and read back committed files",
-    "Real phone verification of permission, preview, queue, undo and process-recreation journeys before claiming user-facing completion"
+    "EIRS --check, --verify-live and EIRS unittest on exact candidate SHA."
   ],
-  "recovery_plan": "Keep the UI integration isolated on feat/local-smart-mix-ui-queue, stacked on PR #3. Preserve existing Media3 playback service and queue planner invariants. Use the existing identity-based queue removal API only to undo Smart Mix insertions; never replace the whole queue by default. Disable party queue insertion so device-local file metadata is not broadcast. If safe undo cannot be implemented without changing prohibited queue internals, stop and narrow the task to preview plus non-destructive queue insertion, document the blocker, and seek separate task approval.",
-  "resume_instruction": "Read the mandatory resume prompt, current work state, consolidated product expectations, GO-ON prompt, GO/NO-GO gate, this capsule, evidence ledger, lesson index and problem log. Recover live PR #3 and this branch's exact head; inspect verified lessons and existing queue undo patterns before implementation.",
-  "owner_decisions": [
-    "Smart Mix must work offline and require no paid APIs.",
-    "The engine task is separate from this user-facing integration task.",
-    "Preserve inherited playback and queue behavior.",
-    "Do not merge, sign, publish, deploy or distribute without explicit owner authorization.",
-    "Do not call the feature complete until device validation and the actual listening journey are verified."
-  ],
-  "completion_status": "ci-verified",
-  "completed_at": "2026-12-23",
-  "completion_summary": "The local-only Smart Mix engine task is complete at its defined engine scope. Exact-head EIRS, Android unit tests/dev APK build, Go build/vet/test, and Android TV dev APK build all passed on db8c0cf020fbc54c9e40f8dea549dbb8a940a482. Evidence is recorded in .jmt/evidence-ledger.json as EVD-SMART-MIX-ENGINE-EIRS-001, EVD-SMART-MIX-ENGINE-ANDROID-001 and EVD-SMART-MIX-ENGINE-TV-001.",
-  "verified_commit_sha": "db8c0cf020fbc54c9e40f8dea549dbb8a940a482",
-  "verified_workflows": [
-    {
-      "name": "JMT Music EIRS",
-      "run_id": "51135986818",
-      "conclusion": "success"
-    },
-    {
-      "name": "Check",
-      "run_id": "51135986775",
-      "conclusion": "success"
-    },
-    {
-      "name": "TV",
-      "run_id": "51135986918",
-      "conclusion": "success"
-    }
-  ],
-  "remaining_out_of_scope": [
-    "Compose Smart Mix UI and Home/Library entry points",
-    "Playback queue preview/replacement, edit, regenerate and undo behavior",
-    "Composer settings persistence and process recreation",
-    "Real phone and Android TV device validation",
-    "Rendered UI/accessibility inspection and actual listening journey",
-    "Physical audio-output validation"
-  ],
-  "release_status": "HOLD",
-  "release_limitation": "Engine CI verification is not user-facing feature completion or release sign-off. No merge, device verification, playback journey, signing, publishing, deployment or distribution has been performed.",
+  "recovery_plan": "Revert only commits on fix/smart-mix-stale-preview; preserve PR #7 and main.",
   "status": "in_progress",
-  "implementation_started_at": "2026-12-23",
-  "last_checkpoint": "Source/dependency candidate a4251197a1fc24d8f56e47714ced23f04ac25964: preview removal by local URI, duplicate queue occurrence accounting, cancellation-safe history load, exception-safe action busy cleanup, host-lock rechecks. EIRS 51415272633 passed 12 tests and five live evidence references. Check 51415272652 Go passed, Android tests were in progress; TV 51415272699 was building. 45-minute job timeouts inherited from PR #5. This is the last source/dependency candidate; current branch head includes metadata-only handoff commits. Fresh exact-head CI required.",
-  "current_branch": "feat/local-smart-mix-ui-queue"
+  "next_action": "Poll EIRS run 51529138538, Check run 51529138742 and TV run 51529138505 on exact current candidate 81ae4329fe0a7aa57839eeab71a6d3841fa97f27. Resolve any failed or canceled jobs with exact-SHA reruns, record artifact digests, then update the handoff.",
+  "candidate_commit": "81ae4329fe0a7aa57839eeab71a6d3841fa97f27",
+  "test_first_observation": "The test-only commit fff5e8b3f134dea6a700e4ce44feb800a63571ea triggered EIRS success, but Check and TV were canceled when the implementation commit was pushed before their test result. No failing test result was observed; do not claim a red run."
 }

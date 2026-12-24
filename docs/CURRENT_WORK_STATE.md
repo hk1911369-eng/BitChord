@@ -379,3 +379,31 @@ Next action: read the live PR #7 head after the subsequent capsule metadata upda
 - Release/change decision: **NO-GO for release**. Automated candidate build evidence is complete, but device and human sign-off are missing. The development APK is not a release artifact.
 
 Next action: perform a real-phone test of local media permission, empty/loaded library, preview editing/regeneration, Add to Queue, Play Next, Play Mix with empty queue, undo after intervening queue edits, Listen Together lock behavior, process recreation and accessibility. Fix any reproduced defects in a focused PR. Keep PR #7 draft; do not merge or distribute without separate authorization.
+
+
+## Smart Mix preview freshness follow-up — PR #12
+
+- Canonical repository: `hk1911369-eng/JMT-Music`.
+- Parent PR #7 remains open/draft/unmerged at `01034791372d4df2d4defd72cb723b3deaa0be54`; its exact-head EIRS run 51420136384, Check 51420136379 and TV run 51420136338 passed. Android artifact 17699273836 SHA-256 `3214f3eea3666368a2bce007c6f322cc8e65d05e40086444d33d3b41a396a93e`; TV artifact 17700004347 SHA-256 `b22e31e30909494649e5cf92c8585d99720a50b3f9b0d29103c6090d2a7640b4`.
+- New task: `JMT-MUSIC-SMART-MIX-PREVIEW-FRESHNESS-001`; branch `fix/smart-mix-stale-preview`; base `feat/local-smart-mix-ui-queue` at `01034791372d4df2d4defd72cb723b3deaa0be54`; draft PR #12: https://github.com/hk1911369-eng/JMT-Music/pull/12.
+- Test-only commit: `fff5e8b3f134dea6a700e4ce44feb800a63571ea`. EIRS run 51528400017 passed. Check run 51528399896 and TV run 51528399941 were still in progress at last observation; Android unit tests were running, Go build/vet/test passed in job 159248593927, and TV APK build was running in job 159248591552. Do not claim the test-only regression failed until Check completes.
+- Fix implementation commit: `17b1b2a78e1e9b8e5ba359c7c2a426709dfa67dc`; test adjustment commit: `653a4e405ddcde3ff0740b7ca2ec68ed9d9e5de7`. Current candidate head at handoff: `653a4e405ddcde3ff0740b7ca2ec68ed9d9e5de7`.
+- Source change stores the candidate snapshot with the generated preview and only exposes the preview/queue actions while that snapshot equals current local candidates. Settings edits alone do not invalidate the preview. Regression test checks unchanged snapshot remains current and changed listening-history signals make it stale.
+- Final candidate runs: Check 51528626216 queued; EIRS 51528626254 in progress; TV 51528626302 pending at last observation. No final-candidate test/build result yet.
+- Changed source paths are limited to `LocalSmartMixSheet.kt` and its unit test, plus task capsules and this handoff. No queue internals, playback service, providers, network, dependencies, package IDs, signing or evidence ledger changed.
+- Parent PR #7 still requires physical-device permission/preview/queue/undo/process-recreation/accessibility/listening validation. No such device validation is claimed.
+- PR #11 EIRS identity branch remains open/draft. Its refreshed candidate `9e6c754e6db42873645378e8cfce8506146b0651` has EIRS run 51527019073 passed and Go job 159244147649 passed, but Check run 51527019140 remained in progress on Android dev APK build at last observation. No PR merged.
+
+Next action: poll test-only Check/TV results, then final candidate EIRS/Check/TV runs on `653a4e405ddcde3ff0740b7ca2ec68ed9d9e5de7`; inspect job steps/artifacts and update the exact handoff. Keep PR #12 draft/unmerged and do not claim device validation.
+
+## Corrected live status — PR #12 preview freshness
+
+- Current PR #12 head: `81ae4329fe0a7aa57839eeab71a6d3841fa97f27`; base PR #7 head: `01034791372d4df2d4defd72cb723b3deaa0be54`. PR #12 remains open/draft/unmerged.
+- Final implementation now stores both the generated candidate list and a source revision. The existing permission/pageState/retry effect increments the revision; preview/queue actions are available only when both candidate data and revision still match. Thus permission transitions or a refreshed source state invalidate an old preview even if the candidate values happen to be identical. Composer-control edits alone do not increment the source revision.
+- Regression test covers unchanged candidate data, changed local history and changed source revision.
+- Test-only candidate `fff5e8b3f134dea6a700e4ce44feb800a63571ea`: EIRS run 51528400017 passed; Check 51528399896 and TV 51528399941 were canceled when implementation commits were pushed before their test results. **No red test was observed**; do not claim the regression was seen failing.
+- Earlier intermediate candidate runs were canceled during rapid branch updates. Latest exact-head runs on `81ae4329fe0a7aa57839eeab71a6d3841fa97f27`: EIRS 51529138538 queued, Check 51529138742 queued, TV 51529138505 queued at this handoff refresh.
+- No Android/TV test or build success is claimed for the final candidate yet. No device testing is claimed.
+- PR #11 refreshed EIRS candidate `9e6c754e6db42873645378e8cfce8506146b0651`: EIRS run 51527019073 passed; Check run 51527019140 completed successfully with Android job 159244146887 and Go job 159244147649 both successful. Android unit tests and dev APK build passed; Go build/vet/test passed.
+
+Next action: poll the three exact-head PR #12 runs above. If queued jobs remain pending, wait; if any job is canceled, rerun that job after its workflow is terminal. Record final artifacts and hashes, then update PR #12 and handoff. Keep draft/unmerged.
