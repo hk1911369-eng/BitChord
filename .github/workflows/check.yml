@@ -43,6 +43,9 @@ jobs:
 
       - run: chmod +x gradlew
 
+      - name: Shared UI JVM tests
+        run: ./gradlew :sharedUi:jvmTest
+
       - name: Tests
         run: ./gradlew testDevDebugUnitTest
 

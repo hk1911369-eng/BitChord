@@ -56,3 +56,36 @@ Append incidents; do not rewrite history. Never include secrets, tokens, private
 - Verification (exact commands, SHA, results): EIRS workflow run 51122827581 passed on SHA 2d6a4766975cc4c85b96d1aeea4bd9ccb7fec383; structural validation, unit tests and authenticated live verification of both ledger records completed successfully: https://github.com/hk1911369-eng/BitChord/actions/runs/51122827581.
 - Reusable lesson (scope + confidence): CI automation that calls GitHub REST endpoints should use the workflow's least-privilege GITHUB_TOKEN and only the required read permission; do not rely on anonymous rate limits. Scope: GitHub Actions integrations. Confidence: high.
 - Remaining limitations: Local execution without a token remains subject to anonymous public API rate limits.
+
+
+### INC-2026-12-24-ANALOG-SLIDER-TEST-IMPORT-001 — Shared UI test compile failure
+- Date (UTC): 2026-12-23
+- Task / branch / failing candidate / PR: JMT-MUSIC-ANALOG-NOW-PLAYING-001; feat/jmt-music-analog-now-playing; 2bc95413f43bdacd7e2b14eaa30557727d981a59; PR #9.
+- Evidence: Check run 51422444011, Android job 158894206560. The Shared UI JVM test step failed in :sharedUi:compileTestKotlinJvm with unresolved reference Color at AnalogHeritagePlayerStyleTest.kt lines 30 and 33.
+- Root cause: the new test assertions referenced androidx.compose.ui.graphics.Color without importing the type.
+- Fix: add the explicit Color import. Preserve the regression assertions; do not weaken or remove them.
+- Verification: failure observed on exact candidate 2bc95413f43bdacd7e2b14eaa30557727d981a59. Corrected candidate requires fresh EIRS, sharedUi JVM, Android and TV checks.
+- Reusable lesson: none promoted; this is a straightforward test-source import omission, not yet a generalizable failure pattern.
+
+
+### INC-2026-12-24-ANALOG-SLIDER-ALPHA-ASSERTION-001 — Compose JVM slider palette tests failed on exact alpha equality
+- Date (UTC): 2026-12-23
+- Related task / branch / candidate / PR: JMT-MUSIC-ANALOG-NOW-PLAYING-001; feat/jmt-music-analog-now-playing; 230e287ff9a15d62b733d54c48500f11c904c3a4; PR #9.
+- Severity and user impact: Low; automated style regression tests failed before Android unit tests and APK build could run. No runtime or user data impact established.
+- Environment: GitHub Actions Ubuntu runner, JDK 17, Gradle 8.11.1, Compose JVM tests.
+- Reproduction: Run `./gradlew :sharedUi:jvmTest` on candidate 230e287ff9a15d62b733d54c48500f11c904c3a4.
+- Expected: All 117 shared UI JVM tests pass.
+- Actual: 115 passed; two palette assertions failed at `AnalogHeritagePlayerStyleTest.kt:34` and `:44`, both checking alpha values with exact Float equality (0.75f and 0.26f). The other assertions passed.
+- Evidence: https://github.com/hk1911369-eng/JMT-Music/actions/runs/51423327367 (Android job 158897260310).
+- Root cause: The failing assertions use exact equality for alpha values returned by Compose Color channel representation. A representation/quantization difference is the working explanation; the exact actual values were not printed in the original failure log, so treat this as a test-precision defect pending fresh CI confirmation.
+- Fix: Replace exact alpha equality with a bounded 0.001f tolerance helper; retain the same expected palette values and all assertions. Do not weaken palette or contrast behavior.
+- Verification: Fresh exact-head `:sharedUi:jvmTest`, Android unit tests, dev APK build and EIRS checks required after this correction.
+- Reusable lesson: none promoted until the corrected test confirms the diagnosis.
+- Remaining limitations: No device rendering, accessibility or listening journey evidence.
+
+
+#### Follow-up — INC-2026-12-24-ANALOG-SLIDER-ALPHA-ASSERTION-001
+- Exact candidate `334d6bba47b0b4421a8202dfaacbf80053148bbd`, Check run [51524107228](https://github.com/hk1911369-eng/JMT-Music/actions/runs/51524107228), Android job `159234546499`.
+- Result after the 0.001f tolerance change: 116/117 tests passed; one alpha comparison still failed at helper line 21. The failed value was not printed in the job log. The likely remaining case is 8-bit alpha quantisation at expected 0.26f (nearest 8-bit value differs by about 0.00118); this remains a hypothesis until the next run passes.
+- Correction: increase only the alpha comparison tolerance to 0.002f, which covers one 8-bit alpha step. Expected alpha values, palette colors, contrast assertions and runtime implementation remain unchanged.
+- Fresh exact-head EIRS, shared UI JVM, Android unit/build and TV checks required. No reusable lesson promoted until the test passes.
