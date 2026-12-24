@@ -52,6 +52,7 @@
   ],
   "recovery_plan": "Revert only commits on fix/smart-mix-stale-preview; preserve PR #7 and main.",
   "status": "in_progress",
-  "next_action": "Observe test-only candidate fff5e8b3f134dea6a700e4ce44feb800a63571ea Check run 51528399896 for the regression-test compile failure; then verify final candidate 653a4e405ddcde3ff0740b7ca2ec68ed9d9e5de7 across EIRS, Android/Go Check and TV workflows.",
-  "candidate_commit": "653a4e405ddcde3ff0740b7ca2ec68ed9d9e5de7"
+  "next_action": "Poll EIRS run 51529138538, Check run 51529138742 and TV run 51529138505 on exact current candidate 81ae4329fe0a7aa57839eeab71a6d3841fa97f27. Resolve any failed or canceled jobs with exact-SHA reruns, record artifact digests, then update the handoff.",
+  "candidate_commit": "81ae4329fe0a7aa57839eeab71a6d3841fa97f27",
+  "test_first_observation": "The test-only commit fff5e8b3f134dea6a700e4ce44feb800a63571ea triggered EIRS success, but Check and TV were canceled when the implementation commit was pushed before their test result. No failing test result was observed; do not claim a red run."
 }
