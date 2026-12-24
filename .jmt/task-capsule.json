@@ -52,5 +52,6 @@
   ],
   "recovery_plan": "Revert only commits on fix/smart-mix-stale-preview; preserve PR #7 and main.",
   "status": "in_progress",
-  "next_action": "Run the test-only candidate through PR CI, confirm the freshness regression fails, then implement the source-snapshot guard."
+  "next_action": "Observe test-only candidate fff5e8b3f134dea6a700e4ce44feb800a63571ea Check run 51528399896 for the regression-test compile failure; then verify final candidate 653a4e405ddcde3ff0740b7ca2ec68ed9d9e5de7 across EIRS, Android/Go Check and TV workflows.",
+  "candidate_commit": "653a4e405ddcde3ff0740b7ca2ec68ed9d9e5de7"
 }
