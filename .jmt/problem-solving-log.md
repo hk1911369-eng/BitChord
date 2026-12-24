@@ -82,3 +82,10 @@ Append incidents; do not rewrite history. Never include secrets, tokens, private
 - Verification: Fresh exact-head `:sharedUi:jvmTest`, Android unit tests, dev APK build and EIRS checks required after this correction.
 - Reusable lesson: none promoted until the corrected test confirms the diagnosis.
 - Remaining limitations: No device rendering, accessibility or listening journey evidence.
+
+
+#### Follow-up — INC-2026-12-24-ANALOG-SLIDER-ALPHA-ASSERTION-001
+- Exact candidate `334d6bba47b0b4421a8202dfaacbf80053148bbd`, Check run [51524107228](https://github.com/hk1911369-eng/JMT-Music/actions/runs/51524107228), Android job `159234546499`.
+- Result after the 0.001f tolerance change: 116/117 tests passed; one alpha comparison still failed at helper line 21. The failed value was not printed in the job log. The likely remaining case is 8-bit alpha quantisation at expected 0.26f (nearest 8-bit value differs by about 0.00118); this remains a hypothesis until the next run passes.
+- Correction: increase only the alpha comparison tolerance to 0.002f, which covers one 8-bit alpha step. Expected alpha values, palette colors, contrast assertions and runtime implementation remain unchanged.
+- Fresh exact-head EIRS, shared UI JVM, Android unit/build and TV checks required. No reusable lesson promoted until the test passes.

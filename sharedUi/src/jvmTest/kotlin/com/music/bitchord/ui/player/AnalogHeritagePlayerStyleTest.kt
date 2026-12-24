@@ -18,7 +18,7 @@ class AnalogHeritagePlayerStyleTest {
     }
 
     private fun assertAlphaNear(expected: Float, actual: Float) {
-        assertTrue(abs(actual - expected) <= 0.001f, "Expected alpha $expected, got $actual")
+        assertTrue(abs(actual - expected) <= 0.002f, "Expected alpha $expected, got $actual")
     }
 
     private fun contrastRatio(foreground: Color, background: Color): Float {

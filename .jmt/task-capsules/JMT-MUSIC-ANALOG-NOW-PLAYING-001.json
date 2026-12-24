@@ -80,5 +80,5 @@
     "Keep Liquid Glass/rebrand implementation isolated.",
     "No merge, signing, publishing, deployment or distribution without separate explicit authorization."
   ],
-  "last_checkpoint": "PR #9 head 230e287ff9a15d62b733d54c48500f11c904c3a4: EIRS passed (51423327345, 12 tests and two historical evidence refs); TV build passed (51423327435, artifact 17700233470). General Check 51423327367 failed in :sharedUi:jvmTest: 115/117 passed; two exact Float alpha assertions failed (0.75f and 0.26f) at test lines 34 and 44. Corrected only assertion precision with a 0.001f tolerance; fresh exact-head CI required. Android unit tests and dev APK were skipped after JVM test failure. No device testing claimed."
+  "last_checkpoint": "PR #9 source candidate 334d6bba47b0b4421a8202dfaacbf80053148bbd: EIRS passed (51524107209; 12 tests and two live evidence refs); Check 51524107228 failed in :sharedUi:jvmTest after 116/117 tests passed. One alpha assertion still failed with 0.001f tolerance, likely due 8-bit alpha quantisation. The test-only tolerance has been increased to 0.002f; this is not yet verified. Previous TV run 51524107233 was still running at last observation. Fresh exact-head CI required."
 }
