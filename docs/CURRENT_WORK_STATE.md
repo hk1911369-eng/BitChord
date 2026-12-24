@@ -395,3 +395,15 @@ Next action: perform a real-phone test of local media permission, empty/loaded l
 - PR #11 EIRS identity branch remains open/draft. Its refreshed candidate `9e6c754e6db42873645378e8cfce8506146b0651` has EIRS run 51527019073 passed and Go job 159244147649 passed, but Check run 51527019140 remained in progress on Android dev APK build at last observation. No PR merged.
 
 Next action: poll test-only Check/TV results, then final candidate EIRS/Check/TV runs on `653a4e405ddcde3ff0740b7ca2ec68ed9d9e5de7`; inspect job steps/artifacts and update the exact handoff. Keep PR #12 draft/unmerged and do not claim device validation.
+
+## Corrected live status — PR #12 preview freshness
+
+- Current PR #12 head: `81ae4329fe0a7aa57839eeab71a6d3841fa97f27`; base PR #7 head: `01034791372d4df2d4defd72cb723b3deaa0be54`. PR #12 remains open/draft/unmerged.
+- Final implementation now stores both the generated candidate list and a source revision. The existing permission/pageState/retry effect increments the revision; preview/queue actions are available only when both candidate data and revision still match. Thus permission transitions or a refreshed source state invalidate an old preview even if the candidate values happen to be identical. Composer-control edits alone do not increment the source revision.
+- Regression test covers unchanged candidate data, changed local history and changed source revision.
+- Test-only candidate `fff5e8b3f134dea6a700e4ce44feb800a63571ea`: EIRS run 51528400017 passed; Check 51528399896 and TV 51528399941 were canceled when implementation commits were pushed before their test results. **No red test was observed**; do not claim the regression was seen failing.
+- Earlier intermediate candidate runs were canceled during rapid branch updates. Latest exact-head runs on `81ae4329fe0a7aa57839eeab71a6d3841fa97f27`: EIRS 51529138538 queued, Check 51529138742 queued, TV 51529138505 queued at this handoff refresh.
+- No Android/TV test or build success is claimed for the final candidate yet. No device testing is claimed.
+- PR #11 refreshed EIRS candidate `9e6c754e6db42873645378e8cfce8506146b0651`: EIRS run 51527019073 passed; Check run 51527019140 completed successfully with Android job 159244146887 and Go job 159244147649 both successful. Android unit tests and dev APK build passed; Go build/vet/test passed.
+
+Next action: poll the three exact-head PR #12 runs above. If queued jobs remain pending, wait; if any job is canceled, rerun that job after its workflow is terminal. Record final artifacts and hashes, then update PR #12 and handoff. Keep draft/unmerged.
