@@ -50,6 +50,31 @@
         "url": "https://github.com/hk1911369-eng/BitChord/actions/runs/51122131812"
       },
       "record_status": "active"
+    },
+    {
+      "evidence_id": "EVD-PR9-EIRS-0B6FB68",
+      "claim_id": "PR9-EIRS-CANDIDATE-0B6FB68",
+      "claim_type": "JMT Music EIRS metadata validation, unit tests and live historical evidence verification",
+      "repository": "hk1911369-eng/JMT-Music",
+      "commit_sha": "0b6fb68cf720dd189ab5becb5fdd324e881e379c",
+      "branch": "feat/jmt-music-analog-now-playing",
+      "environment": "ci",
+      "environment_id": "GitHub Actions ubuntu-latest; Python 3.12",
+      "evidence_class": "ci-tested",
+      "observed_at": "2026-12-24T06:14:58Z",
+      "result": "passed",
+      "scope": "EIRS capsule, evidence ledger and lesson-index structural validation; all 12 EIRS unit tests; live verification of the two existing historical GitHub Actions evidence references on the exact recorded commit.",
+      "limitations": [
+        "Does not run Android unit tests or build an Android APK.",
+        "Does not prove physical-device behavior, player rendering, accessibility, playback or listening quality."
+      ],
+      "verifier": "GitHub Actions JMT Music EIRS workflow",
+      "evidence_ref": {
+        "kind": "github_actions_run",
+        "run_id": "51524767310",
+        "url": "https://github.com/hk1911369-eng/JMT-Music/actions/runs/51524767310"
+      },
+      "record_status": "active"
     }
   ]
 }
