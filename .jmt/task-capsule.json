@@ -60,12 +60,12 @@
     "Verify GitHub Actions workflow repository, exact head SHA and conclusion.",
     "Fetch every changed file back from GitHub after writes."
   ],
-  "recovery_plan": "Keep the repair isolated on fix/eirs-canonical-identity stacked on PR #9. If validation or live verification regresses, revert only this branch. Preserve PR #9, PR #8 and main unchanged. Never rewrite historical ledger records to disguise their original repository.",
-  "resume_instruction": "Read the current EIRS resume prompt and handoff, recover the live PR #10 head and workflow state, inspect this capsule and exact diff, run the full EIRS test and live-verification suite, and update the handoff with verified results.",
+  "recovery_plan": "Keep the repair isolated on fix/eirs-canonical-identity-base, stacked on PR #2 (feat/jmt-music-eirs-continuity). If validation or live verification regresses, revert only commits on this branch. Preserve main and unrelated product branches. Never rewrite historical ledger records to disguise their original repository.",
+  "resume_instruction": "Read the EIRS resume prompt and current handoff, recover the live PR #11 head and workflow state, inspect this capsule and exact diff, rerun EIRS structural validation, live verification and unit tests on the current candidate SHA, then continue from the recorded next action.",
   "owner_decisions": [
     "Canonical repository is hk1911369-eng/JMT-Music; former repository name was hk1911369-eng/BitChord.",
     "Historical evidence must preserve the repository where its recorded workflow actually ran.",
-    "Do not modify main or merge PR #9 or PR #10 without separate authorization.",
-    "No merge, signing, publishing, deployment or distribution without separate explicit authorization."
+    "PR #11 remains draft and unmerged; do not merge PR #2 or PR #11 without separate explicit authorization.",
+    "No signing, publishing, deployment or distribution without separate explicit authorization."
   ]
 }
