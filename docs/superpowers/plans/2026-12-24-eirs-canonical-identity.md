@@ -1,6 +1,6 @@
 # EIRS Canonical Repository Identity Implementation Plan
 
-> **Execution:** Native implementation in this session. Steps use checkbox syntax for tracking.
+> **Execution:** Implemented on the PR #11 branch; exact candidate verification observed on 24 December 2026.
 
 **Goal:** Repair EIRS so the active project capsule requires `hk1911369-eng/JMT-Music`, while historical evidence retains and verifies its original repository identity.
 
@@ -15,7 +15,7 @@
 - Canonical repository: `hk1911369-eng/JMT-Music`.
 - Former repository name: `hk1911369-eng/BitChord`.
 - Preserve historical evidence records exactly.
-- Do not modify `main`, PR #1, PR #8, PR #9, signing, application IDs, runtime code or dependencies.
+- Do not modify `main`, signing, application IDs, runtime code or dependencies.
 - Work only on `fix/eirs-canonical-identity-base`, based on `ba15b2a0dddf0388d52ec65bf37c0d0034dfe057`.
 - No merge, signing, publishing, deployment or distribution.
 
@@ -36,10 +36,6 @@
 - Modify: `scripts/jmt_eirs.py`
 - Modify: `tests/test_jmt_eirs.py`
 
-**Interfaces:**
-- Active capsule canonical identity constant: `CANONICAL_REPOSITORY = "hk1911369-eng/JMT-Music"`.
-- Evidence repository validation remains record-specific.
-
 - [x] Add regression tests for stale active identity, preserved historical BitChord evidence and mismatched evidence URL.
 - [x] Implement canonical active-capsule validation and record-specific evidence validation.
 
@@ -48,10 +44,6 @@
 **Files:**
 - Modify: `scripts/jmt_eirs.py`
 - Modify: `tests/test_jmt_eirs.py`
-
-**Interfaces:**
-- Live verifier constructs `https://api.github.com/repos/{record.repository}/actions/runs/{run_id}`.
-- A response repository must equal the record repository or the explicit canonical rename target for that recorded former repository.
 
 - [x] Add mocked tests for current-repository URL construction, former-name redirect acceptance and unrelated-repository rejection.
 - [x] Implement record-specific URL construction, returned-repository validation and the explicit rename mapping.
@@ -68,11 +60,19 @@
 - [x] Record the canonical repository and former-name history without rewriting evidence.
 - [x] Record the active task scope and recovery plan.
 - [x] Read back changed files from GitHub.
+- [x] Correct stale recovery/next-action references after checking the live PR stack.
 
 ### Task 4: Exact-SHA CI verification and PR
 
-- [ ] Run EIRS structural validation, live verification and unit tests on the candidate SHA.
-- [ ] Verify the workflow run repository, head SHA and conclusion.
-- [ ] Review the complete diff and exact changed-path allowlist.
-- [x] Open focused draft PR #11 targeting PR #2's branch.
-- [ ] Keep PR #10 unmerged pending exact-SHA CI and review.
+Candidate `d5613a8c0aca22aa678f49918f6f86d32c70d19f` (PR #11 head):
+
+- [x] EIRS workflow run `51412016872`, job `158858354327`: passed; structural validation, lesson retrieval tests and live evidence verification all passed.
+- [x] Check workflow run `51412016938`: Android job `158858352692` passed unit tests and dev APK build; Backend · Go job `158858353355` passed build, vet and tests.
+- [x] Verify both runs belong to `hk1911369-eng/JMT-Music` and name the exact candidate SHA.
+- [x] Review all seven PR #11 changed paths and complete patches; no review comments or submitted reviews were present at inspection.
+- [x] Open focused draft PR #11 targeting PR #2's EIRS foundation branch.
+- [x] Confirm downstream PR #3 and PR #7 exact head SHAs each have successful EIRS, Check and TV runs (PR #3: `51415146421`, `51415146425`, `51415146426`; PR #7: `51420136384`, `51420136379`, `51420136338`).
+
+## Current status and limitation
+
+Implementation and exact-SHA CI verification are complete for candidate `d5613a8c0aca22aa678f49918f6f86d32c70d19f`. The durable handoff was refreshed after this verification; that documentation-only update creates a new candidate SHA and requires a fresh workflow run before the updated branch tip can be called verified. No merge or release is authorized.
