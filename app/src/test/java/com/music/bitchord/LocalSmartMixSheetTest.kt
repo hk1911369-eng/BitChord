@@ -117,7 +117,8 @@ class LocalSmartMixSheetTest {
             likedUris = emptySet(),
         )
 
-        assertTrue(isLocalSmartMixPreviewCurrent(original, unchanged))
-        assertFalse(isLocalSmartMixPreviewCurrent(original, changedHistory))
+        assertTrue(isLocalSmartMixPreviewCurrent(original, unchanged, previewRevision = 4, currentRevision = 4))
+        assertFalse(isLocalSmartMixPreviewCurrent(original, changedHistory, previewRevision = 4, currentRevision = 4))
+        assertFalse(isLocalSmartMixPreviewCurrent(original, unchanged, previewRevision = 4, currentRevision = 5))
     }
 }
