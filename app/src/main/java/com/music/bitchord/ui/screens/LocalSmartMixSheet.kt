@@ -84,8 +84,10 @@ fun LocalSmartMixSheet(
     var signals by remember { mutableStateOf<Map<String, LocalTrackSignal>?>(null) }
     var historyError by remember { mutableStateOf(false) }
     var retryRevision by remember { mutableIntStateOf(0) }
+    var sourceRevision by remember { mutableIntStateOf(0) }
     var mix by remember { mutableStateOf<LocalSmartMix.Mix?>(null) }
     var mixCandidates by remember { mutableStateOf<List<LocalSmartMix.Candidate>?>(null) }
+    var mixSourceRevision by remember { mutableIntStateOf(-1) }
     var busy by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
@@ -98,6 +100,7 @@ fun LocalSmartMixSheet(
     val songs = (pageState as? UiState.Success)?.data.orEmpty()
 
     LaunchedEffect(permissionGranted, pageState, retryRevision) {
+        sourceRevision++
         if (!permissionGranted || pageState !is UiState.Success) {
             signals = null
             historyError = false
@@ -119,7 +122,9 @@ fun LocalSmartMixSheet(
     }
     // A preview is valid only for the exact local-library/history snapshot that produced it.
     // This prevents queue actions from using stale tracks after a library or signal refresh.
-    val currentMix = mix.takeIf { isLocalSmartMixPreviewCurrent(mixCandidates, candidates) }
+    val currentMix = mix.takeIf {
+        isLocalSmartMixPreviewCurrent(mixCandidates, candidates, mixSourceRevision, sourceRevision)
+    }
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
     fun saveSettings(next: LocalSmartMixSettings) {
@@ -138,6 +143,7 @@ fun LocalSmartMixSheet(
             allowExplicit = settings.allowExplicit,
         )
         mixCandidates = candidates.toList()
+        mixSourceRevision = sourceRevision
         mix = LocalSmartMix.compose(candidates, request)
         message = null
     }
@@ -401,7 +407,10 @@ fun LocalSmartMixSheet(
 internal fun isLocalSmartMixPreviewCurrent(
     previewCandidates: List<LocalSmartMix.Candidate>?,
     currentCandidates: List<LocalSmartMix.Candidate>,
-): Boolean = previewCandidates != null && previewCandidates == currentCandidates
+    previewRevision: Int,
+    currentRevision: Int,
+): Boolean = previewCandidates != null &&
+    previewCandidates == currentCandidates && previewRevision == currentRevision
 
 /** Pure adapter from device-local library/history/likes into the selection engine. */
 internal fun buildLocalSmartMixCandidates(
