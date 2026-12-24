@@ -100,18 +100,19 @@ class LocalSmartMixSheetTest {
 
     @Test
     fun previewSnapshotBecomesStaleWhenLibraryOrLocalSignalsChange() {
+        val local = song("local-id", "content://music/local-id")
         val original = buildLocalSmartMixCandidates(
-            songs = listOf(song("local-id", "content://music/local-id")),
+            songs = listOf(local),
             signals = mapOf("local-id" to LocalTrackSignal(playCount = 2, lastPlayedAtMs = 100L)),
             likedUris = emptySet(),
         )
         val unchanged = buildLocalSmartMixCandidates(
-            songs = listOf(song("local-id", "content://music/local-id")),
+            songs = listOf(local),
             signals = mapOf("local-id" to LocalTrackSignal(playCount = 2, lastPlayedAtMs = 100L)),
             likedUris = emptySet(),
         )
         val changedHistory = buildLocalSmartMixCandidates(
-            songs = listOf(song("local-id", "content://music/local-id")),
+            songs = listOf(local),
             signals = mapOf("local-id" to LocalTrackSignal(playCount = 3, lastPlayedAtMs = 200L)),
             likedUris = emptySet(),
         )
