@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "task_id": "JMT-MUSIC-SMART-MIX-PREVIEW-FRESHNESS-001",
+  "created_at": "2026-12-24T12:00:00+06:00",
+  "objective": "Prevent a Smart Mix preview generated from an earlier local-library/history snapshot from remaining actionable after the underlying candidates change.",
+  "repository": {
+    "full_name": "hk1911369-eng/JMT-Music",
+    "branch": "fix/smart-mix-stale-preview",
+    "starting_commit": "01034791372d4df2d4defd72cb723b3deaa0be54",
+    "stacked_on": "feat/local-smart-mix-ui-queue",
+    "stacked_pr": 7
+  },
+  "scope": {
+    "allowed_paths": [
+      ".jmt/task-capsule.json",
+      ".jmt/task-capsules/JMT-MUSIC-SMART-MIX-PREVIEW-FRESHNESS-001.json",
+      "app/src/main/java/com/music/bitchord/ui/screens/LocalSmartMixSheet.kt",
+      "app/src/test/java/com/music/bitchord/LocalSmartMixSheetTest.kt",
+      "docs/CURRENT_WORK_STATE.md"
+    ],
+    "prohibited_paths": [
+      "app/src/main/java/com/music/bitchord/playback/**",
+      "app/src/main/java/com/music/bitchord/download/**",
+      "app/src/main/java/com/music/bitchord/data/sources/**",
+      "app/src/main/java/com/music/bitchord/auth/**",
+      "shared/**",
+      "sharedUi/**",
+      "tv/**",
+      "wearos/**",
+      "backend/**",
+      "gradle/**",
+      ".github/workflows/**",
+      "local.properties",
+      "keystore.properties",
+      "*.jks",
+      "*.keystore",
+      ".jmt/evidence-ledger.json",
+      "production signing, package IDs, provider integrations, network behavior"
+    ]
+  },
+  "risk_level": "low",
+  "dependencies": [
+    "PR #7 Smart Mix UI/queue integration, exact starting head 01034791372d4df2d4defd72cb723b3deaa0be54"
+  ],
+  "acceptance_criteria": [
+    "A preview is actionable only while its source candidate snapshot equals the current local candidate snapshot.",
+    "A local library refresh, permission transition or updated listening/liked signal invalidates the previous preview without requiring stale queue actions.",
+    "Unchanged candidate snapshots preserve the current preview.",
+    "Changing composer controls alone does not silently discard the preview; the user can explicitly regenerate it.",
+    "No playback service, queue coordinator, provider, network, dependency, package ID or signing changes occur.",
+    "A regression test covers unchanged snapshots and changed local history.",
+    "Android unit tests and dev APK build pass on the exact candidate SHA; EIRS and TV checks pass where required by repository workflows."
+  ],
+  "verification": [
+    "Baseline exact head: 01034791372d4df2d4defd72cb723b3deaa0be54; PR #7 EIRS run 51420136384 passed, Check 51420136379 passed, TV 51420136338 passed.",
+    "Add and observe a failing regression test before implementation.",
+    "./gradlew :app:testDevDebugUnitTest",
+    "./gradlew :app:assembleDevDebug",
+    "python3 scripts/jmt_eirs.py --check",
+    "python3 scripts/jmt_eirs.py --verify-live",
+    "python3 -m unittest discover -s tests -p 'test_jmt_eirs.py' -v",
+    "Review complete diff and exact changed-path allowlist.",
+    "Fetch all changed files back from GitHub and verify CI on exact candidate SHA."
+  ],
+  "recovery_plan": "Keep changes on fix/smart-mix-stale-preview stacked on PR #7. If the freshness guard changes preview behavior unexpectedly, revert only the focused commit on this branch; do not rewrite PR #7 or main.",
+  "resume_instruction": "Inspect the current PR #12 head and exact CI. Confirm the preview freshness regression test fails on the test-only candidate and passes after implementation. Review the complete diff, update this capsule and handoff with exact SHA and workflow IDs, then keep PR #12 draft and unmerged.",
+  "owner_decisions": [
+    "Smart Mix remains offline and local-only.",
+    "Preserve PR #7's existing queue semantics and identity-based undo.",
+    "Do not claim user-facing completion until physical-device and listening validation occur.",
+    "No merge, signing, publishing, deployment or distribution without explicit authorization."
+  ],
+  "status": "in_progress",
+  "next_action": "Open a draft PR against feat/local-smart-mix-ui-queue to obtain an exact-SHA failing regression run, then implement the candidate-snapshot guard and verify all workflows."
+}
