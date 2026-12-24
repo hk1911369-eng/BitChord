@@ -75,5 +75,5 @@
     "Keep Liquid Glass/rebrand implementation isolated.",
     "No merge, signing, publishing, deployment or distribution without separate explicit authorization."
   ],
-  "last_checkpoint": "PR #9 exact-head EIRS passed (run 51422444043; 12 tests, two live evidence references). Check run 51422444011 failed in :sharedUi:compileTestKotlinJvm because AnalogHeritagePlayerStyleTest.kt omitted androidx.compose.ui.graphics.Color import. Corrected test import and recorded incident; fresh CI required."
+  "last_checkpoint": "Active task JMT-MUSIC-ANALOG-NOW-PLAYING-001 on feat/jmt-music-analog-now-playing. Current source/test candidate 334d6bba47b0b4421a8202dfaacbf80053148bbd. PR #9 EIRS run 51524107209 passed (12 EIRS tests, two live evidence refs); Check run 51524107228 Backend Go passed while Android :sharedUi:jvmTest remained in progress; TV run 51524107233 remained in progress. Exact next action: inspect those two runs to completion, then update the current-state handoff and PR description with final results/artifacts. No device verification; logo source bytes unavailable; no merge/release."
 }

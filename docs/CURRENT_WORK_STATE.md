@@ -1,111 +1,75 @@
 # JMT Music — CURRENT WORK STATE
 
-Last refreshed: 23 December 2026 (Asia/Dhaka)  
+Last refreshed: 24 December 2026 (Asia/Dhaka)  
 Canonical repository: https://github.com/hk1911369-eng/JMT-Music  
-Default branch: `main`; main SHA `7fea3d11b6e76d142ff78ce36fd24034c820cac0`.
+Former repository name: `hk1911369-eng/BitChord`  
+Upstream: `kushagrasinghx/BitChord`  
+Default branch: `main` — `7fea3d11b6e76d142ff78ce36fd24034c820cac0` (unchanged)
 
-## Live repository and pull requests
+## Live repository status
 
-Repository metadata confirms public fork `hk1911369-eng/BitChord`, default branch `main`, GPL-3.0, and owner/admin access through the primary GitHub connection.
+Repository metadata confirms `hk1911369-eng/JMT-Music`, public, default branch `main`, with admin/push permission through the connected primary GitHub account. All PRs below were open, draft and unmerged at this refresh; no PR reviews or inline review threads were returned for PRs #8, #9 or #11.
 
-Open pull requests recovered from GitHub:
-- PR #1 — rebrand + Liquid Glass: open, draft, unmerged; head `56789669ba5454e12fa0016372713a529c2c4cdb`, base main. Keep separate; do not alter during Analog Heritage work.
-- PR #2 — EIRS foundation: open, draft, unmerged; head `ba15b2a0dddf0388d52ec65bf37c0d0034dfe057`, base main.
-- PR #3 — local Smart Mix composer: open, draft, stacked on PR #2; head `6504b41e2196d75cc737af0ab443613b72b597e4`.
-- PR #4 — long-range roadmap: open, draft, stacked on PR #2; head `7cef6c5bab9ca0ccd5803bb21fcc8e33673a75cb`.
-- PR #5 — Gradle CI timeouts: open, draft, stacked on PR #2; head `d0909611dfdd2ae43153788df1088cab708fe8fb`.
-- PR #6 — product expectations / GO-ON continuity: open, draft, stacked on PR #2; head `5b7f782045f7d74b5212c0aae813cf6e753b8217`.
-- PR #7 — Smart Mix UI/queue: open, draft, stacked on PR #3; head `819070e751ab88c0306e48eeef6472c41ea20bb2`.
-- PR #8 — [Analog Heritage design system](https://github.com/hk1911369-eng/BitChord/pull/8): open, draft, unmerged; branch `feat/jmt-music-analog-heritage-brand-system`; exact head `5e6b9c25ef538bb8f13312b2f709906ad78ae49c`; base PR #2 branch at `ba15b2a0dddf0388d52ec65bf37c0d0034dfe057`. Four documentation/EIRS files only. No reviews or inline threads. It must not be merged independently of PR #2.
-- PR #9 — [Analog Heritage Now Playing prototype](https://github.com/hk1911369-eng/BitChord/pull/9): open, draft, unmerged; branch `feat/jmt-music-analog-now-playing`; exact head at PR creation `8c0b5e27d116bd194852912d484ca9ce8eb7c8a7`; base PR #8 branch at `5e6b9c25ef538bb8f13312b2f709906ad78ae49c`. Ten changed paths, all within the task capsule. It is stacked on PR #8 and transitively PR #2. GitHub reported mergeable true; no reviews or inline threads.
+| PR | Branch / head | Base | Purpose |
+|---|---|---|---|
+| #1 | `feature/jmt-music-rebrand-liquid-glass` / `56789669ba5454e12fa0016372713a529c2c4cdb` | `main` | Separate rebrand/Liquid Glass work |
+| #2 | `feat/jmt-music-eirs-continuity` / `ba15b2a0dddf0388d52ec65bf37c0d0034dfe057` | `main` | EIRS foundation |
+| #3 | `feat/local-smart-mix-composer` / `63b2638cb73a277407c62304a57c8fa7f8b58894` | PR #5 branch | Local-first Smart Mix engine |
+| #4 | `docs/jmt-music-2026-2046-roadmap` / `7cef6c5bab9ca0ccd5803bb21fcc8e33673a75cb` | PR #2 branch | Long-range roadmap research |
+| #5 | `chore/gradle-ci-job-timeouts` / `bcf27b2ada147b3f6a53fd19cc467ca476f3015f` | PR #11 branch | Bounded Android CI runtimes |
+| #6 | `docs/jmt-music-product-expectations` / `f109cf31a7f9753144076d9999aed731a3b9f6d4` | PR #11 branch | Product expectations / GO-ON |
+| #7 | `feat/local-smart-mix-ui-queue` / `01034791372d4df2d4defd72cb723b3deaa0be54` | PR #3 branch | Smart Mix UI and queue actions |
+| #8 | `feat/jmt-music-analog-heritage-brand-system` / `81b8af56a45de71f8dc7432d5d19bd0dade58db8` | PR #6 branch | Analog Heritage design system docs |
+| #9 | `feat/jmt-music-analog-now-playing` / `334d6bba47b0b4421a8202dfaacbf80053148bbd` | PR #8 branch | Now Playing prototype + test correction |
+| #10 | `fix/eirs-canonical-identity` / `22203d97c63f2100460d28da8ba4598d47bde1d2` | PR #9 branch | Duplicate EIRS identity implementation; do not merge with PR #11 |
+| #11 | `fix/eirs-canonical-identity-base` / `d5613a8c0aca22aa678f49918f6f86d32c70d19f` | PR #2 branch | Canonical EIRS identity repair |
 
-## Current implementation task
+Dependency stacks: PR #2 → #11 → #5 → #3 → #7; PR #2 → #11 → #6 → #8 → #9. PR #4 is based on PR #2. PR #1 remains separate. Do not merge or close any PR without separate authorization.
 
-Task: `JMT-MUSIC-ANALOG-NOW-PLAYING-001`  
-Branch: `feat/jmt-music-analog-now-playing`  
-Starting SHA: `5e6b9c25ef538bb8f13312b2f709906ad78ae49c`.
+## Priority 1 — EIRS identity repair
 
-Objective: implement a focused Analog Heritage × Modern Hi-Fi Now Playing prototype in the existing shared Compose player, preserving transport/session behavior. Logo vectorization is explicitly blocked until the original owner-supplied image bytes are available; do not redraw it from description or substitute upstream `Logo.png`.
+PR #11 head: `d5613a8c0aca22aa678f49918f6f86d32c70d19f`.
 
-Task capsule: `.jmt/task-capsules/JMT-MUSIC-ANALOG-NOW-PLAYING-001.json`. Root `.jmt/task-capsule.json` points to this task. Allowed paths include the shared player screen/controls/chrome, one style helper, a focused JVM test, `.github/workflows/check.yml`, implementation note, EIRS capsule/ledger and this handoff. No dependency, Gradle, backend, provider, playback engine, DSP, signing, launcher, package ID or Liquid Glass runtime changes are authorized.
+- EIRS run [51412016872](https://github.com/hk1911369-eng/JMT-Music/actions/runs/51412016872): passed; 12 unit tests and historical evidence verification.
+- Check run [51412016938](https://github.com/hk1911369-eng/JMT-Music/actions/runs/51412016938): passed; Android unit tests/build and Go checks.
+- Active capsule requires `hk1911369-eng/JMT-Music`; historical evidence retains `hk1911369-eng/BitChord`; live API URLs are derived from each evidence record; only the explicit rename redirect is accepted.
+- The verified lesson index still contains only `LESSON-CI-CONTRACT-ORDER-001` and `LESSON-GITHUB-API-TOKEN-001`. Neither is a Compose slider lesson.
+- Historical evidence ledger was not modified by the identity repair.
 
-## Architecture recovered
+## Priority 2 — PR #9 Now Playing correction
 
-- Android and desktop share the main player implementation in `sharedUi/src/jvmSharedMain/kotlin/com/music/bitchord/ui/player/NowPlayingScreen.kt` (4,834 lines at the initial inspection; source blob SHA before this task `0860b2788af114fa47009b817d5df2f05a4cd78e`).
-- `PlayerHost.kt` provides platform boundaries for settings, artwork, audio output, video/canvas, party, messages and audio pipeline.
-- `PlayerControls.kt` owns scrubber, transport and action-row components.
-- `PlayerChrome.kt` owns backdrop blending helpers.
-- `PlayerState.kt` owns artwork and seek state.
-- `sharedUi/build.gradle.kts` defines Android and JVM targets, with `jvmSharedMain` shared by both. Existing test source set is `sharedUi/src/jvmTest`.
-- The existing Now Playing implementation is feature-rich and deeply stateful (queue, lyrics, output, casting, party, canvas/video, orientation, seek, gestures). This task does not replace it or modify its playback state/callback paths.
+Current branch head: `334d6bba47b0b4421a8202dfaacbf80053148bbd`; parent: `230e287ff9a15d62b733d54c48500f11c904c3a4`.
 
-## Implementation completed in this pass
+This session inspected the exact failed Android job from Check run [51423327367](https://github.com/hk1911369-eng/JMT-Music/actions/runs/51423327367), job `158897260310`. The shared UI JVM suite ran 117 tests: 115 passed; two assertions failed because slider alpha values (0.75f and 0.26f) were compared with exact Float equality. The earlier Color import correction compiled; this is a separate assertion precision issue.
 
-- Added `AnalogHeritagePlayerStyle.kt` with warm ivory, muted sage, aged brass and charcoal tokens.
-- Applied brass progress and ivory track colors to seek and volume sliders.
-- Changed the player canvas fallback to charcoal.
-- Changed the track-title display moment to a restrained serif; artist metadata retains its existing sans-serif treatment.
-- Changed the no-art placeholder accent to muted sage.
-- Added `AnalogHeritagePlayerStyleTest.kt`, checking ivory/brass/sage contrast against charcoal.
-- Added `docs/JMT_MUSIC_ANALOG_NOW_PLAYING_IMPLEMENTATION.md` documenting scope and limitations.
-- Added a `Shared UI JVM tests` step (`./gradlew :sharedUi:jvmTest`) to the general Check workflow so the new shared-module regression test is actually run in CI. The task capsule was amended to allow only this one workflow file.
-- The changes are visual-only. No playback engine, queue, lyrics, output routing, provider, account, media session, Canvas/video, DSP or platform host behavior was intentionally changed.
+Correction committed on the existing PR #9 branch:
+- `AnalogHeritagePlayerStyleTest.kt`: add an alpha comparison helper with 0.001f tolerance; expected values and palette colors remain unchanged.
+- `.jmt/problem-solving-log.md`: append incident `INC-2026-12-24-ANALOG-SLIDER-ALPHA-ASSERTION-001`.
+- `.jmt/task-capsules/JMT-MUSIC-ANALOG-NOW-PLAYING-001.json`: update exact checkpoint.
 
-## EIRS lessons and problem-solving
+Exact-head workflow status on `334d6bba...`:
+- EIRS [51524107209](https://github.com/hk1911369-eng/JMT-Music/actions/runs/51524107209): completed SUCCESS; metadata validation, all 12 EIRS tests and two live historical evidence references passed.
+- Check [51524107228](https://github.com/hk1911369-eng/JMT-Music/actions/runs/51524107228): Backend Go job passed; Android job was still running `Shared UI JVM tests` at this handoff. Android unit tests and dev APK build had not started.
+- TV [51524107233](https://github.com/hk1911369-eng/JMT-Music/actions/runs/51524107233): Android TV dev APK build was still running.
+- These in-progress results are not passes. Re-fetch exact-head runs and jobs before claiming completion.
 
-Read the resume prompt, current state, problem-solving protocol, GO/NO-GO gate, root capsule, evidence ledger and lessons index. The two verified lessons are:
-1. `LESSON-CI-CONTRACT-ORDER-001`: implement/test CLI contract before wiring CI callers.
-2. `LESSON-GITHUB-API-TOKEN-001`: use least-privilege workflow token for GitHub REST evidence checks.
-Neither is directly applicable to this Compose visual task. No debugging incident has been observed in this new task; do not invent one.
+Previous adjacent evidence:
+- PR #8 EIRS [51421934527](https://github.com/hk1911369-eng/JMT-Music/actions/runs/51421934527) passed; Check [51421934528](https://github.com/hk1911369-eng/JMT-Music/actions/runs/51421934528) passed including Android unit tests and dev APK build; artifact `17701680997`.
+- PR #9 previous TV run [51423327435](https://github.com/hk1911369-eng/JMT-Music/actions/runs/51423327435) passed; TV artifact `17700233470`. It is not the current head's TV verification.
+- PR #7 exact-head EIRS, Check and TV runs previously passed: `51420136384`, `51420136379`, `51420136338`. Android and TV artifacts `17699273836`, `17700004347`.
+- PR #6 exact-head EIRS and Check passed: `51421053883`, `51421053956`; dev artifact `17701980373`.
 
-## Latest exact-SHA CI observation for PR #8
+## Product implementation and limitations
 
-Candidate SHA: `5e6b9c25ef538bb8f13312b2f709906ad78ae49c`.
-- EIRS run `51166307951`: completed SUCCESS. This proves EIRS metadata validation, tests and live evidence verification only.
-- General Check run `51166308165`:
-  - Backend Go job `158024570787`: completed SUCCESS; `go build ./...`, `go vet ./...`, `go test ./...` all passed.
-  - Android job `158024571133`: still IN PROGRESS at latest observation. Setup steps passed; `Tests` step still running; APK build/upload pending.
-- Recheck Android job before using this result. No local Gradle/Python execution, APK installation, device playback, UI rendering or accessibility checks are claimed.
+- PR #3 contains the deterministic local Smart Mix engine; PR #7 adds composer UI and queue actions. Not a complete listening experience.
+- PR #9 is a first-pass visual prototype within the inherited shared Compose player. It does not establish full Now Playing redesign or user-journey correctness.
+- No physical Android device/ADB validation, TalkBack/font-scale sign-off, listening tests, playback journey, Android Auto journey or Wear OS validation is available in this session.
+- The original owner-supplied JMT waveform logo bytes are not available in the current repo task. Do not substitute upstream `Logo.png`, redraw from description or claim platform logo assets complete.
+- Keep release assessment NO-GO until required device/human sign-off and all product release evidence exist.
 
-## Current verification status for this implementation
+## Safety, rollback and next action
 
-- PR #9 candidate at creation: `8c0b5e27d116bd194852912d484ca9ce8eb7c8a7`.
-- GitHub compare from task starting SHA confirms exactly these 10 changed paths: `.github/workflows/check.yml`, two task-capsule records, this handoff, implementation note, style helper, NowPlayingScreen, PlayerChrome, PlayerControls and the JVM style test.
-- No local checkout or Gradle runtime was available; no tests or build are claimed as run locally.
-- PR #9 was opened as a draft against PR #8. No workflow runs were returned for its head in the first immediate query; re-fetch Actions because workflow creation may be asynchronous. Inspect exact-SHA EIRS, sharedUi JVM tests, Android unit tests and APK build before considering the implementation verified.
-- No device rendering, TalkBack, large-font, playback journey or audio output checks have been performed.
-
-## Product and safety constraints
-
-- Product: JMT Music, fork of BitChord; preserve GPL-3.0 and upstream attribution.
-- Keep package/application ID `com.music.bitchord`.
-- Preserve inherited playback, downloads, library, lyrics, integrations, accounts, audio routing, Auto, TV and Wear OS behavior.
-- No DRM bypass, private API scraping, credential harvesting or unauthorized access.
-- No paid APIs/services/dependencies without explicit approval.
-- No merge, signing, publishing, deployment or distribution without separate explicit authorization.
-
-## Logo dependency
-
-The owner's black hand-drawn waveform on muted sage remains the required source. The repository's upstream `Logo.png` is not that supplied JMT artwork. Do not create a replacement mark or alter launcher assets without the original image bytes.
-
-## Next action
-
-Re-fetch PR #9's exact head and Actions runs. Inspect EIRS, `:sharedUi:jvmTest`, Android unit tests and `assembleDevDebug`; fix only verified failures. Then review the visual prototype on a real Android device and obtain the original waveform image before beginning logo vectorization.
-
-
-## Analog Heritage Now Playing implementation task — 24 December 2026
-
-- Active branch: feat/jmt-music-analog-now-playing; PR #9; base PR #8 at 81b8af56a45de71f8dc7432d5d19bd0dade58db8. This branch integrates PR #8, PR #6 and PR #11; root/task capsules now identify hk1911369-eng/JMT-Music.
-- Existing implementation retains the shared NowPlayingScreen architecture, transport/session callbacks, queue, lyrics, output routing, party/Listen Together, Canvas/video and platform host contracts. Visual changes are limited to palette tokens, title typography, fallback canvas, placeholder and slider styling.
-- Code review found the first prototype had replaced adaptive album-art slider chrome with fixed brass sliders in all contexts. This could reduce legibility over album artwork. The current correction preserves the original adaptive color-dodge slider palette when LocalPlayerChrome is active, and uses aged brass/ivory only on the charcoal fallback canvas. Regression tests cover both paths.
-- Owner-supplied waveform source bytes are still unavailable in this branch. Do not vectorize from description or substitute upstream Logo.png.
-- Prior candidate f8f1643dbefc826c4dc3e8d73d64ec44bb4cb8ce had EIRS run 51168216264, Check 51168215875 and TV 51168215851 successful; these runs predate PR #8/PR #11 integration and do not verify the new merge head.
-- Next action: run EIRS, sharedUi JVM tests, Android unit tests/dev APK and TV build on the integrated candidate; inspect the complete diff. Then perform real-device visual, font-scale, TalkBack and transport regression checks. Keep PR #9 draft/unmerged.
-
-
-## PR #9 shared UI test compile incident — 24 December 2026
-
-- Exact candidate: 2bc95413f43bdacd7e2b14eaa30557727d981a59; Check run 51422444011, Android job 158894206560.
-- Failure: Shared UI JVM test compilation stopped at AnalogHeritagePlayerStyleTest.kt lines 30 and 33 with unresolved reference Color. No test assertions ran; this is a test-source import error, not a player runtime defect.
-- Fix: add the explicit androidx.compose.ui.graphics.Color import. Keep both new slider palette regression tests intact. Append the incident to .jmt/problem-solving-log.md and allowlist the log in the task capsule.
-- Next action: verify sharedUi:jvmTest, Android unit tests/build and TV build on the corrected exact head. No physical-device validation is claimed.
+- `main` remains unchanged. No merge, signing, publishing, release, deployment or distribution occurred.
+- No package ID, production signing, provider, DSP, backend, dependency or player runtime change was made in this correction.
+- Rollback: revert commit `334d6bba47b0b4421a8202dfaacbf80053148bbd` on PR #9 branch if the tolerance correction is shown to be wrong; do not force-push or alter other PRs.
+- Exact next action: inspect runs `51524107228` and `51524107233` for candidate `334d6bba...`. Confirm Shared UI JVM tests, Android unit tests, dev APK build and TV build. If green, record artifact IDs/checksums, update PR #9 body and this handoff. If any failure, inspect its exact log and fix only the reproduced issue.
