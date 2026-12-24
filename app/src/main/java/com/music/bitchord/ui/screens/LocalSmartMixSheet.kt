@@ -85,6 +85,7 @@ fun LocalSmartMixSheet(
     var historyError by remember { mutableStateOf(false) }
     var retryRevision by remember { mutableIntStateOf(0) }
     var mix by remember { mutableStateOf<LocalSmartMix.Mix?>(null) }
+    var mixCandidates by remember { mutableStateOf<List<LocalSmartMix.Candidate>?>(null) }
     var busy by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
@@ -116,6 +117,9 @@ fun LocalSmartMixSheet(
     val candidates = remember(songs, signals, likedUris) {
         signals?.let { buildLocalSmartMixCandidates(songs, it, likedUris) }.orEmpty()
     }
+    // A preview is valid only for the exact local-library/history snapshot that produced it.
+    // This prevents queue actions from using stale tracks after a library or signal refresh.
+    val currentMix = mix.takeIf { isLocalSmartMixPreviewCurrent(mixCandidates, candidates) }
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
     fun saveSettings(next: LocalSmartMixSettings) {
@@ -133,6 +137,7 @@ fun LocalSmartMixSheet(
             maxPerArtist = settings.maxPerArtist,
             allowExplicit = settings.allowExplicit,
         )
+        mixCandidates = candidates.toList()
         mix = LocalSmartMix.compose(candidates, request)
         message = null
     }
@@ -286,10 +291,10 @@ fun LocalSmartMixSheet(
                         enabled = candidates.isNotEmpty() && !busy,
                         modifier = Modifier.fillMaxWidth(),
                     ) {
-                        Text(stringResource(if (mix == null) R.string.smart_mix_generate else R.string.smart_mix_regenerate))
+                        Text(stringResource(if (currentMix == null) R.string.smart_mix_generate else R.string.smart_mix_regenerate))
                     }
 
-                    mix?.let { current ->
+                    currentMix?.let { current ->
                         HorizontalDivider()
                         Text(
                             stringResource(R.string.smart_mix_preview, current.selections.size, current.totalDurationMs / 60_000L),
@@ -391,6 +396,12 @@ fun LocalSmartMixSheet(
         }
     }
 }
+
+/** Whether a preview still describes the exact local candidate snapshot on screen. */
+internal fun isLocalSmartMixPreviewCurrent(
+    previewCandidates: List<LocalSmartMix.Candidate>?,
+    currentCandidates: List<LocalSmartMix.Candidate>,
+): Boolean = previewCandidates != null && previewCandidates == currentCandidates
 
 /** Pure adapter from device-local library/history/likes into the selection engine. */
 internal fun buildLocalSmartMixCandidates(
