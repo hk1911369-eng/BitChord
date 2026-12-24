@@ -66,3 +66,19 @@ Append incidents; do not rewrite history. Never include secrets, tokens, private
 - Fix: add the explicit Color import. Preserve the regression assertions; do not weaken or remove them.
 - Verification: failure observed on exact candidate 2bc95413f43bdacd7e2b14eaa30557727d981a59. Corrected candidate requires fresh EIRS, sharedUi JVM, Android and TV checks.
 - Reusable lesson: none promoted; this is a straightforward test-source import omission, not yet a generalizable failure pattern.
+
+
+### INC-2026-12-24-ANALOG-SLIDER-ALPHA-ASSERTION-001 — Compose JVM slider palette tests failed on exact alpha equality
+- Date (UTC): 2026-12-23
+- Related task / branch / candidate / PR: JMT-MUSIC-ANALOG-NOW-PLAYING-001; feat/jmt-music-analog-now-playing; 230e287ff9a15d62b733d54c48500f11c904c3a4; PR #9.
+- Severity and user impact: Low; automated style regression tests failed before Android unit tests and APK build could run. No runtime or user data impact established.
+- Environment: GitHub Actions Ubuntu runner, JDK 17, Gradle 8.11.1, Compose JVM tests.
+- Reproduction: Run `./gradlew :sharedUi:jvmTest` on candidate 230e287ff9a15d62b733d54c48500f11c904c3a4.
+- Expected: All 117 shared UI JVM tests pass.
+- Actual: 115 passed; two palette assertions failed at `AnalogHeritagePlayerStyleTest.kt:34` and `:44`, both checking alpha values with exact Float equality (0.75f and 0.26f). The other assertions passed.
+- Evidence: https://github.com/hk1911369-eng/JMT-Music/actions/runs/51423327367 (Android job 158897260310).
+- Root cause: The failing assertions use exact equality for alpha values returned by Compose Color channel representation. A representation/quantization difference is the working explanation; the exact actual values were not printed in the original failure log, so treat this as a test-precision defect pending fresh CI confirmation.
+- Fix: Replace exact alpha equality with a bounded 0.001f tolerance helper; retain the same expected palette values and all assertions. Do not weaken palette or contrast behavior.
+- Verification: Fresh exact-head `:sharedUi:jvmTest`, Android unit tests, dev APK build and EIRS checks required after this correction.
+- Reusable lesson: none promoted until the corrected test confirms the diagnosis.
+- Remaining limitations: No device rendering, accessibility or listening journey evidence.

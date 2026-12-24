@@ -80,5 +80,5 @@
     "Keep Liquid Glass/rebrand implementation isolated.",
     "No merge, signing, publishing, deployment or distribution without separate explicit authorization."
   ],
-  "last_checkpoint": "PR #9 exact-head EIRS passed (run 51422444043; 12 tests, two live evidence references). Check run 51422444011 failed in :sharedUi:compileTestKotlinJvm because AnalogHeritagePlayerStyleTest.kt omitted androidx.compose.ui.graphics.Color import. Corrected test import and recorded incident; fresh CI required."
+  "last_checkpoint": "PR #9 head 230e287ff9a15d62b733d54c48500f11c904c3a4: EIRS passed (51423327345, 12 tests and two historical evidence refs); TV build passed (51423327435, artifact 17700233470). General Check 51423327367 failed in :sharedUi:jvmTest: 115/117 passed; two exact Float alpha assertions failed (0.75f and 0.26f) at test lines 34 and 44. Corrected only assertion precision with a 0.001f tolerance; fresh exact-head CI required. Android unit tests and dev APK were skipped after JVM test failure. No device testing claimed."
 }

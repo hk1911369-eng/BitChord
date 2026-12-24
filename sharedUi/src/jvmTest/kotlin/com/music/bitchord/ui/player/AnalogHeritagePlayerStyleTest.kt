@@ -7,7 +7,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import kotlin.test.assertTrue
+import kotlin.math.abs
 
 class AnalogHeritagePlayerStyleTest {
     @Test
@@ -17,7 +17,11 @@ class AnalogHeritagePlayerStyleTest {
         assertTrue(contrastRatio(AnalogHeritagePlayerStyle.Sage, AnalogHeritagePlayerStyle.Charcoal) >= 3f)
     }
 
-    private fun contrastRatio(foreground: androidx.compose.ui.graphics.Color, background: androidx.compose.ui.graphics.Color): Float {
+    private fun assertAlphaNear(expected: Float, actual: Float) {
+        assertTrue(abs(actual - expected) <= 0.001f, "Expected alpha $expected, got $actual")
+    }
+
+    private fun contrastRatio(foreground: Color, background: Color): Float {
         val lighter = maxOf(foreground.luminance(), background.luminance())
         val darker = minOf(foreground.luminance(), background.luminance())
         return (lighter + 0.05f) / (darker + 0.05f)
@@ -30,8 +34,8 @@ class AnalogHeritagePlayerStyleTest {
 
         assertTrue(normal.vibrant)
         assertEquals(Color(0xFFB0B0B0), normal.activeColor)
-        assertEquals(0.6f, normal.inactiveColor.alpha)
-        assertEquals(0.75f, normal.markerColor.alpha)
+        assertAlphaNear(0.6f, normal.inactiveColor.alpha)
+        assertAlphaNear(0.75f, normal.markerColor.alpha)
         assertEquals(Color(0xFFA8A8A8), softened.activeColor)
     }
 
@@ -41,7 +45,7 @@ class AnalogHeritagePlayerStyleTest {
 
         assertFalse(palette.vibrant)
         assertEquals(AnalogHeritagePlayerStyle.Brass, palette.activeColor)
-        assertEquals(0.26f, palette.inactiveColor.alpha)
-        assertEquals(0.5f, palette.markerColor.alpha)
+        assertAlphaNear(0.26f, palette.inactiveColor.alpha)
+        assertAlphaNear(0.5f, palette.markerColor.alpha)
     }
 }
